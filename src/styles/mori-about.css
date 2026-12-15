@@ -3,7 +3,6 @@
 .m-about-eyebrow { color:var(--red); font-size:22px; font-weight:700; margin-bottom:16px; }
 .m-about-greeting { font-size:clamp(60px,9.1svh,96px); font-weight:900; letter-spacing:-.045em; line-height:1.05; }
 .m-about-greeting span { display:block; color:var(--red); font-family:Anton,sans-serif; font-size:clamp(144px,20svh,212px); font-weight:400; letter-spacing:-.025em; line-height:1.02; margin-top:4px; }
-.m-about-name { font-size:40px; font-weight:800; line-height:1.3; margin-top:2px; }
 .m-about-page .m-biography { font-size:24px; line-height:1.7; margin-top:36px; letter-spacing:0; max-width:740px; }
 .m-about-page .m-biography p+p { margin-top:32px; }
 .m-about-education { display:grid; grid-template-columns:190px 1fr; gap:48px; padding:26px 0 28px; border-top:1px solid #29282528; }
@@ -19,7 +18,6 @@
   .m-about-page .m-about { grid-template-columns:1fr; gap:12px; min-height:0; padding:24px 0 40px; }
   .m-about-greeting { font-size:56px; }
   .m-about-greeting span { font-size:154px; }
-  .m-about-name { font-size:28px; }
   .m-about-page .m-biography { font-size:18px; margin-top:28px; }
   .m-about-schools { gap:30px; }
   .m-about-schools article+article { padding-left:24px; }
@@ -30,7 +28,6 @@
   .m-about-eyebrow { margin-bottom:12px; font-size:16px; }
   .m-about-greeting { font-size:52px; }
   .m-about-greeting span { font-size:130px; }
-  .m-about-name { font-size:26px; }
   .m-about-page .m-biography { font-size:17px; margin-top:20px; }
   .m-about-page .m-biography p+p { margin-top:16px; }
   .m-about-education { padding-block:22px; }
@@ -45,7 +42,6 @@
   .m-about-eyebrow { font-size:18px; margin-bottom:14px; }
   .m-about-greeting { font-size:70px; }
   .m-about-greeting span { font-size:164px; }
-  .m-about-name { font-size:32px; }
   .m-about-page .m-biography { font-size:20px; margin-top:24px; }
   .m-about-page .m-biography p+p { margin-top:24px; }
   .m-about-schools h3 { font-size:26px; }
@@ -145,4 +141,139 @@
   .m-practice-steps small { flex-basis: auto; margin-left: auto; }
   .m-practice-earlier > div { grid-template-columns: 1fr; gap: 28px; }
   .m-practice-tool a { min-height: 0; padding: 14px; }
+}
+
+/* Printed profile spread. The diagonals are behind the live lanyard. */
+.m-about-page .m-about {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0,54fr) minmax(0,42fr);
+  gap: 4%;
+  padding-bottom: 44px;
+}
+.m-about .m-lanyard { position: relative; isolation: isolate; }
+.m-about .m-lanyard::before,
+.m-about .m-lanyard::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+}
+.m-about .m-lanyard::before {
+  inset: 10% -2% 3% -10%;
+  background: var(--ch-ink);
+  clip-path: polygon(0 28%,100% 0,95% 74%,3% 100%,8% 96%,70% 73%,5% 92%,16% 65%);
+}
+.m-about .m-lanyard::after {
+  inset: 8% 0 4% -8%;
+  background:
+    radial-gradient(circle,#751c1773 1px,transparent 1.35px) left top / 6px 6px,
+    linear-gradient(152deg,#dc3625 0 54%,#ef513b 54% 89%,#cd3021 89%);
+  clip-path: polygon(0 48%,9% 42%,3% 43%,12% 38%,6% 25%,99% 0,94% 15%,100% 14%,90% 21%,96% 32%,89% 68%,99% 65%,70% 82%,96% 78%,10% 100%,15% 86%,1% 88%,10% 82%);
+}
+.m-about-page .m-about-greeting {
+  width: fit-content;
+  max-width: 100%;
+  font-weight: 900;
+  color: var(--ch-ink);
+  letter-spacing: -.04em;
+  transform: rotate(-2deg) skewX(-5deg);
+  transform-origin: left bottom;
+}
+.m-about-page .m-about-greeting span {
+  color: var(--ch-red);
+  width: fit-content;
+  line-height: 1;
+  letter-spacing: -.015em;
+  position: relative;
+}
+
+.m-about-page .m-about-greeting span::before {
+  position: absolute;
+  content: '';
+  top: 100%;
+  left: -.06em;
+  width: 111%;
+  height: .1em;
+  background: var(--ch-ink);
+  clip-path: polygon(0 44%, 86% 0, 72% 20%, 100% 16%, 88% 49%, 34% 53%, 47% 65%, 1% 100%);
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-about-page .m-about-greeting span::before {
+    animation: m-about-sign 310ms cubic-bezier(.17,.82,.3,1) 110ms backwards;
+  }
+  @keyframes m-about-sign {
+    from { transform: rotate(-1.2deg) scaleX(0); }
+    to { transform: rotate(-1.2deg) scaleX(1); }
+  }
+}
+.m-about-page .m-about-greeting span::after {
+  position: absolute;
+  content: '';
+  left: calc(100% + .06em);
+  bottom: .06em;
+  width: .33em;
+  height: .33em;
+  background: var(--ch-ink);
+  clip-path: polygon(40% 0,54% 36%,100% 40%,58% 56%,48% 100%,36% 62%,0 56%,32% 42%);
+}
+.m-about-page .m-biography { font-size: clamp(17px,1.4vw,21px); line-height: 1.77; }
+.m-about-page .m-biography p+p { margin-top: .85em; }
+.m-about-page .m-about-education { border-top: 2px solid var(--ch-ink); }
+.m-about-page .m-about-education h2 { color: var(--ch-signal); }
+.m-about-page :is(.m-about-footprints,.m-about-practice) > h2 {
+  font-size: clamp(35px,4.3vw,62px);
+  width: fit-content;
+  color: var(--ch-ink);
+  letter-spacing: -.035em;
+  transform: skewX(-6deg) rotate(-1.5deg);
+}
+.m-about-page :is(.m-about-footprints,.m-about-practice) > h2 span { color: var(--ch-red); }
+.m-about-page .m-atlas-tab {
+  border: none;
+  border-radius: 0;
+  padding: 11px clamp(14px,1.75vw,24px);
+  background: var(--ch-stock);
+  clip-path: polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+}
+.m-about-page .m-atlas-tab:is(:focus-visible,:hover) { background: var(--ch-ink); }
+.m-about-page .m-atlas-tab:is(:focus-visible,:hover) :is(strong,small) { color: var(--ch-paper); }
+.m-about-page .m-atlas-tab.is-active { background: var(--ch-action); transform: rotate(-1.5deg); }
+.m-about-page .m-atlas-tab.is-active :is(strong,small) { color: var(--ch-on-red); }
+.m-about-page .m-atlas-card { border-radius: 0; clip-path: var(--ch-cut); box-shadow: none; }
+.m-about-page .m-atlas-photo { border-radius: 0; }
+.m-about-page .m-practice-meta p { color: var(--ch-signal); }
+.m-about-page .m-practice-workflow { border-radius: 0; clip-path: var(--ch-cut); }
+.m-about-page .m-practice-steps .is-accent {
+  color: var(--ch-on-red);
+  background: var(--ch-action);
+  transform: rotate(-1.6deg);
+}
+@media(min-width:701px) and (max-width:900px) {
+  .m-about-page .m-about { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 4%; }
+  .m-about-page .m-about-greeting { font-size: 46px; }
+  .m-about-page .m-about-greeting span { font-size: clamp(100px,14vw,125px); }
+  .m-about-page .m-lanyard { margin-top: 0; }
+  .m-about .m-lanyard::before, .m-about .m-lanyard::after { inset-inline-start: -3%; }
+  .m-about-page .m-lanyard .m-lanyard-stage:not([data-fallback="true"]) { height: clamp(405px,54vw,476px); }
+  .m-about-page .m-biography br { display: none; }
+  .m-about-page .m-biography { font-size: 16px; }
+  .m-about-page .m-about-education > h2 { margin-bottom: 18px; }
+}
+@media(max-width:700px) {
+  .m-about-page .m-about { grid-template-columns: minmax(0,1fr); gap:0; padding-top:34px; }
+  .m-about-page .m-about-copy { display: contents; }
+  .m-about-page .m-lanyard { grid-row: 2; margin-top: 18px; }
+  .m-about-page .m-lanyard .m-lanyard-stage:not([data-fallback="true"]) { height: clamp(340px,99vw,500px); }
+  .m-about-page .m-biography { grid-row: 3; margin-top: 18px; }
+  .m-about .m-lanyard::before { inset-inline: 0 1%; }
+  .m-about .m-lanyard::after { inset-inline: 1% 2%; }
+  .m-about-page .m-about-greeting span { font-size: min(29vw,150px); }
+}
+@media(max-width:600px) {
+  .m-about-page .m-about-greeting { font-size: min(10.6vw,46px); }
+  .m-about-page .m-biography br { display: none; }
+  .m-about-page .m-atlas-tab { padding-inline:13px; font-size: 13px; gap: 3px; }
 }

@@ -1,29 +1,39 @@
 ---
 import MoriLayout from '../layouts/MoriLayout.astro';
+import Arrow from '../components/mori/Arrow.astro';
 import FeaturedCards from '../components/mori/FeaturedCards.astro';
 import ProjectArchive from '../components/mori/ProjectArchive.astro';
----
-<MoriLayout title="作品 · Mori" active="projects">
- <section class="m-featured m-scene m-featured-card-section" aria-labelledby="works-title" id="featured">
-  <aside class="m-works-index"><h1 class="m-display" id="works-title">作品</h1><p>运营判断、数据分析与<br />AI 评测。</p><nav aria-label="作品目录" data-section-nav><a class="is-current" href="#featured" aria-current="location">重点案例</a><a href="#tools">工具与实验</a><a href="#research">更多经历</a></nav></aside>
-  <div class="m-featured-rows"><FeaturedCards /></div>
- </section>
- <ProjectArchive />
-</MoriLayout>
+import '../styles/mori-work-index.css';
 
-<style>
-  .m-featured-card-section { padding-bottom: 64px; }
-  .m-featured-rows { min-width: 0; }
-  @media (min-width: 901px) {
-    .m-featured-card-section { display: grid; grid-template-columns: 19% 81%; }
-    .m-works-index { position: sticky; top: 30px; display: block; align-self: start; margin-bottom: 0; }
-    .m-works-index > p { margin-top: 22px; }
-    .m-works-index nav { margin-top: 34px; margin-left: 0; font-size: 16px; }
-    .m-featured-rows { padding-left: 34px; }
-  }
-  @media (max-width: 900px) {
-    .m-featured-card-section { display: block; }
-    .m-works-index { position: static; margin-bottom: 36px; }
-    .m-featured-rows { padding-left: 0; }
-  }
-</style>
+const sections = [
+  { href: '#featured', label: '重点案例' },
+  { href: '#tools', label: '工具与实验' },
+  { href: '#research', label: '分析与研究' },
+];
+---
+<MoriLayout title="作品 · Mori" active="projects" pageClass="m-work-page" description="Mori 的作品总览：涵盖网易互娱实习、Inky Paper 桌面专注助手、URAI 多模态模型评测，以及更多研究工具与数据分析实践。">
+  <section class="m-featured m-scene m-featured-card-section" aria-labelledby="works-title" id="featured">
+    <header class="m-work-masthead">
+      <div class="m-work-masthead-type">
+        <span class="m-work-masthead-print" aria-hidden="true">WORK</span>
+        <h1 class="m-display" id="works-title">作品</h1>
+      </div>
+      <p><span>AI 策略工作流、</span><span>人机协作产品与数据评测。</span></p>
+    </header>
+    <div class="m-work-board">
+      <aside class="m-works-index">
+        <nav aria-label="作品目录" data-section-nav>
+          {sections.map(({ href, label }, index) => (
+            <a class:list={{ 'is-current': index === 0 }} href={href} aria-current={index === 0 ? 'location' : undefined}>
+              <span class="m-works-index-number" aria-hidden="true">0{index + 1}</span>
+              <span>{label}</span>
+              <Arrow direction="right" />
+            </a>
+          ))}
+        </nav>
+      </aside>
+      <div class="m-featured-rows"><FeaturedCards /></div>
+    </div>
+  </section>
+  <ProjectArchive />
+</MoriLayout>

@@ -2,11 +2,23 @@
 import Arrow from './Arrow.astro';
 import { homeSkills } from '../../data/home-skills';
 import '../../styles/mori-skills.css';
+const initial = homeSkills[0];
 ---
 <section class="m-skills m-scene" id="skills" aria-labelledby="skills-title" data-skills>
   <div class="m-skills-copy">
     <h2 id="skills-title">我掌握的<span>技能</span></h2>
     <p class="m-skills-intro">从理解数据，到搭建 AI 工作流，<br />再把想法做成可以使用的东西。</p>
+    <div class="m-skill-proof" data-skill-proof aria-live="polite">
+      <div class="m-skill-proof-head">
+        <strong data-skill-proof-name>{initial.name}</strong>
+        <span data-skill-proof-category>{initial.category}</span>
+      </div>
+      <p data-skill-proof-text>{initial.proof}</p>
+      <a class="m-skill-proof-link" data-skill-proof-link href={initial.href}>
+        <span data-skill-proof-cta>{initial.cta}</span>
+        <Arrow direction="diagonal" />
+      </a>
+    </div>
   </div>
   <div class="m-skills-stage" data-skills-stage role="group" aria-label="技能与工具">
     <button type="button" class="m-skills-sculpture" data-sculpture aria-label="旋转轨道球体">
@@ -17,11 +29,11 @@ import '../../styles/mori-skills.css';
         <circle cx="149" cy="59" r="8" fill="#bd503b" />
       </svg>
     </button>
-    {homeSkills.map((skill,index) => <button type="button" class="m-skill-token" data-skill={skill.id} aria-label={`${skill.name}，点击旋转`} aria-pressed={index === 0 ? 'true' : 'false'} style={`--token-x:${50+skill.x*10}%;--token-y:${50-skill.y*10}%;--token-turn:${skill.turn}rad`}>
+    {homeSkills.map((skill,index) => <button type="button" class="m-skill-token" data-skill={skill.id} aria-label={skill.name} aria-pressed={index === 0 ? 'true' : 'false'} style={`--token-x:${50+skill.x*10}%;--token-y:${50-skill.y*10}%;--token-turn:${skill.turn}rad`}>
       <span class="m-skill-token-face"><img src={`/mori/skills/${skill.id}.svg`} width="100" height="100" alt="" loading="lazy" /></span>
       <span class="m-skill-token-label">{skill.name}</span>
     </button>)}
   </div>
-  <div class="m-skills-footer"><span>数据分析 / AI 工作流 / 原型开发</span><a class="m-link" href="/projects/">在作品中看它们如何应用 <Arrow /></a></div>
+  <div class="m-skills-footer"><a class="m-link" href="/projects/">在作品中看它们如何应用 <Arrow /></a></div>
 </section>
 <script>import '../../scripts/home-skills';</script>

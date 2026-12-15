@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /preview/
+Disallow: /embeds/
+
+Sitemap: https://xuzheee.github.io/sitemap.xml

@@ -1,45 +1,55 @@
 ---
 import { type BlogSchema } from "../content/config";
-import BaseLayout from "./BaseLayout.astro";
-import dayjs from "dayjs";
-import localizedFormat from "dayjs/plugin/localizedFormat";
-import "dayjs/locale/zh-cn";
+import MoriLayout from "./MoriLayout.astro";
+import { Image } from "astro:assets";
+import { formatPostDate, writingTitle } from "../lib/writing";
+import "../styles/mori-case.css";
+import "../styles/mori-editorial.css";
 
 export interface Props extends BlogSchema {}
 
 const { title, description, pubDate, updatedDate, heroImage, badge, tags = [] } = Astro.props;
-dayjs.extend(localizedFormat);
-dayjs.locale("zh-cn");
-const displayDate = dayjs(pubDate).format("ll")
-import { Image } from "astro:assets";
 ---
+<MoriLayout
+  title={`${title} · Mori`}
+  description={description}
+  image={heroImage || '/mori/mori-share.webp'}
+  active=""
+  pageClass="m-editorial-page"
+  ogType="article"
+>
+  <article class="m-article-shell">
+    <a href="/blog/" class="m-case-back">← 返回{writingTitle}</a>
 
-<BaseLayout title={title} description={description} image={heroImage}, ogType="article">
-  <div class="md:flex md:justify-center">
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6" />}
-      <h1 class="title my-2 text-4xl font-bold">{title}</h1>
-      {pubDate && <time>{displayDate}</time>}
-      <br />
-      {badge && <div class="badge badge-secondary my-1">{badge}</div>}
-      {
-        tags &&
-          tags.map((tag) => (
-            <a href={`/blog/tag/${tag}`} class="badge badge-outline ml-2 no-underline">
-              {tag}
-            </a>
-          ))
-      }
-      {
-        updatedDate && (
-          <div>
-            {" "}
-            Last updated on <time>{updatedDate}</time>{" "}
-          </div>
-        )
-      }
-      <div class="divider my-2"></div>
+    <header class="m-article-header">
+      <div class="m-article-meta">
+        {badge && <span class="m-article-badge">{badge}</span>}
+        {pubDate && <time datetime={pubDate.toISOString().slice(0, 10)}>发布于 {formatPostDate(pubDate)}</time>}
+        {updatedDate && <span>· 更新于 <time>{updatedDate}</time></span>}
+      </div>
+      <h1 class="m-article-title">{title}</h1>
+      {description && <p class="m-article-desc">{description}</p>}
+      {tags.length > 0 && (
+        <div class="m-post-tags" style="margin-top:18px">
+          {tags.map((tag) => <a href={`/blog/tag/${tag}/`}>#{tag}</a>)}
+        </div>
+      )}
+      {heroImage && (
+        <div class="m-article-hero">
+          <Image width={780} height={440} format="webp" src={heroImage} alt={title} class="w-full" />
+        </div>
+      )}
+    </header>
+
+    <div class="m-article-prose">
       <slot />
-    </article>
-  </div>
-</BaseLayout>
+    </div>
+
+    <footer class="m-case-next">
+      <div class="m-case-next-actions">
+        <a href="/blog/" class="m-case-ext-btn">← 返回全部随笔</a>
+        <a href="/projects/" class="m-case-ext-btn">看看我的作品</a>
+      </div>
+    </footer>
+  </article>
+</MoriLayout>

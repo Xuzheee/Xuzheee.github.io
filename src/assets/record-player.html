@@ -269,6 +269,7 @@ const filterFor = k => `<filter id="hand" x="-3%" y="-3%" width="106%" height="1
    })  -> ui = { st, render, animate(stepFn), flash(text,ms) }
    animate(step): calls step(dt seconds) every frame and re-renders until step returns false. */
 addEventListener('error', e => { document.documentElement.dataset.errors = (document.documentElement.dataset.errors || '') + ' ' + e.message + ';'; });
+const lowMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function mountFigure(cfg){
   document.title = cfg.title;
   const style = document.createElement('style'); style.textContent = CORE_CSS; document.head.appendChild(style);
@@ -309,10 +310,11 @@ function mountFigure(cfg){
   svg.setAttribute('viewBox', `0 0 ${f(vbW)} ${f(vbH)}`);
   svg.setAttribute('tabindex', '0');
   svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-label', 'listen with me，按回车或空格暂停或继续播放');
+  svg.setAttribute('aria-label', 'listen with me，按回车或空格抬起或放下唱针');
   svg.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault(); cfg.acts.arm(st, svg, ui); ui.render();
+    e.preventDefault();
+    if (!e.repeat) { cfg.acts.arm(st, svg, ui); ui.render(); }
   });
   INK_K = vbW / INK_REF_VB;
   document.getElementById('fdefs').innerHTML = filterFor(INK_K);
@@ -331,15 +333,44 @@ function mountFigure(cfg){
   ui.flash = (text, ms=1600) => { ui._flash = true; readout.textContent = text; toast.textContent = text;
     toast.style.top = ((document.getElementById('btns') ? document.getElementById('btns').offsetTop + document.getElementById('btns').offsetHeight : 0) + 8) + 'px'; toast.classList.add('show');
     clearTimeout(flashT); flashT = setTimeout(() => { ui._flash = false; toast.classList.remove('show'); ui.render(); }, ms); };
-  // animations run on a ~60 fps timer rather than requestAnimationFrame, so they also run in headless test shots
+  // Keep audio and mechanical sequencing running while the figure is out of view.
+  let visible = true, redraw = 0;
+  const paint = () => {
+    if (!visible || document.hidden || redraw) return;
+    redraw = requestAnimationFrame(() => { redraw = 0; if (visible) ui.render(); });
+  };
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; paint(); }).observe(svg);
+  document.addEventListener('visibilitychange', paint);
+  lowMotion.addEventListener('change', paint);
   ui.animate = step => { let last = performance.now();
-    const loop = () => { const now = performance.now(), dt = Math.max(0, Math.min(.05,(now-last)/1000)); last = now; const more = step(dt) !== false; ui.render(); if (more) setTimeout(loop, 16); };
-    setTimeout(loop, 16); };
+    const loop = () => {
+      const now = performance.now(), dt = Math.min(.1, (now-last)/1000); last = now;
+      const wasMoving = st.move || st.armBusy;
+      const more = step(dt) !== false;
+      if (!lowMotion.matches || wasMoving || st.move || st.armBusy || st.omega !== lastSpeed || !more) paint();
+      lastSpeed = st.omega;
+      if (more) setTimeout(loop, 33);
+    };
+    let lastSpeed = st.omega;
+    setTimeout(loop, 33); };
 
-  // clickable parts react on press, not on click: while something animates, the scene is redrawn every frame, so the
-  // element under the pointer is replaced between press and release and a 'click' would never fire
-  svg.addEventListener('pointerdown', e => { if (e.button) return; const a = e.target.closest('[data-act]'); if (!a || !cfg.acts || !cfg.acts[a.dataset.act]) return;
-    e.preventDefault(); cfg.acts[a.dataset.act](st, a, ui); ui.render(); });
+  // The geometry is redrawn during a gesture. Keep the original target but wait for a tap.
+  let pressedPart = null;
+  svg.addEventListener('pointerdown', e => {
+    const part = e.target.closest('[data-act]');
+    if (!e.isPrimary || e.button || !part || !cfg.acts?.[part.dataset.act]) return;
+    pressedPart = { part, id:e.pointerId, x:e.clientX, y:e.clientY };
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('lostpointercapture', () => { pressedPart = null; });
+  svg.addEventListener('pointerup', e => {
+    if (pressedPart?.id !== e.pointerId) return;
+    const { part, x, y } = pressedPart;
+    pressedPart = null;
+    if (Math.hypot(e.clientX - x, e.clientY - y) > 9) return;
+    cfg.acts[part.dataset.act](st, part, ui);
+    ui.render();
+  });
   const btns = document.getElementById('btns');
   const stepEls = [];
   if (btns) cfg.buttons.forEach((b, i) => {
@@ -349,6 +380,7 @@ function mountFigure(cfg){
     wrap.appendChild(el); btns.appendChild(wrap); stepEls.push(el);
     if (!b.choices){ el.onclick = () => { closeChips(); b.onClick(st, ui); ui.render(); }; return; }
     const chips = document.createElement('div'); chips.className = 'chips'; wrap.appendChild(chips);
+    el.setAttribute('aria-expanded', 'false');
     el.onclick = e => { e.stopPropagation(); const open = !wrap.classList.contains('open'); closeChips();
       if (!open) return;
       chips.innerHTML = '';
@@ -357,13 +389,20 @@ function mountFigure(cfg){
       //   disabled:true = not possible right now (shown faded); a press says why (c.why, or a generic note)
       for (const c of b.choices(st)){ const ch = document.createElement('button'); ch.className = 'chip' + (c.current ? ' current' : c.disabled ? ' off' : ''); ch.textContent = c.label;
         if (c.current) ch.setAttribute('aria-pressed', 'true');
-        ch.onclick = ev => { ev.stopPropagation(); closeChips();
-          if (c.current) return ui.flash(`${c.label} — already set`);
-          if (c.disabled) return ui.flash(c.why || `${c.label} isn't possible right now`);
+        ch.onclick = ev => { ev.stopPropagation(); closeChips(); el.focus({ preventScroll:true });
+          if (c.current) return ui.flash(`当前已选用 ${c.label}`);
+          if (c.disabled) return ui.flash(c.why || `暂时无法选用 ${c.label}`);
           c.onClick(st, ui); ui.render(); }; chips.appendChild(ch); }
-      wrap.classList.add('open'); };
+      wrap.classList.add('open'); el.setAttribute('aria-expanded', 'true'); };
+    wrap.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !wrap.classList.contains('open')) return;
+      closeChips(); el.focus({ preventScroll:true });
+    });
   });
-  function closeChips(){ document.querySelectorAll('.stepwrap.open').forEach(w => w.classList.remove('open')); }
+  function closeChips(){ document.querySelectorAll('.stepwrap.open').forEach(w => {
+    w.classList.remove('open');
+    w.querySelector('.act').setAttribute('aria-expanded', 'false');
+  }); }
   document.addEventListener('click', closeChips);
 
   document.getElementById('wb').oninput = e => document.getElementById('wob').setAttribute('scale', (e.target.value * INK_K).toFixed(2));
@@ -458,7 +497,7 @@ function padSunday(){ const o = [], u = .3; let t = 0;
 const SONGS = [padBlue(), padHeiBai(), padSunday()];
 
 /* ---------- audio ---------- */
-const AU = { ctx:null, els:{} };
+const AU = { ctx:null, els:{}, attempt:null };
 function audioCtx(){
   try {
     if (!AU.ctx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
@@ -478,8 +517,14 @@ function trackEl(i){ const tr = TRACKS[i]; if (!tr.src || tr.bad) return null;
   let el = AU.els[i]; if (!el || el._src !== tr.src){ el = new Audio(tr.src); el._src = tr.src; el.preload = 'auto'; el.preservesPitch = false; el.mozPreservesPitch = false; el.webkitPreservesPitch = false; el.addEventListener('error', () => { if (el._src === tr.src) tr.bad = true; }); AU.els[i] = el; }
   return el; }
 // called inside a click, so the browser lets the page make sound later
-function unlock(st){ audioCtx(); const i = st.rec != null ? st.rec : null; if (i == null) return;
-  const el = trackEl(i); if (el && el.paused && !st.down){ el.muted = true; el.play().then(() => { if (!st.down){ el.pause(); } el.muted = false; }).catch(() => {}); } }
+function unlock(st, i = st.rec){ audioCtx(); if (i == null) return;
+  const el = trackEl(i);
+  if (!el?.paused || el.muted) return;
+  el.muted = true;
+  el.play().then(() => {
+    if (el.muted) el.pause();
+  }).catch(() => {}).finally(() => { el.muted = false; });
+}
 function playNote(m, when, dur, vel, rate){
   const c = AU.ctx, fq = 440*Math.pow(2, (m - 69)/12)*rate, end = when + Math.max(.3, dur) + .5;
   const o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
@@ -489,18 +534,32 @@ function playNote(m, when, dur, vel, rate){
   o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(AU.bus);
   o1.start(when); o2.start(when); o1.stop(end + .05); o2.stop(end + .05);
 }
+function playTrack(st, i, el){
+  if (AU.attempt) return;
+  const attempt = {};
+  AU.attempt = attempt;
+  el.play().catch(error => {
+    if (AU.attempt !== attempt || !st.down || !st.custom || st.rec !== i || AU.els[i] !== el) return;
+    if (error.name === 'AbortError') return;
+    if (error.name === 'NotAllowedError'){
+      liftNeedle(st, ui);
+      ui.flash('浏览器拦截了声音，唱臂回位后再放下唱针', 2600);
+      return;
+    }
+    if (el.error?.code === 4) TRACKS[i].bad = true;
+    startSynth(st);
+  }).finally(() => { if (AU.attempt === attempt) AU.attempt = null; });
+}
 function startAudio(st){
   st.pos = 0; st.ni = 0;
   const el = trackEl(st.rec);
-  if (el){ st.custom = true; el.muted = false; el.currentTime = 0; el.volume = VOLS[st.vol]; el.playbackRate = 1;
-    el.play().catch(e => { if (e && e.name === 'NotAllowedError') return ui.flash('浏览器拦截了声音，再点一次「放下唱针」');
-      TRACKS[st.rec].bad = true; if (st.down && st.custom){ st.custom = false; startSynth(st); } });
+  if (el){ st.custom = true; el.muted = false; el.currentTime = 0; el.volume = VOLS[st.vol];
     st.len = 0; return; }
   startSynth(st);
 }
 function startSynth(st){
   st.custom = false; st.pos = 0; st.ni = 0;
-  if (TRACKS[st.rec].src) ui.flash('没找到音频文件，先放占位旋律', 2200);
+  if (TRACKS[st.rec].src) ui.flash('试听暂不可用，改播内置旋律', 2200);
   st.len = SONGS[st.rec].len;
   const c = audioCtx(); if (!c) return;
   AU.bus = c.createGain(); AU.bus.connect(AU.tone);
@@ -508,15 +567,17 @@ function startSynth(st){
   cr.connect(cg); cg.connect(AU.bus); cr.start(); AU.crackle = cr;
 }
 function stopAudio(){
+  AU.attempt = null;
   const c = AU.ctx;
   if (AU.bus && c){ const b = AU.bus, cr = AU.crackle; b.gain.setTargetAtTime(0, c.currentTime, .04);
     setTimeout(() => { try { cr && cr.stop(); b.disconnect(); } catch (e){} }, 400); AU.bus = null; AU.crackle = null; }
   Object.values(AU.els).forEach(el => { try { el.pause(); } catch (e){} });
 }
 function pumpAudio(st, rate){
-  if (st.custom){ const el = trackEl(st.rec); if (!el) return;
+  if (st.custom){ const el = AU.els[st.rec]; if (!el) return;
+    if (el.error){ startSynth(st); return; }
     if (rate < .3){ if (!el.paused) el.pause(); }
-    else { if (Math.abs(el.playbackRate - rate) > .02) el.playbackRate = Math.min(4, rate); if (el.paused && !el.ended) el.play().catch(() => {}); }
+    else { if (Math.abs(el.playbackRate - rate) > .02) el.playbackRate = Math.min(4, rate); if (el.paused && !el.ended) playTrack(st, st.rec, el); }
     st.pos = el.currentTime; st.len = isFinite(el.duration) ? el.duration : 0; return; }
   if (!AU.ctx || !AU.bus || rate < .15) return;
   if (AU.crackle) AU.crackle.playbackRate.value = Math.max(.1, rate);
@@ -528,6 +589,7 @@ function pumpAudio(st, rate){
 }
 function levelNow(st, t){
   if (!st.down || st.omega < .5) return 0;
+  if (st.custom && (AU.attempt || AU.els[st.rec]?.paused)) return 0;
   if (AU.an && !st.custom){ AU.an.getByteTimeDomainData(AU.data); let s = 0; for (const v of AU.data) s += ((v - 128)/128)**2; return Math.min(1, Math.sqrt(s/AU.data.length)*5); }
   return .45 + .35*Math.sin(t*9) * Math.sin(t*2.3);
 }
@@ -738,13 +800,15 @@ function wake(){ if (LOOP) return; LOOP = true;
   ui.animate(dt => { step(ui.st, dt); const st = ui.st;
     const busy = TASKS.length > 0 || st.motor || st.omega > 0 || st.notes.length > 0 || st.want != null;
     if (!busy) LOOP = false; return busy; }); }
-function tween(dur, fn, done){ let t = 0; task(dt => { t = Math.min(1, t + dt/dur); fn(ease(t)); if (t >= 1){ done && done(); return false; } return true; }); }
+function tween(dur, fn, done){ let t = 0; task(dt => { t = Math.min(1, t + dt/dur); fn(ease(t), t); if (t >= 1){ done && done(); return false; } return true; }); }
+const motionTime = seconds => lowMotion.matches ? .07 : seconds;
 function step(st, dt){
   CLOCK += dt;
   for (let i = TASKS.length - 1; i >= 0; i--) if (TASKS[i](dt) === false) TASKS.splice(i, 1);
   const target = st.motor ? st.speed/60*2*Math.PI : 0;
-  st.omega = st.omega < target ? Math.min(target, st.omega + 4.2*dt) : Math.max(target, st.omega - 2.6*dt);
-  st.ang += st.omega*dt;
+  const brake = st.chain ? (lowMotion.matches ? 60 : 12) : 2.6;
+  st.omega = st.omega < target ? Math.min(target, st.omega + 4.2*dt) : Math.max(target, st.omega - brake*dt);
+  if (!lowMotion.matches) st.ang += st.omega*dt;
   if (st.down && st.rec != null){
     const rate = st.omega/OM33;
     if (!st.custom) st.pos += dt*rate;
@@ -753,16 +817,16 @@ function step(st, dt){
     st.armTh = thForR(R_LEAD - (R_LEAD - R_END)*k);
     const el = st.custom ? trackEl(st.rec) : null;
     if ((!st.custom && st.pos >= st.len) || (el && el.ended)) endSide(st);
-    if (rate > .6){ st.noteT -= dt*rate; if (st.noteT <= 0){ st.noteT = .55; st.notes.push({ age:0, dy:(Math.random() - .5)*4, ph:Math.random()*6, sc:1.6 + Math.random()*.6 }); } }
+    if (!lowMotion.matches && rate > .6){ st.noteT -= dt*rate; if (st.noteT <= 0){ st.noteT = .55; st.notes.push({ age:0, dy:(Math.random() - .5)*4, ph:Math.random()*6, sc:1.6 + Math.random()*.6 }); } }
   }
   if (st.want != null && !isBusy(st)){ const w = st.want; st.want = null; pickRecord(st, ui, w); }
   st.notes.forEach(n => n.age += dt); st.notes = st.notes.filter(n => n.age < 2.2);
-  st.level = (st.level || 0)*.6 + levelNow(st, CLOCK)*.4;
+  st.level = lowMotion.matches ? 0 : (st.level || 0)*.6 + levelNow(st, CLOCK)*.4;
 }
 const busyMsg = '唱片机正忙，稍等一下';
 const isBusy = st => !!(st.move || st.armBusy || st.chain);
-function swingTo(st, th, then){ const a = st.armTh; tween(.9, k => st.armTh = a + (th - a)*k, then); }
-function liftTo(st, v, then){ const a = st.lift; tween(.35, k => st.lift = a + (v - a)*k, then); }
+function swingTo(st, th, then){ const a = st.armTh; tween(motionTime(.52), k => st.armTh = a + (th - a)*k, then); }
+function liftTo(st, v, then){ const a = st.lift; tween(motionTime(.22), k => st.lift = a + (v - a)*k, then); }
 function dropNeedle(st, ui){
   unlock(st);
   if (st.chain || st.move){ st.wantDrop = true; return ui.flash('好的，唱片放好就放下唱针'); }
@@ -771,7 +835,11 @@ function dropNeedle(st, ui){
   if (st.armBusy) return ui.flash(busyMsg);
   if (!st.motor){ st.motor = true; wake(); ui.flash('先启动转盘…'); }
   st.armBusy = true;
-  swingTo(st, thForR(R_LEAD), () => liftTo(st, 0, () => { st.armBusy = false; st.down = true; st.noteT = .3; startAudio(st); wake(); }));
+  swingTo(st, thForR(R_LEAD), () => liftTo(st, 0, () => {
+    st.armBusy = false;
+    if (st.want != null && st.want !== st.rec) return;
+    st.down = true; st.noteT = .3; startAudio(st); wake();
+  }));
 }
 function liftNeedle(st, ui, then, inChain=false){
   if (st.armBusy || (st.chain && !inChain)) return ui && ui.flash(busyMsg);
@@ -784,21 +852,27 @@ function endSide(st){ st.down = false; stopAudio(); ui.flash('这一面放完了
 function toggleMotor(st, ui){
   if (st.chain || st.move) return ui.flash('正在换唱片，稍等一下');
   audioCtx(); st.motor = !st.motor; wake();
-  if (!st.motor && st.down) ui.flash('转盘停了，音乐也慢慢停下');
+  if (st.down) ui.flash(st.motor ? '转盘重新启动，继续播放' : '转盘减速，音乐随之停下');
 }
 function waitStill(st, then){ task(() => { if (st.omega > 0) return true; then(); return false; }); }
 function fetchRecord(st, i){ st.move = { i, dir:'out', T:0 };
-  task(dt => { st.move.T = Math.min(1, st.move.T + dt/2.1); if (st.move.T >= 1){ st.move = null; st.rec = i; st.chain = false;
-      if (st.want == null && st.wantDrop){ st.wantDrop = false; setTimeout(() => dropNeedle(st, ui), 250); } else ui.flash('放好了 — 放下唱针就能听', 2000);
-      return false; } return true; }); }
+  tween(motionTime(.9), (_, progress) => st.move.T = progress, () => {
+    st.move = null; st.rec = i; st.chain = false;
+    if (st.want != null) return;
+    if (st.wantDrop){ st.wantDrop = false; dropNeedle(st, ui); }
+    else ui.flash('放好了 — 放下唱针就能听', 2000);
+  }); }
 function returnRecord(st, then){ const i = st.rec; if (i == null){ then && then(); return; } st.rec = null; st.move = { i, dir:'in', T:0 };
-  task(dt => { st.move.T = Math.min(1, st.move.T + dt/1.8); if (st.move.T >= 1){ st.move = null; then && then(); return false; } return true; }); }
+  tween(motionTime(.6), (_, progress) => st.move.T = progress, () => { st.move = null; then && then(); }); }
 function pickRecord(st, ui, i){
-  unlock(st);
+  unlock(st, i);
   st.wantDrop = true;
   if (isBusy(st)){ st.want = i; wake(); return ui.flash(`好的，马上换成 ${TRACKS[i].cn}`, 1800); }
   st.want = null;
-  if (st.rec === i){ st.wantDrop = false; return st.down ? ui.flash(`${TRACKS[i].cn} 正在播放`) : dropNeedle(st, ui); }
+  if (st.rec === i){ st.wantDrop = false;
+    if (!st.down) return dropNeedle(st, ui);
+    return st.motor ? ui.flash(`${TRACKS[i].cn} 正在转盘上`) : toggleMotor(st, ui);
+  }
   st.chain = true;
   const latest = () => { if (st.want != null){ const w = st.want; st.want = null; return w; } return i; };   // a newer choice wins
   if (st.rec == null){ if (st.motor || st.omega > 0){ st.motor = false; waitStill(st, () => fetchRecord(st, latest())); } else fetchRecord(st, latest()); return; }
@@ -819,7 +893,7 @@ ui = mountFigure({
           pos:0, len:0, ni:0, notes:[], noteT:0, level:0, custom:false, chain:false, want:null, wantDrop:false },
   scene,
   buttons:[
-    { label:'选一张唱片', choices: st => TRACKS.map((t, i) => ({ label:`${t.cn} · ${t.artist}`, current: st.rec === i && !st.move && !st.chain && st.down, onClick:(st, ui) => pickRecord(st, ui, i) })) },
+    { label:'选一张唱片', choices: st => TRACKS.map((t, i) => ({ label:`${t.cn} · ${t.artist}`, current: st.rec === i && !st.move && !st.chain && st.down && st.motor, onClick:(st, ui) => pickRecord(st, ui, i) })) },
     { label:'转速', choices: st => [33, 45].map(sp => ({ label:`${sp} RPM`, current: st.speed === sp, onClick:(st, ui) => setSpeed(st, ui, sp) })) },
     { label:'音量', choices: st => ['小', '中', '大'].map((l, v) => ({ label:l, current: st.vol === v, onClick:(st) => setVol(st, v) })) },
   ],

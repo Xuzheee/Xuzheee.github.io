@@ -11,9 +11,33 @@ if (section) {
   let activate: ((index: number) => void) | undefined;
   let disposeScene: (() => void) | undefined;
   let disposed = false;
+  const proofCard = section.querySelector<HTMLElement>('[data-skill-proof]');
+  const proofName = section.querySelector<HTMLElement>('[data-skill-proof-name]');
+  const proofCategory = section.querySelector<HTMLElement>('[data-skill-proof-category]');
+  const proofText = section.querySelector<HTMLElement>('[data-skill-proof-text]');
+  const proofLink = section.querySelector<HTMLAnchorElement>('[data-skill-proof-link]');
+  const proofCta = section.querySelector<HTMLElement>('[data-skill-proof-cta]');
   const select = (index: number) => {
     selected = index;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    const info = homeSkills[index];
+    if (info && proofName && proofCategory && proofText && proofLink && proofCta) {
+      proofCard?.classList.remove('is-switching');
+      void proofCard?.offsetWidth;
+      proofCard?.classList.add('is-switching');
+      proofName.textContent = info.name;
+      proofCategory.textContent = info.category;
+      proofText.textContent = info.proof;
+      proofLink.href = info.href;
+      if (info.href.startsWith('http')) {
+        proofLink.target = '_blank';
+        proofLink.rel = 'noopener noreferrer';
+      } else {
+        proofLink.removeAttribute('target');
+        proofLink.removeAttribute('rel');
+      }
+      proofCta.textContent = info.cta;
+    }
     activate?.(index);
   };
   buttons.forEach((button, index) => {
@@ -27,10 +51,14 @@ if (section) {
     });
   });
 
+  // Fetch the modules during assembly, but only allocate a second renderer near the section.
+  const loadModules = () => Promise.all([
+    import('three'), import('three/addons/loaders/SVGLoader.js'), import('three/addons/environments/RoomEnvironment.js'),
+  ]);
+  if (document.documentElement.dataset.c6Intro === 'cold') void loadModules().catch(() => {});
+
   const initialize = async () => {
-    const [THREE, { SVGLoader }, { RoomEnvironment }] = await Promise.all([
-      import('three'), import('three/addons/loaders/SVGLoader.js'), import('three/addons/environments/RoomEnvironment.js'),
-    ]);
+    const [THREE, { SVGLoader }, { RoomEnvironment }] = await loadModules();
     if (disposed) return;
     const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'low-power' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -107,8 +135,13 @@ if (section) {
         const style = path.userData?.style;
         if (style?.fill === 'none' || style?.opacity === 0) return;
         const colour = path.color.clone();
+        const isCharcoal = colour.r < .22 && colour.g < .22 && colour.b < .22;
         const face = material(colour,.1,.27);
         const edge = material(colour.clone().multiplyScalar(.7),.18,.32);
+        if (isCharcoal) {
+          darkColors.set(face, { light: colour.clone(), dark: new THREE.Color('#ece7dd') });
+          darkColors.set(edge, { light: colour.clone().multiplyScalar(.7), dark: new THREE.Color('#a8a196') });
+        }
         path.toShapes().forEach(shape => {
           const geometry = new THREE.ExtrudeGeometry(shape,{
             depth:unit*.105, bevelEnabled:true, bevelThickness:unit*.01,
@@ -199,6 +232,18 @@ if (section) {
       return 1+Math.pow(2,-10*progress)*Math.sin((progress-.075)*Math.PI*2/.3);
     };
     let aimX=0,aimY=0,tiltX=0,tiltY=0,sculptureKick=0,sculptureVelocity=0;
+    let orbitYaw=0,orbitYawVel=0,draggingId:number|null=null,lastDragX=0;
+    const darkColors = new Map<InstanceType<typeof THREE.MeshPhysicalMaterial>, { light: InstanceType<typeof THREE.Color>; dark: InstanceType<typeof THREE.Color> }>();
+    const syncDarkTheme = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      pearl.color.set(isDark ? '#3a352f' : '#e2d4bd');
+      pearl.roughness = isDark ? .34 : .42;
+      vermilion.emissive.set(isDark ? '#ee523d' : '#000000');
+      vermilion.emissiveIntensity = isDark ? .28 : 0;
+      fill.intensity = isDark ? 1.15 : .65;
+      key.intensity = isDark ? 2.1 : 1.8;
+      darkColors.forEach((pair, mat) => mat.color.copy(isDark ? pair.dark : pair.light));
+    };
     const projected=new THREE.Vector3();
     const draw=(now:number)=>{
       frame=0;
@@ -207,8 +252,9 @@ if (section) {
         elapsed+=dt;
         if(entered)enter=Math.min(1.3,enter+dt);
       } else enter=1.3;
-      tiltX+=(aimX-tiltX)*.06;tiltY+=(aimY-tiltY)*.06;
-      group.rotation.set(reduced.matches?0:tiltY,reduced.matches?0:tiltX,0);
+      tiltX+=(aimX-tiltX)*.08;tiltY+=(aimY-tiltY)*.08;
+      if(draggingId===null){ orbitYawVel*=.93; orbitYaw+=orbitYawVel*dt; }
+      group.rotation.set(reduced.matches?0:tiltY,reduced.matches?0:tiltX+orbitYaw,0);
       const entrance=entranceScale(enter);
       group.visible=entrance>0;
       group.scale.setScalar(Math.max(.0001,entrance));
@@ -219,12 +265,12 @@ if (section) {
         const s=homeSkills[index], phase=elapsed*.65+index*1.7;
         token.velocity+=(-30*token.kick-6*token.velocity)*dt;
         token.kick+=token.velocity*dt;
-        token.object.position.set(s.x,s.y+(reduced.matches?0:Math.sin(phase)*.12),s.z);
+        token.object.position.set(s.x,s.y+(reduced.matches?0:Math.sin(phase)*.12),s.z+(selected===index?.22:0));
         token.object.rotation.set(s.rx+(reduced.matches?0:Math.cos(phase*.8)*.1),s.ry+(reduced.matches?0:Math.sin(phase)*.16+token.kick),s.turn+(reduced.matches?0:Math.sin(phase*.7)*.07+token.kick*.2));
-        token.object.scale.setScalar(s.size*(selected===index?1.04:1));
+        token.object.scale.setScalar(s.size*(selected===index?1.12:1));
       });
       sculptureVelocity+=(-24*sculptureKick-5*sculptureVelocity)*dt;sculptureKick+=sculptureVelocity*dt;
-      sculpture.rotation.set(.08+(reduced.matches?0:Math.sin(elapsed*.2)*.07+sculptureKick*.35),-.12+(reduced.matches?0:Math.sin(elapsed*.15)*.1+sculptureKick),.02);
+      sculpture.rotation.set(.08+(reduced.matches?0:Math.sin(elapsed*.2)*.07+sculptureKick*.35),-.12+(reduced.matches?0:Math.sin(elapsed*.15)*.1+sculptureKick+orbitYaw*.6),.02);
       orbitA.rotation.set(-1.02,-.12,.38+(reduced.matches?0:Math.sin(elapsed*.16)*.07));
       orbitB.rotation.set(.12,.95,.4+(reduced.matches?0:Math.sin(elapsed*.12)*.07));
       // Stay on the band centreline, keeping the bore tangent throughout the orbit.
@@ -259,14 +305,27 @@ if (section) {
       renderer.domElement.style.height=`${overscan*100}%`;
     };
     const resize=()=>{sizeCanvas();start();};
-    const move=(event:PointerEvent)=>{const box=stage.getBoundingClientRect();aimX=((event.clientX-box.left)/box.width-.5)*.18;aimY=((event.clientY-box.top)/box.height-.5)*.12;};
+    const move=(event:PointerEvent)=>{
+      const box=stage.getBoundingClientRect();
+      aimX=((event.clientX-box.left)/box.width-.5)*.32;
+      aimY=((event.clientY-box.top)/box.height-.5)*.22;
+      if(draggingId===event.pointerId && !reduced.matches){
+        const dx=event.clientX-lastDragX;
+        lastDragX=event.clientX;
+        orbitYaw+=dx*.0065;
+        orbitYawVel=dx*.18;
+        start();
+      }
+    };
+    const down=(event:PointerEvent)=>{if(event.button!==0)return;draggingId=event.pointerId;lastDragX=event.clientX;};
+    const up=(event:PointerEvent)=>{if(draggingId===event.pointerId)draggingId=null;};
     const leave=()=>{aimX=0;aimY=0;};
+    const onTheme=()=>{syncDarkTheme();renderer.render(scene,camera);start();};
     const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else start();};
-    const onMotion=()=>{tokens.forEach(t=>{t.kick=0;t.velocity=0;});sculptureKick=0;sculptureVelocity=0;cancelAnimationFrame(frame);frame=0;start();};
+    const onMotion=()=>{tokens.forEach(t=>{t.kick=0;t.velocity=0;});sculptureKick=0;sculptureVelocity=0;orbitYaw=0;orbitYawVel=0;cancelAnimationFrame(frame);frame=0;start();};
     const pulse=()=>{if(!reduced.matches)sculptureVelocity+=12;start();};
     const observer=new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
-      // Preload nearby, but play once only when enough of the model is actually on screen.
       if(entry.intersectionRatio>=.25)entered=true;
       if(visible)start();else{cancelAnimationFrame(frame);frame=0;}
     },{threshold:[0,.25]});
@@ -275,7 +334,10 @@ if (section) {
     disposeScene=()=>{
       if(cleaned)return;cleaned=true;activate=undefined;
       cancelAnimationFrame(frame);observer.disconnect();resizeObserver.disconnect();
-      stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerleave',leave);sculptureButton.removeEventListener('click',pulse);
+      stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerdown',down);stage.removeEventListener('pointerleave',leave);
+      window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+      document.removeEventListener('mori:theme-change',onTheme);
+      sculptureButton.removeEventListener('click',pulse);
       document.removeEventListener('visibilitychange',onVisibility);reduced.removeEventListener('change',onMotion);
       geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());environment.dispose();key.shadow.dispose();
       renderer.dispose();renderer.domElement.remove();delete stage.dataset.ready;delete stage.dataset.entering;delete stage.dataset.loading;
@@ -293,10 +355,17 @@ if (section) {
         const object=skill.id==='sql'?makeDatabase():makeLogo(sources[index],skill.id);
         group.add(object);tokens.push({object,kick:0,velocity:0});
       });
-      activate=index=>{if(!reduced.matches)tokens[index].velocity+=13;start();};
-      stage.addEventListener('pointermove',move);stage.addEventListener('pointerleave',leave);sculptureButton.addEventListener('click',pulse);
+      syncDarkTheme();
+      activate=index=>{if(!reduced.matches){tokens[index].velocity+=14;sculptureVelocity+=4.5;}start();};
+      stage.addEventListener('pointermove',move);stage.addEventListener('pointerdown',down);stage.addEventListener('pointerleave',leave);
+      window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+      document.addEventListener('mori:theme-change',onTheme);
+      sculptureButton.addEventListener('click',pulse);
       document.addEventListener('visibilitychange',onVisibility);reduced.addEventListener('change',onMotion);
-      stage.dataset.entering=String(!reduced.matches);
+      // If the visitor has already reached the static icons, replace them in place.
+      const bounds=stage.getBoundingClientRect();
+      if(bounds.top<innerHeight && bounds.bottom>0) enter=1.3;
+      stage.dataset.entering=String(enter<1.3 && !reduced.matches);
       observer.observe(stage);resizeObserver.observe(stage);stage.dataset.ready='true';delete stage.dataset.loading;resize();
     } catch(error){disposeScene();console.warn('Skills: using accessible static logos',error);}
   };

@@ -31,7 +31,7 @@ export type StoreSchema = z.infer<typeof storeSchema>;
 const blogCollection = defineCollection({ schema: blogSchema });
 const storeCollection = defineCollection({ schema: storeSchema });
 const casesCollection = defineCollection({
-    schema: z.object({ projectId: z.string(), updatedDate: z.coerce.date() })
+    schema: z.object({ projectId: z.string(), updatedDate: z.coerce.date(), lead: z.string().optional() })
 });
 
 export const collections = {

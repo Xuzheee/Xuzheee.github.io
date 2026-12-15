@@ -1,0 +1,2364 @@
+/* ==========================================================================
+   Mori Homepage C6Hero V2 — 90s Arcade Prussian-Blue Pixel Hangar,
+   Inside-Out Logistics Assembly & 14° Armored Blast-Gate Relay
+   ========================================================================== */
+.m-home-site {
+  --c4-red: var(--red, #e84632);
+  --c4-ink: var(--ink, #292825);
+  --c4-muted: var(--muted, #756f6b);
+  --c4-cream: var(--paper, #f6f4ee);
+  --c4-gutter: clamp(24px, 3.89vw, 80px);
+  --c4-font: Switzer, 'Mori Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --c4-mono: Switzer, ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.m-home-site main.m-home {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.m-home > .m-hero.m-c6-hero,
+html.m-home-paging .m-home > .m-hero.m-c6-hero {
+  --c4-accent-glow: 255 90 60;
+  --f-l: max(6%, calc(50% - 310px));
+  --f-r: min(94%, calc(50% + 310px));
+  --f-t: max(15%, calc(46.5% - 206px));
+  --f-b: min(78%, calc(46.5% + 206px));
+  --rig-x: 0;
+  --rig-y: 0;
+  --sub-x: 0;
+  --sub-y: 0;
+  --eye-x: 0;
+  --eye-y: 0;
+  --orb-x: 0;
+  --orb-y: 0;
+  --px: 28%;
+  --py: 50%;
+  --spot: 0;
+  --zone-balance: -0.35;
+  --c5-smooth: 0;
+  --c5-veil: 0;
+  --h-px: 0;
+  --h-py: 0;
+  --h-tilt-x: 0deg;
+  --h-tilt-y: 0deg;
+  --h-ready: 0;
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  height: 100svh;
+  min-height: 700px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c4-cream);
+  color: var(--c4-ink);
+  font-family: var(--c4-font);
+}
+
+.m-c6-hero.is-scrolled-past {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.m-c6-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(62% 58% at 24% 48%, rgb(255 255 255 / 55%) 0%, transparent 74%),
+    var(--c4-cream);
+}
+
+html[data-theme="dark"] .m-c6-viewport {
+  background:
+    radial-gradient(62% 58% at 24% 48%, rgb(255 245 230 / 4%) 0%, transparent 74%),
+    var(--c4-cream);
+}
+
+.m-c6-hero .m-c5-scroll-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: var(--c4-cream);
+  opacity: var(--c5-veil, 0);
+  will-change: opacity;
+}
+
+.m-home-site:has(.m-c6-hero) > .m-header {
+  background: linear-gradient(180deg, rgb(252 250 246 / 89%) 0%, rgb(243 240 233 / 86%) 100%);
+  backdrop-filter: blur(20px) saturate(110%);
+  -webkit-backdrop-filter: blur(20px) saturate(110%);
+}
+.m-home-site:has(.m-c6-hero) > .m-header.is-scrolled {
+  background: linear-gradient(180deg, rgb(251 249 245 / 95%) 0%, rgb(243 240 233 / 93%) 100%);
+}
+@media (min-width: 681px) {
+  .m-home-site:has(.m-c6-hero):not(.is-past-prologue) > .m-header.is-hidden {
+    transform: none;
+  }
+}
+
+.m-c6-hero[data-active-mode="games"] { --c4-accent-glow: 255 184 68; }
+.m-c6-hero[data-active-mode="movies"] { --c4-accent-glow: 255 214 138; }
+.m-c6-hero[data-active-mode="music"] { --c4-accent-glow: 255 112 142; }
+.m-c6-hero[data-active-mode="making"] { --c4-accent-glow: 255 244 228; }
+.m-c6-hero.is-overdrive { --c4-accent-glow: 255 208 82; }
+
+/* ==========================================================================
+   1. Cream Paper Artboard + Heavy-Ink Comic Panel Hangar -> 14° Stage Morph
+   ========================================================================== */
+.m-c6-paper-underlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  user-select: none;
+  color: var(--c4-ink);
+  font-family: var(--c4-mono);
+  background-color: var(--c4-cream);
+  background-image:
+    radial-gradient(58% 54% at 50% 47%, rgb(255 255 255 / 62%) 0%, transparent 74%),
+    linear-gradient(to right, #2928250d 1px, transparent 1px),
+    linear-gradient(to bottom, #2928250d 1px, transparent 1px),
+    linear-gradient(to right, #29282506 1px, transparent 1px),
+    linear-gradient(to bottom, #29282506 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+}
+html[data-theme="dark"] .m-c6-paper-underlay {
+  background-image:
+    radial-gradient(58% 54% at 50% 47%, rgb(255 245 230 / 4%) 0%, transparent 74%),
+    linear-gradient(to right, rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 2%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 2%) 1px, transparent 1px);
+}
+/* Subtle Diagonal Comic Ben-Day Halftone Corner Tint on the Outer Sheet */
+.m-c6-paper-underlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(232 70 50 / 15%) 1.25px, transparent 1.35px);
+  background-size: 9px 9px;
+  mask-image:
+    radial-gradient(42% 44% at 96% 6%, #000 0%, transparent 72%),
+    radial-gradient(38% 40% at 4% 94%, #000 0%, transparent 70%);
+  -webkit-mask-image:
+    radial-gradient(42% 44% at 96% 6%, #000 0%, transparent 72%),
+    radial-gradient(38% 40% at 4% 94%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
+html[data-c6-intro="cold"] .m-c6-paper-underlay {
+  display: block;
+}
+html[data-c6-intro="opening"] .m-c6-paper-underlay {
+  display: block;
+  animation: c6-paper-handoff 320ms ease 60ms forwards;
+}
+@keyframes c6-paper-handoff {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 1A-1. Top & Bottom Editorial Issue Rules & CMYK Registration Marks */
+.m-c6-sheet-top,
+.m-c6-sheet-bottom {
+  position: absolute;
+  left: var(--c4-gutter);
+  right: var(--c4-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: color-mix(in srgb, var(--c4-ink) 56%, transparent);
+}
+.m-c6-sheet-top {
+  top: clamp(18px, 2.5vh, 30px);
+  padding-bottom: 11px;
+  border-bottom: 1px solid color-mix(in srgb, var(--c4-ink) 16%, transparent);
+}
+.m-c6-sheet-bottom {
+  bottom: clamp(18px, 2.5vh, 28px);
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in srgb, var(--c4-ink) 16%, transparent);
+}
+.m-c6-sheet-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.m-c6-sheet-brand b {
+  color: color-mix(in srgb, var(--c4-ink) 84%, transparent);
+  font-weight: 800;
+}
+.m-c6-sheet-brand em {
+  font-style: normal;
+  opacity: .72;
+}
+.m-c6-sheet-mark {
+  width: 8px;
+  height: 8px;
+  background: var(--c4-red);
+  border: 1.5px solid var(--c4-ink);
+}
+.m-c6-sheet-ruler,
+.m-c6-sheet-scale {
+  opacity: .56;
+  letter-spacing: .2em;
+  font-size: 9.5px;
+}
+.m-c6-sheet-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.m-c6-cmyk {
+  display: inline-flex;
+  gap: 4px;
+}
+.m-c6-cmyk i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid color-mix(in srgb, var(--c4-ink) 45%, transparent);
+}
+.m-c6-cmyk .is-k { background: #191817; }
+.m-c6-cmyk .is-r { background: #e84632; }
+.m-c6-cmyk .is-y { background: #ffd454; }
+.m-c6-cmyk .is-c { background: #38bdf8; }
+
+/* 1A-2. Tilted Halftone Ben-Day Backing Mat behind the Central Comic Panel */
+.m-c6-halftone-mat {
+  position: absolute;
+  left: calc(var(--f-l) - 28px);
+  top: calc(var(--f-t) - 22px);
+  width: calc(var(--f-r) - var(--f-l) + 56px);
+  height: calc(var(--f-b) - var(--f-t) + 52px);
+  background-color: rgb(232 70 50 / 5%);
+  background-image: radial-gradient(rgb(232 70 50 / 24%) 1.3px, transparent 1.4px);
+  background-size: 8px 8px;
+  border: 1px dashed color-mix(in srgb, var(--c4-ink) 24%, transparent);
+  transform: rotate(-2.2deg);
+}
+html[data-c6-intro="cold"] .m-c6-halftone-mat {
+  transform: translate3d(calc(var(--h-px, 0) * -6px), calc(var(--h-py, 0) * -4px), 0) rotate(-2.2deg);
+}
+html[data-theme="dark"] .m-c6-halftone-mat {
+  background-color: rgb(232 70 50 / 7%);
+  background-image: radial-gradient(rgb(232 70 50 / 28%) 1.3px, transparent 1.4px);
+}
+.m-c6-crop {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--c4-red);
+  border-style: solid;
+  opacity: .65;
+}
+.m-c6-crop.is-tl { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+.m-c6-crop.is-tr { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+.m-c6-crop.is-bl { bottom: -4px; left: -4px; border-width: 0 0 2px 2px; }
+.m-c6-crop.is-br { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+
+/* 1A-3. Left & Right Engineering Blueprint Margin Wings */
+.m-c6-wing-left,
+.m-c6-wing-right {
+  position: absolute;
+  top: 47.5%;
+  transform: translateY(-50%);
+  width: clamp(172px, calc(var(--f-l) - var(--c4-gutter) - 52px), 244px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.m-c6-wing-left {
+  left: var(--c4-gutter);
+}
+.m-c6-wing-right {
+  right: var(--c4-gutter);
+  align-items: flex-end;
+  text-align: right;
+}
+html[data-c6-intro="opening"] .m-c6-wing-left {
+  animation: c6-wing-left-out 240ms ease forwards;
+}
+@keyframes c6-wing-left-out {
+  to { opacity: 0; transform: translate(-18px, -50%); }
+}
+
+.m-c6-wing-watermark {
+  position: absolute;
+  left: -8px;
+  top: -54px;
+  font-family: Anton, var(--c4-font);
+  font-size: 128px;
+  line-height: .85;
+  color: transparent;
+  -webkit-text-stroke: 1.2px color-mix(in srgb, var(--c4-ink) 9%, transparent);
+  z-index: -1;
+}
+
+.m-c6-wing-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: color-mix(in srgb, var(--c4-ink) 52%, transparent);
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--c4-ink) 14%, transparent);
+  width: 100%;
+}
+
+.m-c6-ortho-card {
+  position: relative;
+  width: 100%;
+}
+.m-c6-ortho-svg {
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  color: color-mix(in srgb, var(--c4-ink) 44%, transparent);
+}
+.m-c6-ortho-svg .is-accent,
+.m-c6-compass-svg .is-accent {
+  stroke: var(--c4-red);
+}
+.m-c6-ortho-svg .is-accent-fill,
+.m-c6-compass-svg .is-accent-fill {
+  fill: var(--c4-red);
+  font-family: var(--c4-mono);
+}
+
+/* Live 6-Step Stamped Engineering Inspection Checklist */
+.m-c6-spec-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+.m-c6-spec-item {
+  display: grid;
+  grid-template-columns: 12px 20px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: color-mix(in srgb, var(--c4-ink) 34%, transparent);
+  transition: color 160ms ease, transform 160ms ease;
+}
+.m-c6-spec-box {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c4-ink) 32%, transparent);
+  position: relative;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.m-c6-spec-idx {
+  opacity: .68;
+}
+.m-c6-spec-ok {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 4px;
+  color: var(--c4-red);
+  border: 1px solid rgb(232 70 50 / 45%);
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(.2, .9, .3, 1.2);
+}
+.m-c6-spec-item.is-active {
+  color: color-mix(in srgb, var(--c4-ink) 78%, transparent);
+  transform: translateX(3px);
+}
+.m-c6-spec-item.is-active .m-c6-spec-box {
+  border-color: var(--c4-red);
+  background: rgb(232 70 50 / 18%);
+}
+.m-c6-spec-item.is-done {
+  color: color-mix(in srgb, var(--c4-ink) 74%, transparent);
+}
+.m-c6-spec-item.is-done .m-c6-spec-box {
+  border-color: var(--c4-red);
+  background: var(--c4-red);
+}
+.m-c6-spec-item.is-done .m-c6-spec-box::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0px;
+  width: 3px;
+  height: 6px;
+  border: solid #fffaf2;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(42deg);
+}
+.m-c6-spec-item.is-done .m-c6-spec-ok {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Right Wing: 14° Stage Compass Dial & Rubber Launch Stamp */
+.m-c6-compass-wrap {
+  position: relative;
+  width: min(176px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.m-c6-compass-svg {
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--c4-ink) 44%, transparent);
+  animation: c6-spin-slow 38s linear infinite;
+}
+.m-c6-compass-core {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.m-c6-compass-core span {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: color-mix(in srgb, var(--c4-ink) 48%, transparent);
+}
+.m-c6-compass-core strong {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--c4-ink) 82%, transparent);
+}
+
+.m-c6-wing-telemetry {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--c4-ink) 14%, transparent);
+}
+.m-c6-wing-telemetry > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  letter-spacing: .13em;
+}
+.m-c6-wing-telemetry span {
+  color: color-mix(in srgb, var(--c4-ink) 44%, transparent);
+}
+.m-c6-wing-telemetry b {
+  color: color-mix(in srgb, var(--c4-ink) 76%, transparent);
+  font-weight: 800;
+}
+
+.m-c6-launch-stamp {
+  padding: 4px 10px;
+  border: 2px solid var(--c4-red);
+  color: var(--c4-red);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  transform: rotate(-4deg) scale(1.3);
+  opacity: 0;
+  box-shadow: inset 0 0 0 1px rgb(232 70 50 / 25%);
+  transition: opacity 140ms ease, transform 180ms cubic-bezier(.18, .9, .28, 1.25);
+}
+.m-c6-launch-stamp.is-stamped {
+  opacity: .92;
+  transform: rotate(-4deg) scale(1);
+}
+
+.m-c6-paper-cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  opacity: .28;
+}
+.m-c6-paper-cross::before,
+.m-c6-paper-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--c4-ink);
+}
+.m-c6-paper-cross::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.m-c6-paper-cross::after { left: 0; top: 6px; width: 13px; height: 1px; }
+.m-c6-paper-cross.is-tl { left: calc(var(--c4-gutter) - 18px); top: clamp(54px, 6.2vh, 72px); }
+.m-c6-paper-cross.is-tr { right: calc(var(--c4-gutter) - 18px); top: clamp(54px, 6.2vh, 72px); }
+.m-c6-paper-cross.is-bl { left: calc(var(--c4-gutter) - 18px); bottom: clamp(54px, 6.2vh, 70px); }
+.m-c6-paper-cross.is-br { right: calc(var(--c4-gutter) - 18px); bottom: clamp(54px, 6.2vh, 70px); }
+
+/* Hard Comic Offset Print Shadow sitting directly on the #f6f4ee Cream Paper! */
+.m-c6-comic-shadow {
+  display: none;
+  position: fixed;
+  left: var(--f-l);
+  top: var(--f-t);
+  width: calc(var(--f-r) - var(--f-l));
+  height: calc(var(--f-b) - var(--f-t));
+  z-index: 19;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(-45deg, #22201e 0 3px, #2d2b28 3px 6px);
+  border: 2px solid #141312;
+  transform: translate3d(10px, 10px, 0);
+  box-shadow: 4px 4px 0 rgb(232 70 50 / 28%);
+}
+html[data-theme="dark"] .m-c6-comic-shadow {
+  background: #070709;
+  box-shadow: 4px 4px 0 rgb(232 70 50 / 42%);
+}
+html[data-c6-intro="cold"] .m-c6-comic-shadow {
+  display: block;
+  transform: translate3d(calc(11px - var(--h-px, 0) * 9px), calc(11px - var(--h-py, 0) * 7px), 0);
+  box-shadow: 4px 4px 0 rgb(232 70 50 / 32%), 10px 14px 28px rgb(16 14 12 / 24%);
+}
+html[data-theme="dark"][data-c6-intro="cold"] .m-c6-comic-shadow {
+  box-shadow: 4px 4px 0 rgb(232 70 50 / 46%), 10px 14px 30px rgb(0 0 0 / 55%);
+}
+html[data-c6-intro="opening"] .m-c6-comic-shadow {
+  display: block;
+  animation: c6-comic-shadow-burst 420ms cubic-bezier(.52, 0, .18, 1) forwards;
+}
+@keyframes c6-comic-shadow-burst {
+  0% { opacity: 1; transform: translate3d(10px, 10px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(26vw, 4px, 0) scale(1.18, 1.55) skewX(-6deg); }
+}
+
+.m-c6-hangar-shell {
+  --pre-warm: 0;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  /* Centered Comic Panel 4-Vertex Polygon (Morphs 1:1 into Homepage Right 14° Stage!) */
+  clip-path: polygon(var(--f-l) var(--f-t), var(--f-r) var(--f-t), var(--f-r) var(--f-b), var(--f-l) var(--f-b));
+  transform-origin: 50% 46.5%;
+  will-change: clip-path, opacity, transform;
+}
+
+html[data-c6-intro="cold"] .m-c6-hangar-shell {
+  display: block;
+  transform: perspective(1200px) rotateX(var(--h-tilt-x, 0deg)) rotateY(var(--h-tilt-y, 0deg));
+}
+
+/* Seamless 4-Corner Polygon Morph: Centered Comic Panel -> Exact 46% 14° Right Vermilion Stage! */
+html[data-c6-intro="opening"] .m-c6-hangar-shell {
+  display: block;
+  pointer-events: none;
+  animation:
+    c6-shell-retract 720ms cubic-bezier(.56, 0, .14, 1) 30ms forwards,
+    c6-shell-handoff 200ms ease 730ms forwards;
+}
+
+@keyframes c6-shell-retract {
+  from {
+    clip-path: polygon(var(--f-l) var(--f-t), var(--f-r) var(--f-t), var(--f-r) var(--f-b), var(--f-l) var(--f-b));
+  }
+  to {
+    clip-path: polygon(60.44% 0%, 100% 0%, 100% 100%, 54% 100%);
+  }
+}
+@keyframes c6-shell-handoff {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.m-c6-hangar {
+  position: absolute;
+  inset: 0;
+  /* Rich Comic-Book Indigo Hangar Interior */
+  background:
+    radial-gradient(42% 48% at 50% 47%, #223052 0%, #172138 56%, #121728 100%);
+}
+
+/* Pre-Launch Warm Skylight Wash (primes the Comic Panel before Vermilion Morph!) */
+.m-c6-skylight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(48% 46% at 50% 24%, rgb(246 244 238 / 32%) 0%, rgb(246 244 238 / 10%) 52%, transparent 80%),
+    radial-gradient(42% 42% at 54% 52%, rgb(232 70 50 / 26%) 0%, transparent 72%);
+  opacity: var(--pre-warm, 0);
+  pointer-events: none;
+  transition: opacity 120ms linear;
+}
+
+.m-c6-back-canvas,
+.m-c6-front-canvas,
+.m-c6-sparks-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.m-c6-back-canvas,
+.m-c6-front-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.m-c6-front-canvas {
+  z-index: 6;
+}
+
+.m-c6-hangar-vignette {
+  position: absolute;
+  left: var(--f-l);
+  top: var(--f-t);
+  width: calc(var(--f-r) - var(--f-l));
+  height: calc(var(--f-b) - var(--f-t));
+  background: radial-gradient(76% 74% at 50% 50%, transparent 56%, rgb(8 11 20 / 52%) 100%);
+  box-shadow:
+    inset 0 10px 24px rgb(4 7 15 / 55%),
+    inset 0 -8px 18px rgb(4 7 15 / 45%);
+  pointer-events: none;
+}
+
+/* Thermal Vermilion Morph Layer: matches .m-c6-panel 1:1 as Comic Panel expands into the 46% Stage! */
+.m-c6-stage-morph {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(64% 58% at 77% 46%, rgb(255 156 112 / 30%) 0%, transparent 68%),
+    linear-gradient(160deg, #eb4b36 0%, #dc3e2b 58%, #c23221 100%);
+}
+html[data-c6-intro="opening"] .m-c6-stage-morph {
+  animation: c6-morph-vermilion 560ms cubic-bezier(.32, 0, .24, 1) 80ms forwards;
+}
+@keyframes c6-morph-vermilion {
+  0% { opacity: 0; }
+  42% { opacity: .68; }
+  100% { opacity: 1; }
+}
+
+/* Post-Intro & Morph-Burst Sparks Canvas */
+.m-c6-sparks-canvas {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+}
+.m-c6-hero.is-sparking .m-c6-sparks-canvas {
+  display: block;
+}
+
+/* ==========================================================================
+   1B. Heavy-Ink Comic Panel Frame + Top Issue Stamp + Vermilion Stepped Ribbon
+   ========================================================================== */
+.m-c6-comic-chrome {
+  display: none;
+  position: fixed;
+  left: var(--f-l);
+  top: var(--f-t);
+  width: calc(var(--f-r) - var(--f-l));
+  height: calc(var(--f-b) - var(--f-t));
+  z-index: 26;
+  pointer-events: none;
+  user-select: none;
+}
+html[data-c6-intro="cold"] .m-c6-comic-chrome {
+  display: block;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(var(--h-tilt-x, 0deg)) rotateY(var(--h-tilt-y, 0deg));
+}
+html[data-c6-intro="opening"] .m-c6-comic-chrome {
+  display: block;
+  animation: c6-comic-frame-expand 440ms cubic-bezier(.54, 0, .18, 1) forwards;
+}
+@keyframes c6-comic-frame-expand {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26vw, 0, 0) scale(1.22, 1.65) skewX(-6deg);
+  }
+}
+
+/* Crisp 4px Heavy-Ink Comic Panel Rule + Inner Cream Gutter Hairline + Halftone Corner Accents */
+.m-c6-comic-border {
+  position: absolute;
+  inset: -3px;
+  border: 4px solid #141312;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(246 244 238 / 52%),
+    inset 0 0 0 4px rgb(7 8 16 / 82%);
+  overflow: hidden;
+}
+html[data-theme="dark"] .m-c6-comic-border {
+  outline: 1.5px solid rgb(246 244 238 / 28%);
+}
+
+.m-c6-comic-halftone {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  background-image: radial-gradient(rgb(255 212 84 / 32%) 1.2px, transparent 1.3px);
+  background-size: 6px 6px;
+  pointer-events: none;
+}
+.m-c6-comic-halftone.is-tl {
+  top: 4px;
+  left: 4px;
+  mask-image: linear-gradient(135deg, #000 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 72%);
+}
+.m-c6-comic-halftone.is-br {
+  right: 4px;
+  bottom: 4px;
+  background-image: radial-gradient(rgb(232 70 50 / 38%) 1.2px, transparent 1.3px);
+  mask-image: linear-gradient(315deg, #000 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(315deg, #000 0%, transparent 72%);
+}
+
+/* Top-Left Pinned Comic Issue Caption Box */
+.m-c6-comic-caption {
+  position: absolute;
+  top: -13px;
+  left: 16px;
+  height: 24px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #faf7f0;
+  color: #191817;
+  border: 2.5px solid #141312;
+  box-shadow: 3px 3px 0 #141312;
+  font-family: var(--c4-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  transform: skewX(-7deg);
+}
+html[data-c6-intro="cold"] .m-c6-comic-caption {
+  transform: translate3d(calc(var(--h-px, 0) * 5px), calc(var(--h-py, 0) * 3.5px), 24px) skewX(-7deg);
+  box-shadow: calc(4px - var(--h-px, 0) * 2px) calc(4px - var(--h-py, 0) * 2px) 0 #141312;
+}
+.m-c6-comic-caption span {
+  transform: skewX(7deg);
+}
+.m-c6-caption-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--c4-red);
+  border: 1.5px solid #141312;
+  flex-shrink: 0;
+}
+
+/* Top-Right Integrated Comic Tab SKIP Button */
+.m-c6-skip {
+  pointer-events: auto;
+  position: absolute;
+  top: -13px;
+  right: 16px;
+  height: 24px;
+  padding: 0 11px;
+  border: 2.5px solid #141312;
+  background: #1b2438;
+  color: #f6f4ee;
+  box-shadow: 3px 3px 0 #141312;
+  font-family: var(--c4-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  cursor: pointer;
+  transform: skewX(-7deg);
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+html[data-c6-intro="cold"] .m-c6-skip {
+  transform: translate3d(calc(var(--h-px, 0) * 5px), calc(var(--h-py, 0) * 3.5px), 24px) skewX(-7deg);
+  box-shadow: calc(4px - var(--h-px, 0) * 2px) calc(4px - var(--h-py, 0) * 2px) 0 #141312;
+}
+.m-c6-skip:hover {
+  background: var(--c4-red);
+  color: #fffaf2;
+  transform: translate3d(calc(var(--h-px, 0) * 5px), calc(var(--h-py, 0) * 3.5px - 1px), 24px) skewX(-7deg);
+}
+
+/* Bottom Enlarged Comic Issue Vermilion Stepped Progress Ribbon (34px tall, 16 Cel-Shaded Steps!) */
+.m-c6-comic-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: min(468px, calc(100% - 28px));
+  height: 34px;
+  background: #0f1422;
+  border: 3px solid #141312;
+  box-shadow: 5px 5px 0 #141312;
+  transform: translateX(-50%) skewX(-9deg);
+  overflow: hidden;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(.2, .9, .3, 1.2);
+}
+html[data-c6-intro="cold"] .m-c6-comic-ribbon {
+  transform: translate3d(calc(-50% + var(--h-px, 0) * 7px), calc(var(--h-py, 0) * 4px), 32px) skewX(-9deg);
+  box-shadow:
+    calc(6px - var(--h-px, 0) * 3px) calc(6px - var(--h-py, 0) * 2.5px) 0 #141312,
+    0 10px 18px rgb(10 12 20 / 28%);
+}
+.m-c6-comic-ribbon.is-ready {
+  background: #c83321;
+  box-shadow:
+    calc(7px - var(--h-px, 0) * 3px) calc(7px - var(--h-py, 0) * 2.5px) 0 #141312,
+    0 0 18px rgb(232 70 50 / 38%),
+    0 10px 20px rgb(10 12 20 / 32%);
+  transform: translate3d(calc(-50% + var(--h-px, 0) * 7px), calc(var(--h-py, 0) * 4px), 32px) skewX(-9deg) scale(1.02);
+}
+
+.m-c6-ribbon-cells {
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+.m-c6-ribbon-cell {
+  display: block;
+  background: #1c263d;
+  box-shadow: inset 0 2px 0 rgb(148 163 184 / 14%);
+  transition: background-color 90ms linear;
+}
+/* Stepped Vermilion Comic Fill */
+.m-c6-ribbon-cell.is-lit {
+  background: linear-gradient(180deg, #ff7b5c 0 30%, #e84632 30% 82%, #b92b1b 82% 100%);
+}
+/* Active Leading Gold-Ivory Spark Step */
+.m-c6-ribbon-cell.is-head {
+  background: linear-gradient(180deg, #fffaf2 0 36%, #ffd454 36% 84%, #f59e0b 84% 100%);
+  box-shadow: 0 0 8px rgb(255 212 84 / 72%);
+}
+/* 100% READY: Full Solid Vermilion Stage Color Echo! */
+.m-c6-comic-ribbon.is-ready .m-c6-ribbon-cell {
+  background: linear-gradient(180deg, #ff7759 0 28%, #eb4b36 28% 78%, #c53120 78% 100%);
+  box-shadow: none;
+}
+
+.m-c6-ribbon-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 25%, rgb(255 250 242 / 58%) 50%, transparent 75%);
+  transform: translateX(-125%);
+}
+.m-c6-comic-ribbon.is-ready .m-c6-ribbon-sheen {
+  animation: c6-ribbon-flash 680ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes c6-ribbon-flash {
+  from { transform: translateX(-125%); }
+  to { transform: translateX(125%); }
+}
+
+.m-c6-ribbon-copy {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--c4-mono);
+  transform: skewX(9deg);
+  text-shadow:
+    -1.5px -1.5px 0 #10131d,
+     1.5px -1.5px 0 #10131d,
+    -1.5px  1.5px 0 #10131d,
+     1.5px  1.5px 0 #10131d,
+     0 2px 0 #10131d;
+}
+.m-c6-ribbon-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  color: #fffaf2;
+}
+.m-c6-ribbon-left b {
+  font-weight: 900;
+}
+.m-c6-ribbon-sep {
+  font-style: normal;
+  color: #ffd454;
+}
+.m-c6-deck-tag {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: #ffd454;
+}
+.m-c6-comic-ribbon.is-ready .m-c6-deck-tag,
+.m-c6-comic-ribbon.is-ready .m-c6-ribbon-sep {
+  color: #fffaf2;
+}
+.m-c6-deck-pct {
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  font-variant-numeric: tabular-nums;
+  color: #ffd454;
+  transition: color 160ms ease;
+}
+.m-c6-deck-pct.is-ready {
+  color: #fffaf2;
+}
+
+/* ==========================================================================
+   2. Miniature ~27svh MORI-01 Rig + 1:1 Stage Core-Shift Morph into 'M'
+   ========================================================================== */
+.m-c6-mech-berth {
+  --p-wire: 0;
+  --wire-alpha: 0;
+  --p-endo: 0;
+  --p-torso: 0;
+  --p-core: 0;
+  --p-leg-l: 0;
+  --p-leg-r: 0;
+  --p-pelvis: 0;
+  --arm-l-x: -44%;
+  --arm-l-y: 36%;
+  --arm-l-a: 0;
+  --arm-l-rot: -10deg;
+  --arm-r-x: 44%;
+  --arm-r-y: 34%;
+  --arm-r-a: 0;
+  --arm-r-rot: 10deg;
+  --p-arm-l-lock: 0;
+  --p-arm-r-lock: 0;
+  --p-head: 0;
+  --p-vfin: 0;
+  --check-gap: 0px;
+  --p-ignite: 0;
+  --laser-y: 100%;
+  --laser-alpha: 0;
+  --flare-scale: 0;
+  --idle-y: 0px;
+  --hangar-px: 0px;
+  --hangar-py: 0px;
+  --berth-pop: 1;
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 46.5%;
+  width: 224px;
+  aspect-ratio: 448 / 600;
+  transform: translate3d(calc(-50% + var(--hangar-px, 0px)), calc(-50% + var(--idle-y, 0px) + var(--hangar-py, 0px)), 0);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 25;
+}
+html[data-c6-intro="cold"] .m-c6-mech-berth {
+  transform:
+    translate3d(
+      calc(-50% + var(--hangar-px, 0px)),
+      calc(-50% + var(--idle-y, 0px) + var(--hangar-py, 0px)),
+      0
+    )
+    perspective(1200px)
+    rotateX(var(--h-tilt-x, 0deg))
+    rotateY(var(--h-tilt-y, 0deg))
+    scale(var(--berth-pop, 1));
+}
+html[data-c6-intro="cold"] .m-c6-mech-berth.is-popout {
+  z-index: 27;
+}
+html[data-c6-intro="cold"] .m-c6-mech-berth.is-popout .m-c6-rig {
+  filter: drop-shadow(calc(var(--h-px, 0) * -6px + 6px) 10px 0 rgb(7 8 16 / 46%));
+}
+
+@media (max-height: 820px) {
+  .m-home > .m-hero.m-c6-hero,
+  html.m-home-paging .m-home > .m-hero.m-c6-hero {
+    --f-l: max(6%, calc(50% - 280px));
+    --f-r: min(94%, calc(50% + 280px));
+    --f-t: max(14%, calc(46.5% - 182px));
+    --f-b: min(79%, calc(46.5% + 182px));
+  }
+  .m-c6-mech-berth {
+    width: 192px;
+  }
+}
+
+html[data-c6-intro="cold"] .m-c6-mech-berth,
+html[data-c6-intro="opening"] .m-c6-mech-berth {
+  display: block;
+}
+
+/* 1:1 Core-Shift Relay: MORI-01 leaps out of the Comic Panel directly to (77.5%, 48%) & condenses into the 'M' Emblem! */
+html[data-c6-intro="opening"] .m-c6-mech-berth {
+  z-index: 28;
+  animation: c6-stage-dock-morph 490ms cubic-bezier(.52, 0, .18, 1) forwards;
+}
+html[data-c6-intro="opening"] .m-c6-mech-berth .m-c6-rig {
+  animation: c6-rig-incandescence 490ms ease-in forwards;
+}
+@keyframes c6-stage-dock-morph {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(calc(-50% + 1.8vw), calc(-50% + 5px), 0) rotate(4deg) scale(1.03, .97);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(calc(-50% + 27.5vw), calc(-50% + 1.5vh), 0) rotate(-3deg) scale(.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50% + 27.5vw), calc(-50% + 1.5vh), 0) rotate(-4deg) scale(.56);
+    opacity: 0;
+  }
+}
+@keyframes c6-rig-incandescence {
+  0%, 36% { filter: none; }
+  74% { filter: brightness(2.8) saturate(.45) drop-shadow(0 0 18px #fffaf2); }
+  100% { filter: brightness(4) saturate(0) drop-shadow(0 0 28px #ffd484); }
+}
+
+.m-c6-thruster-plume {
+  position: absolute;
+  left: 16%;
+  top: 46%;
+  width: 95%;
+  height: 28%;
+  background: linear-gradient(90deg, transparent 0%, rgb(232 70 50 / 65%) 42%, #ffd484 78%, #fffaf2 100%);
+  transform: translateX(-85%) scaleX(0);
+  transform-origin: right center;
+  opacity: 0;
+  filter: blur(4px);
+}
+html[data-c6-intro="opening"] .m-c6-thruster-plume {
+  animation: c6-plume-dash 430ms ease-out forwards;
+}
+@keyframes c6-plume-dash {
+  0%, 14% { opacity: 0; transform: translateX(-85%) scaleX(.15); }
+  45% { opacity: .92; transform: translateX(-95%) scaleX(1.35); }
+  100% { opacity: 0; transform: translateX(-55%) scaleX(.3); }
+}
+
+.m-c6-hangar-aura {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 6%;
+  bottom: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 54% 36%, rgb(103 232 249 / 22%) 0%, rgb(255 196 108 / 10%) 48%, transparent 74%);
+  opacity: calc(.18 + var(--p-ignite, 0) * .72);
+}
+
+.m-c6-ground-shadow {
+  position: absolute;
+  left: 52%;
+  top: 98.2%;
+  width: 84%;
+  height: 3.6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(4 6 12 / 90%) 0%, rgb(4 6 12 / 40%) 56%, transparent 82%);
+  transform: translate(-50%, -50%) scaleX(calc(.32 + var(--p-endo, 0) * .68));
+  opacity: clamp(0, calc(var(--p-endo, 0) * 1.6), 1);
+}
+
+.m-c6-recoil,
+.m-c6-rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 52% 96%;
+}
+.m-c6-recoil.is-thud-v { animation: c6-thud-v 220ms steps(4, end); }
+.m-c6-recoil.is-slam-h { animation: c6-slam-h 240ms steps(5, end); }
+@keyframes c6-thud-v {
+  0% { transform: translate3d(0, 0, 0); }
+  30% { transform: translate3d(0, 3px, 0); }
+  65% { transform: translate3d(0, -1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes c6-slam-h {
+  0% { transform: scale(1); }
+  30% { transform: scaleX(.978) scaleY(1.01); }
+  65% { transform: scaleX(1.006) scaleY(.996); }
+  100% { transform: scale(1); }
+}
+
+.m-c6-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 01: Cyan Holographic Blueprint */
+.m-c6-part.is-blueprint {
+  opacity: var(--wire-alpha, 0);
+  clip-path: inset(calc((1 - var(--p-wire, 0)) * 100%) 0 0 0);
+}
+
+/* 02: Slender Comic-Shaded Hydraulic Endoskeleton */
+.m-c6-part.is-endo {
+  opacity: clamp(0, calc(var(--p-endo, 0) * 3.5), 1);
+  transform-origin: 52% 62%;
+  transform:
+    translate3d(0, calc((1 - var(--p-endo, 0)) * -18%), 0)
+    scale(calc(.92 + min(1, var(--p-endo, 0)) * .08));
+}
+
+/* 03: Left & Right Legs (Staggered side-clamp with hip ball-joint rotation & Z-depth shadow) */
+.m-c6-part.is-leg-l {
+  opacity: clamp(0, calc(var(--p-leg-l, 0) * 3.8), 1);
+  transform-origin: 47.5% 43%;
+  transform:
+    translate3d(calc((1 - var(--p-leg-l, 0)) * -24% - var(--check-gap, 0px)), calc((1 - var(--p-leg-l, 0)) * 4%), 0)
+    rotate(calc((1 - var(--p-leg-l, 0)) * 5deg))
+    scale(calc(.93 + min(1, var(--p-leg-l, 0)) * .07));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-leg-l, 0))) * -5px)
+    calc(max(0, calc(1 - var(--p-leg-l, 0))) * 7px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-leg-l, 0)) * .52), .52))
+  );
+}
+.m-c6-part.is-leg-r {
+  opacity: clamp(0, calc(var(--p-leg-r, 0) * 3.8), 1);
+  transform-origin: 64.2% 43.5%;
+  transform:
+    translate3d(calc((1 - var(--p-leg-r, 0)) * 24% + var(--check-gap, 0px)), calc((1 - var(--p-leg-r, 0)) * 4%), 0)
+    rotate(calc((1 - var(--p-leg-r, 0)) * -5deg))
+    scale(calc(.93 + min(1, var(--p-leg-r, 0)) * .07));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-leg-r, 0))) * 5px)
+    calc(max(0, calc(1 - var(--p-leg-r, 0))) * 7px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-leg-r, 0)) * .52), .52))
+  );
+}
+
+/* 04: Left & Right Gauntlet Arms (Hoisted off dollies -> Z-scale & tightening cast drop-shadow!) */
+.m-c6-part.is-arm-l {
+  opacity: var(--arm-l-a, 0);
+  transform-origin: 39% 30%;
+  transform:
+    translate3d(calc(var(--arm-l-x, 0%) - var(--check-gap, 0px)), var(--arm-l-y, 0%), 0)
+    rotate(var(--arm-l-rot, 0deg))
+    scale(calc(1 + max(0, calc(1 - var(--p-arm-l-lock, 0))) * .10));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-arm-l-lock, 0))) * -6px)
+    calc(max(0, calc(1 - var(--p-arm-l-lock, 0))) * 8px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-arm-l-lock, 0)) * .56), .56))
+  );
+}
+.m-c6-part.is-arm-r {
+  opacity: var(--arm-r-a, 0);
+  transform-origin: 66% 30%;
+  transform:
+    translate3d(calc(var(--arm-r-x, 0%) + var(--check-gap, 0px)), var(--arm-r-y, 0%), 0)
+    rotate(var(--arm-r-rot, 0deg))
+    scale(calc(1 + max(0, calc(1 - var(--p-arm-r-lock, 0))) * .10));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-arm-r-lock, 0))) * 6px)
+    calc(max(0, calc(1 - var(--p-arm-r-lock, 0))) * 8px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-arm-r-lock, 0)) * .56), .56))
+  );
+}
+
+/* 05: Hinged V-Fins & 'M'-Visor Head (Approaches from foreground Z with tightening neck shadow!) */
+.m-c6-part.is-head {
+  opacity: clamp(0, calc(var(--p-head, 0) * 3.8), 1);
+  transform-origin: 52% 20%;
+  transform:
+    translate3d(0, calc((1 - var(--p-head, 0)) * -18%), 0)
+    scale(calc(1 + max(0, calc(1 - var(--p-head, 0))) * .10));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-head, 0))) * 3px)
+    calc(max(0, calc(1 - var(--p-head, 0))) * 7px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-head, 0)) * .54), .54))
+  );
+}
+.m-c6-part.is-vfin-l {
+  opacity: clamp(0, calc(var(--p-head, 0) * 3.8), 1);
+  transform-origin: 50.7% 14.5%;
+  transform:
+    translate3d(0, calc((1 - var(--p-head, 0)) * -18%), 0)
+    rotate(calc((1 - var(--p-vfin, 0)) * 36deg + var(--check-gap, 0px) * .8deg));
+}
+.m-c6-part.is-vfin-r {
+  opacity: clamp(0, calc(var(--p-head, 0) * 3.8), 1);
+  transform-origin: 54.5% 14.5%;
+  transform:
+    translate3d(0, calc((1 - var(--p-head, 0)) * -18%), 0)
+    rotate(calc((1 - var(--p-vfin, 0)) * -36deg - var(--check-gap, 0px) * .8deg));
+}
+
+/* 06: Vermilion Chest Shell (Approaches from front-top with tightening comic-ink shadow!) */
+.m-c6-part.is-torso {
+  opacity: clamp(0, calc(var(--p-torso, 0) * 3.8), 1);
+  transform-origin: 54% 34%;
+  transform:
+    translate3d(0, calc((1 - var(--p-torso, 0)) * -11%), 0)
+    scale(calc(1 + max(0, calc(1 - var(--p-torso, 0))) * .13));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-torso, 0))) * 5px)
+    calc(max(0, calc(1 - var(--p-torso, 0))) * 9px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-torso, 0)) * .62), .62))
+  );
+}
+
+/* 07: Standalone Octagonal Cyan Reactor Canister (Rises off Forklift & punches into Chest Cavity!) */
+.m-c6-part.is-core {
+  opacity: clamp(0, calc(var(--p-core, 0) * 4), 1);
+  transform-origin: 56.4% 32.3%;
+  transform:
+    translate3d(calc((1 - var(--p-core, 0)) * 18%), calc((1 - var(--p-core, 0)) * 32%), 0)
+    scale(var(--core-scale, 1));
+  filter: drop-shadow(
+    calc(max(0, calc(1 - var(--p-core, 0))) * -4px)
+    calc(max(0, calc(1 - var(--p-core, 0))) * 7px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-core, 0)) * .55), .55))
+  );
+}
+
+/* 08: Pelvic Skirt & Central Thruster Block (Clamps upward from foreground Z to lock Waist Plug!) */
+.m-c6-part.is-pelvis {
+  opacity: clamp(0, calc(var(--p-pelvis, 0) * 3.8), 1);
+  transform-origin: 53% 46%;
+  transform:
+    translate3d(0, calc((1 - var(--p-pelvis, 0)) * 12% + var(--check-gap, 0px) * .5), 0)
+    scale(calc(1 + max(0, calc(1 - var(--p-pelvis, 0))) * .12));
+  filter: drop-shadow(
+    0
+    calc(max(0, calc(1 - var(--p-pelvis, 0))) * 8px)
+    0
+    rgb(7 8 16 / clamp(0, calc((1 - var(--p-pelvis, 0)) * .58), .58))
+  );
+}
+
+/* 09: Full-Power Cyan Reactor & Fiery Red 'M' Visor Ignition */
+.m-c6-part.is-ignition {
+  opacity: var(--p-ignite, 0);
+  filter: drop-shadow(0 0 6px rgb(56 224 255 / 88%)) drop-shadow(0 0 12px rgb(255 82 50 / 76%));
+}
+
+/* 90s Arcade Part-Lock White-Gold Impact Flash (placed after all .is-* parts so it always wins!) */
+.m-c6-part.is-hit-flash {
+  animation: c6-part-hit 95ms steps(2, end);
+}
+@keyframes c6-part-hit {
+  0% { filter: brightness(2.45) contrast(1.15); }
+  100% { filter: none; }
+}
+
+.m-c6-laser {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: var(--laser-y, 100%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #38bdf8 20%, #ffffff 50%, #38bdf8 80%, transparent 100%);
+  box-shadow: 0 0 8px 1px rgb(56 189 248 / 80%);
+  opacity: var(--laser-alpha, 0);
+}
+
+.m-c6-visor-flare {
+  position: absolute;
+  left: 52.7%;
+  top: 17.4%;
+  width: 44%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgb(255 82 50 / 85%) 28%, #ffffff 50%, rgb(255 82 50 / 85%) 72%, transparent 100%);
+  box-shadow: 0 0 10px 2px rgb(255 82 50 / 88%);
+  transform: translate(-50%, -50%) scaleX(var(--flare-scale, 0));
+  opacity: clamp(0, calc(var(--flare-scale, 0) * 1.4), 1);
+}
+.m-c6-core-flare {
+  position: absolute;
+  left: 56.8%;
+  top: 32.3%;
+  width: 18%;
+  aspect-ratio: 1.3;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgb(103 232 249 / 80%) 38%, transparent 74%);
+  transform: translate(-50%, -50%) scale(calc(.35 + var(--p-ignite, 0) * .72));
+  opacity: calc(var(--p-ignite, 0) * .85);
+}
+
+/* ==========================================================================
+   3. Clean Restrained Left Editorial Plane & Signature Pen Reveal
+   ========================================================================== */
+.m-c6-hero .m-c5-backdrop {
+  position: absolute;
+  inset: 0 42% 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #2928250a 1px, transparent 1px),
+    linear-gradient(to bottom, #2928250a 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(82% 74% at 38% 52%, #000 18%, transparent 86%);
+  -webkit-mask-image: radial-gradient(82% 74% at 38% 52%, #000 18%, transparent 86%);
+}
+
+.m-c6-hero .m-c5-grid-Fine {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--spot, 0) * .85);
+  transition: opacity 380ms ease;
+  background-image:
+    linear-gradient(to right, rgb(232 70 50 / 14%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(232 70 50 / 14%) 1px, transparent 1px),
+    linear-gradient(to right, #2928250c 1px, transparent 1px),
+    linear-gradient(to bottom, #2928250c 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+  mask-image: radial-gradient(250px circle at var(--px, 28%) var(--py, 50%), #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(250px circle at var(--px, 28%) var(--py, 50%), #000 0%, transparent 100%);
+}
+
+.m-c6-hero .m-c4-cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  opacity: .34;
+}
+.m-c6-hero .m-c4-cross::before,
+.m-c6-hero .m-c4-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--c4-ink);
+}
+.m-c6-hero .m-c4-cross::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.m-c6-hero .m-c4-cross::after { left: 0; top: 6px; width: 13px; height: 1px; }
+.m-c6-hero .m-c4-cross.is-tl { left: var(--c4-gutter); top: 118px; }
+.m-c6-hero .m-c4-cross.is-bl { left: calc(54% - 48px); bottom: 88px; }
+.m-c6-hero .m-c4-cross.is-mid { left: calc(54% - 18px); top: 32%; }
+
+.m-c6-hero .m-c4-copy {
+  position: absolute;
+  left: var(--c4-gutter);
+  top: calc(50% + 12px);
+  transform: translateY(-50%);
+  z-index: 5;
+  width: calc(54% - var(--c4-gutter) - 26px);
+  max-width: 740px;
+}
+
+.m-home > .m-hero.m-c6-hero h1 {
+  font-family: var(--c4-font);
+  font-size: clamp(38px, 4.45vw, 70px);
+  line-height: 1.28;
+  font-weight: 900;
+  letter-spacing: -.022em;
+  color: var(--c4-ink);
+}
+
+.m-c6-hero .m-c5-line {
+  display: block;
+  clip-path: inset(-26% -6% -10% -4%);
+}
+.m-c6-hero .m-c5-line-inner {
+  display: block;
+  transform-origin: left bottom;
+}
+
+.m-c6-hero .m-c4-name {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 14px;
+  white-space: nowrap;
+}
+.m-c6-sig-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+}
+.m-c6-sig-wrap img {
+  width: auto;
+  height: 1.48em;
+  margin-bottom: -.24em;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgb(232 70 50 / 18%));
+}
+.m-c6-sig-wrap .m-signature {
+  display: none;
+}
+
+.m-c6-hero .m-c4-lead {
+  margin-top: 30px;
+  font-size: clamp(18px, 1.48vw, 21.5px);
+  line-height: 1.82;
+  font-weight: 500;
+  color: #3d3a36;
+}
+html[data-theme="dark"] .m-c6-hero .m-c4-lead {
+  color: #d5cfc6;
+}
+
+/* Synchronized Entrance Choreography as Comic Panel Morphs into 14° Stage & MORI-01 Condenses into 'M'! */
+html[data-c6-intro="opening"] .m-c6-viewport {
+  isolation: auto;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-logo,
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-stripe {
+  z-index: 29;
+}
+
+html[data-c6-intro="cold"] .m-home-site > .m-header {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+html[data-c6-intro="opening"] .m-home-site > .m-header {
+  animation: c6-header-in 640ms cubic-bezier(.22, 1, .36, 1) 220ms both;
+}
+@keyframes c6-header-in {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: none; }
+}
+
+html[data-c6-intro="cold"] .m-chapter-rail {
+  opacity: 0;
+  transform: translate(16px, -50%);
+  pointer-events: none;
+}
+html[data-c6-intro="opening"] .m-chapter-rail {
+  animation: c6-rail-in 620ms cubic-bezier(.22, 1, .36, 1) 500ms both;
+}
+@keyframes c6-rail-in {
+  from { opacity: 0; transform: translate(16px, -50%); }
+  to { opacity: 1; transform: translate(0, -50%); }
+}
+
+html[data-c6-intro="cold"] .m-c6-hero .m-c5-line-inner,
+html[data-c6-intro="cold"] .m-c6-hero .m-c4-lead,
+html[data-c6-intro="cold"] .m-c6-hero .m-c4-actions,
+html[data-c6-intro="cold"] .m-c6-hero .m-c4-bottom-left,
+html[data-c6-intro="cold"] .m-c6-hero .m-c4-stripe,
+html[data-c6-intro="cold"] .m-c6-hero .m-c4-logo,
+html[data-c6-intro="cold"] .m-c6-panel,
+html[data-c6-intro="cold"] .m-c6-system {
+  opacity: 0;
+}
+html[data-c6-intro="opening"] .m-c6-panel {
+  animation: c6-panel-handoff 140ms linear 640ms both;
+}
+@keyframes c6-panel-handoff {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html[data-c6-intro="opening"] .m-c6-system {
+  animation: c6-fade-rise 560ms cubic-bezier(.22, 1, .36, 1) 520ms both;
+}
+
+/* Left Editorial Typography unfolds smoothly in the same rightward-upward vector as the 14° shutter! */
+html[data-c6-intro="opening"] .m-c6-hero .m-c5-line.is-l1 .m-c5-line-inner {
+  animation: c6-line-rise 700ms cubic-bezier(.19, 1, .22, 1) 210ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c5-line.is-l2 .m-c5-line-inner {
+  animation: c6-line-rise 740ms cubic-bezier(.19, 1, .22, 1) 300ms both;
+}
+html[data-c6-intro="opening"] .m-c6-sig-wrap img {
+  animation: c6-sig-draw 1080ms cubic-bezier(.22, .61, .36, 1) 400ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-lead {
+  animation: c6-fade-rise 660ms cubic-bezier(.22, 1, .36, 1) 360ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-actions {
+  animation: c6-fade-rise 680ms cubic-bezier(.22, 1, .36, 1) 440ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-bottom-left {
+  animation: c6-fade-rise 620ms cubic-bezier(.22, 1, .36, 1) 490ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-stripe {
+  animation: c6-dock-up 560ms cubic-bezier(.22, 1, .36, 1) 360ms both;
+}
+
+/* Core-Shift Wake Ring + Original 'M' Emblem Bursting & Clamping Directly out of MORI-01 at (77.5%, 48%)! */
+.m-c6-relay-wake {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #fffaf2 0%, rgb(255 224 140 / 82%) 26%, rgb(232 70 50 / 42%) 54%, transparent 72%);
+}
+html[data-c6-intro="opening"] .m-c6-relay-wake {
+  animation: c6-wake-bloom 620ms cubic-bezier(.16, 1, .3, 1) 290ms both;
+}
+@keyframes c6-wake-bloom {
+  0% { opacity: 0; transform: scale(.18); }
+  28% { opacity: 1; transform: scale(.96); }
+  100% { opacity: 0; transform: scale(1.42); }
+}
+
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-left {
+  animation: c6-m-left 520ms cubic-bezier(.18, .88, .24, 1.14) 310ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-right {
+  animation: c6-m-right 520ms cubic-bezier(.18, .88, .24, 1.14) 310ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-shake {
+  animation: c6-m-lock 320ms ease 760ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-horn {
+  animation: c6-m-horn 400ms cubic-bezier(.2, .9, .3, 1.25) 540ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-fang {
+  animation: c6-m-fang 380ms cubic-bezier(.2, .9, .3, 1.25) 600ms both;
+}
+html[data-c6-intro="opening"] .m-c6-hero .m-c4-eye {
+  animation: c6-m-eye 500ms linear 650ms both;
+}
+@keyframes c6-m-left { 0% { transform: translateX(-22%) scale(.72); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes c6-m-right { 0% { transform: translateX(22%) scale(.72); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes c6-m-lock { 0%, 100% { transform: none; } 30% { transform: translateY(2%) scale(.985); } 65% { transform: translateY(-.8%); } }
+@keyframes c6-m-horn { 0% { transform: translateY(14%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes c6-m-fang { 0% { transform: translateY(-10%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes c6-m-eye { 0% { opacity: 0; } 20% { opacity: 1; } 36% { opacity: .15; } 62%, 100% { opacity: 1; } }
+
+html[data-c6-intro="warm"] .m-c6-hero .m-c5-line.is-l1 .m-c5-line-inner {
+  animation: c6-line-rise 520ms cubic-bezier(.19, 1, .22, 1) 30ms both;
+}
+html[data-c6-intro="warm"] .m-c6-hero .m-c5-line.is-l2 .m-c5-line-inner {
+  animation: c6-line-rise 540ms cubic-bezier(.19, 1, .22, 1) 90ms both;
+}
+html[data-c6-intro="warm"] .m-c6-sig-wrap img {
+  animation: c6-sig-draw 900ms cubic-bezier(.22, .61, .36, 1) 150ms both;
+}
+html[data-c6-intro="warm"] .m-c6-hero .m-c4-lead {
+  animation: c6-fade-rise 500ms cubic-bezier(.22, 1, .36, 1) 130ms both;
+}
+html[data-c6-intro="warm"] .m-c6-hero .m-c4-actions {
+  animation: c6-fade-rise 520ms cubic-bezier(.22, 1, .36, 1) 190ms both;
+}
+
+@keyframes c6-line-rise {
+  from { opacity: 0; transform: translate3d(0, 102%, 0) rotate(1.1deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes c6-sig-draw {
+  0% { clip-path: polygon(0 0, 0 0, -12% 100%, 0 100%); filter: drop-shadow(0 4px 16px rgb(232 70 50 / 46%)); }
+  100% { clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%); filter: drop-shadow(0 4px 10px rgb(232 70 50 / 18%)); }
+}
+@keyframes c6-fade-rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes c6-dock-up {
+  from { opacity: 0; transform: translate3d(0, 100%, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Buoyant Staggered Scroll Exit once Ready */
+html[data-c6-intro="ready"] .m-home > .m-hero.m-c6-hero h1 {
+  translate: 0 calc(var(--c5-smooth, 0) * -66px);
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.48), 1);
+}
+html[data-c6-intro="ready"] .m-c6-hero .m-c4-lead {
+  translate: 0 calc(var(--c5-smooth, 0) * -44px);
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.32), 1);
+}
+html[data-c6-intro="ready"] .m-c6-hero .m-c4-actions {
+  translate: 0 calc(var(--c5-smooth, 0) * -24px);
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.18), 1);
+}
+
+/* Magnetic Studio Keycaps */
+.m-c6-hero .m-c4-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 38px;
+}
+.m-c6-hero .m-c4-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  border: 2px solid var(--c4-ink);
+  background: rgb(246 244 238 / 86%);
+  color: var(--c4-ink);
+  box-shadow: 0 4px 0 var(--c4-ink);
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition:
+    translate 260ms cubic-bezier(.22, 1, .36, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 160ms ease;
+}
+.m-c6-hero .m-c5-btn-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--btn-spot, 0);
+  background: radial-gradient(120px circle at var(--bx, 50%) var(--by, 50%), rgb(255 255 255 / 26%), transparent 72%);
+  transition: opacity 220ms ease;
+}
+.m-c6-hero .m-c5-btn-label,
+.m-c6-hero .m-c5-btn-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.m-c6-hero .m-c5-btn-icon {
+  translate: calc(var(--mag-x, 0px) * .38) calc(var(--mag-y, 0px) * .38);
+  transition: translate 240ms cubic-bezier(.22, 1, .36, 1);
+}
+.m-c6-hero .m-c4-button .m-arrow { width: 19px; height: 19px; }
+.m-c6-hero .m-c4-primary {
+  background: var(--c4-red);
+  color: #faf6f0;
+  border-color: var(--c4-ink);
+  box-shadow: 0 4px 0 var(--c4-ink);
+}
+.m-c6-hero .m-c4-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--c4-ink);
+  background: #ede9e0;
+}
+.m-c6-hero .m-c4-primary:hover {
+  background: #d63c29;
+  color: #ffffff;
+}
+.m-c6-hero .m-c4-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--c4-ink);
+}
+
+.m-c6-hero .m-c4-bottom-left {
+  position: absolute;
+  left: var(--c4-gutter);
+  bottom: 22px;
+  z-index: 5;
+  translate: 0 calc(var(--c5-smooth, 0) * -18px);
+}
+html[data-c6-intro="ready"] .m-c6-hero .m-c4-bottom-left {
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.65), 1);
+}
+.m-c6-hero .m-c4-motto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--c4-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: .08em;
+  color: var(--c4-muted);
+}
+.m-c6-hero .m-c5-balance {
+  position: relative;
+  width: 38px;
+  height: 5px;
+  border-radius: 999px;
+  background: #2928251a;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .m-c6-hero .m-c5-balance { background: #ffffff1f; }
+.m-c6-hero .m-c5-balance i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c4-red);
+  transform: translateX(calc(-50% + var(--zone-balance, -0.35) * 11px));
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1), width 240ms ease;
+}
+
+/* ==========================================================================
+   4. Right Vermilion Stage + Original Iconic 'M' Emblem (.m-c4-logo)
+   ========================================================================== */
+.m-c6-hero .m-c4-stage { display: contents; }
+.m-c6-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  background:
+    radial-gradient(64% 58% at 56% 46%, rgb(255 138 98 / 26%) 0%, transparent 70%),
+    linear-gradient(160deg, #eb4b36 0%, #dc3e2b 58%, #c23221 100%);
+  clip-path: polygon(calc(14% + var(--c5-smooth, 0) * 8%) 0, 100% 0, 100% 100%, 0 100%);
+  translate: calc(var(--c5-smooth, 0) * 22%) 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.m-c6-hero .m-c4-ghost {
+  position: absolute;
+  right: -24px;
+  top: 48%;
+  transform: translate3d(0, calc(-50% + var(--orb-y, 0) * -10px + var(--c5-smooth, 0) * 48px), 0);
+  writing-mode: vertical-rl;
+  font-family: Anton, sans-serif;
+  font-size: 260px;
+  line-height: .82;
+  letter-spacing: -.02em;
+  color: rgb(255 248 238 / 8%);
+  user-select: none;
+}
+.m-c6-hero .m-c4-reticle {
+  position: absolute;
+  left: 53%;
+  top: 47%;
+  width: min(500px, 36vw, 62svh);
+  aspect-ratio: 1;
+  color: #fff6ea;
+  transform:
+    translate3d(calc(-50% + var(--orb-x, 0) * -22px), calc(-50% + var(--orb-y, 0) * -18px + var(--c5-smooth, 0) * 18px), 0)
+    scale(calc(1 + var(--c5-smooth, 0) * .12))
+    rotate(calc(var(--c5-smooth, 0) * 22deg));
+  pointer-events: none;
+}
+.m-c6-hero .m-c4-reticle svg {
+  width: 100%;
+  height: 100%;
+  animation: c6-spin-slow 46s linear infinite;
+}
+.m-c6-hero.is-overdrive .m-c4-reticle svg { animation-duration: 7s; }
+@keyframes c6-spin-slow { to { transform: rotate(360deg); } }
+
+.m-c6-hero .m-c4-logo {
+  position: absolute;
+  left: 77.5%;
+  top: 48%;
+  width: min(425px, 29.5vw, 53svh);
+  aspect-ratio: 564 / 525;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform:
+    translate3d(
+      calc(-50% + var(--rig-x, 0) * 10px + var(--c5-smooth, 0) * 36px),
+      calc(-52% + var(--rig-y, 0) * 8px - var(--c5-smooth, 0) * 44px),
+      0
+    )
+    rotate(-4deg)
+    scale(calc(1 - var(--c5-smooth, 0) * .065));
+  filter: drop-shadow(calc(14px - var(--rig-x, 0) * 6px) calc(16px - var(--rig-y, 0) * 5px) 0 rgb(35 34 34 / 30%));
+}
+html[data-c6-intro="ready"] .m-c6-hero .m-c4-logo {
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.25), 1);
+}
+.m-c6-hero .m-c4-logo:focus-visible { outline: 3px solid var(--c4-cream); outline-offset: 18px; }
+
+.m-c6-hero .m-c4-logo .m-c4-float,
+.m-c6-hero .m-c4-logo .m-c4-shake,
+.m-c6-hero .m-c4-logo .m-c4-rig {
+  position: absolute;
+  inset: 0;
+}
+html[data-c6-intro="ready"] .m-c6-hero .m-c4-logo .m-c4-float,
+html[data-c6-intro="warm"] .m-c6-hero .m-c4-logo .m-c4-float {
+  animation: c6-m-float 6s ease-in-out infinite;
+}
+@keyframes c6-m-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.8%); }
+}
+
+.m-c6-hero .m-c4-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--c4-accent-glow) / 38%) 0%, transparent 66%);
+  opacity: .56;
+  pointer-events: none;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+.m-c6-hero .m-c4-logo:hover .m-c4-aura,
+.m-c6-hero[data-active-mode] .m-c4-aura,
+.m-c6-hero.is-overdrive .m-c4-aura {
+  opacity: .96;
+  transform: scale(1.08);
+}
+
+.m-c6-hero .m-c4-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.m-c6-hero .m-c4-logo .m-c4-rig {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateY(calc(var(--rig-x, 0) * 11deg)) rotateX(calc(var(--rig-y, 0) * -9deg));
+}
+.m-c6-hero .m-c4-horn { transform: translate3d(calc(var(--sub-x, 0) * -6px), calc(var(--sub-y, 0) * -5px), -8px); }
+.m-c6-hero .m-c4-fang { transform: translate3d(calc(var(--sub-x, 0) * 4px), calc(var(--sub-y, 0) * 4px), 6px); }
+.m-c6-hero .m-c4-left { clip-path: inset(0 50% 0 0); }
+.m-c6-hero .m-c4-right { clip-path: inset(0 0 0 50%); }
+.m-c6-hero .m-c4-eye {
+  transform: translate3d(calc(var(--eye-x, 0) * 7px), calc(var(--eye-y, 0) * 5px), 14px);
+  filter: drop-shadow(0 0 6px rgb(var(--c4-accent-glow) / 95%)) drop-shadow(0 0 18px rgb(var(--c4-accent-glow) / 70%));
+  transition: filter 280ms ease;
+}
+.m-c6-hero .m-c4-logo:hover .m-c4-eye,
+.m-c6-hero.is-overdrive .m-c4-eye {
+  filter: drop-shadow(0 0 9px rgb(var(--c4-accent-glow) / 100%)) drop-shadow(0 0 28px rgb(var(--c4-accent-glow) / 92%)) brightness(1.18);
+}
+
+.m-c6-hero .m-c4-sparks { position: absolute; inset: 0; pointer-events: none; }
+.m-c6-hero .m-c4-sparks i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #fff6e5;
+  border-radius: 2px;
+  opacity: 0;
+}
+.m-c6-hero.is-overdrive .m-c4-sparks i:nth-child(1) { animation: c6-spark-1 .85s ease-out infinite; }
+.m-c6-hero.is-overdrive .m-c4-sparks i:nth-child(2) { animation: c6-spark-2 .85s .12s ease-out infinite; }
+.m-c6-hero.is-overdrive .m-c4-sparks i:nth-child(3) { animation: c6-spark-3 .85s .24s ease-out infinite; }
+.m-c6-hero.is-overdrive .m-c4-sparks i:nth-child(4) { animation: c6-spark-4 .85s .18s ease-out infinite; }
+.m-c6-hero.is-overdrive .m-c4-sparks i:nth-child(5) { animation: c6-spark-5 .85s .3s ease-out infinite; }
+.m-c6-hero.is-overdrive .m-c4-sparks i:nth-child(6) { animation: c6-spark-6 .85s .06s ease-out infinite; }
+@keyframes c6-spark-1 { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(-155px,-115px) scale(.3) rotate(90deg); } }
+@keyframes c6-spark-2 { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(160px,-105px) scale(.3) rotate(-90deg); } }
+@keyframes c6-spark-3 { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(-170px,85px) scale(.3) rotate(120deg); } }
+@keyframes c6-spark-4 { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(165px,95px) scale(.3) rotate(-120deg); } }
+@keyframes c6-spark-5 { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(0,-175px) scale(.35) rotate(45deg); } }
+@keyframes c6-spark-6 { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); } 100% { opacity: 0; transform: translate(15px,168px) scale(.35) rotate(-45deg); } }
+
+.m-c6-hero .m-c4-scan {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mask: url('/mori/c4/mask.webp') center / 100% 100% no-repeat;
+  -webkit-mask: url('/mori/c4/mask.webp') center / 100% 100% no-repeat;
+  background: linear-gradient(180deg, transparent 0 44%, rgb(227 59 42 / 0%) 46%, rgb(255 200 120 / 60%) 49.4%, #fff 50%, rgb(255 200 120 / 60%) 50.6%, transparent 54% 100%);
+  background-size: 100% 300%;
+  background-position: 0 100%;
+}
+.m-c6-hero .m-c4-scanline {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 0;
+  height: 2px;
+  background: #fff6ea;
+  box-shadow: 0 0 10px 2px rgb(255 246 234 / 80%);
+  opacity: 0;
+}
+.m-c6-hero .m-c4-frame { position: absolute; inset: -9% -8%; opacity: 0; pointer-events: none; }
+.m-c6-hero .m-c4-frame i { position: absolute; width: 34px; height: 34px; border: 0 solid #fff6ea; }
+.m-c6-hero .m-c4-frame i:nth-child(1) { left: 0; top: 0; border-width: 3px 0 0 3px; }
+.m-c6-hero .m-c4-frame i:nth-child(2) { right: 0; top: 0; border-width: 3px 3px 0 0; }
+.m-c6-hero .m-c4-frame i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; }
+.m-c6-hero .m-c4-frame i:nth-child(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; }
+
+.m-c6-hero.is-scanning .m-c4-frame { animation: c6-m-frame 950ms both; }
+.m-c6-hero.is-scanning .m-c4-scan,
+.m-c6-hero.is-overdrive .m-c4-scan { animation: c6-m-scan 880ms ease-in-out both; }
+.m-c6-hero.is-overdrive .m-c4-scan { animation: c6-m-scan .9s ease-in-out infinite; }
+.m-c6-hero.is-scanning .m-c4-scanline { animation: c6-m-scanline 880ms ease-in-out both; }
+@keyframes c6-m-frame { 0% { opacity: 0; transform: scale(1.12); } 18% { opacity: 1; transform: scale(1); } 82% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes c6-m-scan { 0% { opacity: 1; background-position: 0 100%; } 90% { opacity: 1; } 100% { opacity: 0; background-position: 0 0; } }
+@keyframes c6-m-scanline { 0% { top: 0; opacity: 0; } 12%, 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+.m-c6-hero .m-c4-stripe {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  height: 62px;
+  z-index: 6;
+  background: #23211f;
+  clip-path: polygon(1.05% 0, 100% 0, 100% 100%, 0 100%);
+  border-top: 1px solid rgb(255 246 234 / 14%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.8vw, 26px);
+  padding-right: var(--c4-gutter);
+  padding-left: 24px;
+  color: #f8f4ec;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  transform: translate3d(calc(var(--c5-smooth, 0) * 18%), calc(var(--c5-smooth, 0) * 26px), 0);
+}
+html[data-c6-intro="ready"] .m-c6-hero .m-c4-stripe {
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.55), 1);
+}
+.m-c6-hero .m-c4-stripe i { font-style: normal; color: var(--c4-red); opacity: .75; }
+.m-c6-hero .m-c4-stripe a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 4px;
+  color: rgb(248 244 236 / 84%);
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 240ms cubic-bezier(.22, 1, .36, 1), color 160ms ease;
+}
+.m-c6-hero .m-c4-stripe a::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 2px;
+  background: var(--c4-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms cubic-bezier(.22, 1, .36, 1);
+}
+.m-c6-hero .m-c4-stripe a:hover,
+.m-c6-hero .m-c4-stripe a:focus-visible { color: #ffffff; }
+.m-c6-hero .m-c4-stripe a:hover::after,
+.m-c6-hero .m-c4-stripe a:focus-visible::after { transform: scaleX(1); }
+
+.m-c6-system {
+  position: absolute;
+  z-index: 6;
+  left: calc(54% + 36px);
+  bottom: 78px;
+  font-family: var(--c4-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 246 234 / 92%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.m-c6-system i {
+  display: block;
+  width: 56px;
+  height: 3.5px;
+  border-radius: 2px;
+  background: rgb(255 246 234 / 26%);
+  overflow: hidden;
+}
+.m-c6-system i b {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #fff6ea;
+}
+.m-c6-rehangar {
+  margin-left: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(23 22 20 / 32%);
+  border: 1px solid rgb(255 246 234 / 28%);
+  color: #fff6ea;
+  font-family: var(--c4-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.m-c6-rehangar:hover {
+  background: #171614;
+  border-color: #fff6ea;
+  transform: translateY(-1px);
+}
+
+.m-c6-hero .m-c4-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+html[data-theme="dark"] .m-c6-hero .m-c5-backdrop {
+  background-image:
+    linear-gradient(to right, #f3efe70b 1px, transparent 1px),
+    linear-gradient(to bottom, #f3efe70b 1px, transparent 1px);
+}
+html[data-theme="dark"] .m-c6-hero .m-c4-button:not(.m-c4-primary) {
+  background: rgb(34 31 28 / 90%);
+  border-color: #f3efe780;
+  color: #f3efe7;
+  box-shadow: 0 4px 0 #0b0a09;
+}
+html[data-theme="dark"] .m-c6-hero .m-c4-primary {
+  border-color: #0b0a09;
+  box-shadow: 0 4px 0 #0b0a09;
+}
+html[data-theme="dark"] .m-c6-hero .m-c4-button:hover {
+  background: #f3efe7;
+  color: #161513;
+  border-color: #f3efe7;
+  box-shadow: 0 6px 0 #0b0a09;
+}
+html[data-theme="dark"] .m-c6-hero .m-c4-primary:hover {
+  background: #ff624d;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   5. Dual 100svh Full-Screen Prologue Stages (01 Hero <-> 02 Town World)
+   ========================================================================== */
+.m-home:has(> .m-c6-hero) {
+  --c5-town-ease: 1;
+}
+.m-home:has(> .m-c6-hero) > .m-scene:not(.m-hero) {
+  position: relative;
+  z-index: 6;
+}
+.m-home:has(> .m-c6-hero) > .m-scene:not(.m-hero):not(.m-favorites) {
+  background-color: var(--paper);
+}
+
+@media (min-width: 681px) {
+  .m-home:has(> .m-c6-hero) > #explore {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100svh;
+    min-height: 660px;
+    padding: 90px 0 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    opacity: 1 !important;
+    transform: none !important;
+    background: radial-gradient(85% 75% at 50% 48%, #f3efe6 0%, #eae5d9 72%, #e3ded1 100%);
+    border-top: 1px solid rgb(41 40 37 / 10%) !important;
+    border-bottom: 1px solid #29282518;
+    box-shadow: 0 -24px 60px -20px rgb(25 24 22 / 22%);
+    transition: background 360ms ease;
+  }
+
+  html[data-theme="dark"] .m-home:has(> .m-c6-hero) > #explore,
+  .m-home:has(> .m-c6-hero) > #explore[data-town-night="true"] {
+    background: radial-gradient(88% 76% at 50% 44%, #2b2930 0%, #1f1d1f 58%, #161513 100%);
+    border-top-color: rgb(255 255 255 / 12%) !important;
+    border-bottom-color: #ffffff14;
+    box-shadow: 0 -28px 68px -18px rgb(0 0 0 / 68%);
+  }
+
+  .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading {
+    position: absolute;
+    left: max(22px, calc((100% - 1760px) / 2 + 22px));
+    top: 106px;
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 15px 6px 8px;
+    border-radius: 999px;
+    background: rgb(246 244 238 / 86%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid #29282521;
+    box-shadow: 0 4px 14px -6px #29282526;
+    pointer-events: none;
+    transform: translate3d(0, calc((1 - var(--c5-town-ease, 1)) * 18px), 0);
+    opacity: calc(.2 + var(--c5-town-ease, 1) * .8);
+  }
+  .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading::before {
+    content: '02';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--c4-red);
+    color: #faf6f0;
+    font-family: var(--c4-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.35;
+  }
+  .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading .m-display {
+    font-size: 14.5px !important;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    color: #292825;
+  }
+  .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading::after {
+    content: '· 点击建筑进门';
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #756f6b;
+  }
+
+  html[data-theme="dark"] .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading,
+  .m-home:has(> .m-c6-hero) > #explore[data-town-night="true"] > .m-hub-heading {
+    background: rgb(40 37 33 / 88%);
+    border-color: #ffffff26;
+  }
+  html[data-theme="dark"] .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading .m-display,
+  .m-home:has(> .m-c6-hero) > #explore[data-town-night="true"] > .m-hub-heading .m-display { color: #f2eee6; }
+  html[data-theme="dark"] .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading::after,
+  .m-home:has(> .m-c6-hero) > #explore[data-town-night="true"] > .m-hub-heading::after { color: #a8a196; }
+
+  .m-home:has(> .m-c6-hero) > #explore > .m-town {
+    position: relative;
+    left: auto !important;
+    width: min(100%, 1760px) !important;
+    max-width: none !important;
+    flex: 1;
+    min-height: 0;
+    margin: 0 auto !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent !important;
+    transform-origin: 50% 45%;
+    transform:
+      translate3d(0, calc((1 - var(--c5-town-ease, 1)) * 32px), 0)
+      scale(calc(.956 + var(--c5-town-ease, 1) * .044));
+    opacity: calc(.42 + var(--c5-town-ease, 1) * .58);
+  }
+  .m-home:has(> .m-c6-hero) > #explore > .m-town::after { display: none; }
+  .m-home:has(> .m-c6-hero) > #explore > .m-town iframe { width: 100%; height: 100% !important; display: block; }
+}
+
+@media (min-width: 681px) and (max-width: 980px) {
+  .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading::after { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.m-reveal-ready .m-home:has(> .m-c6-hero) > [data-c5-scrub] {
+    transition: none !important;
+    opacity: calc(.18 + var(--c5-sec-ease, 1) * .82) !important;
+    transform: translate3d(0, calc((1 - var(--c5-sec-ease, 1)) * 36px), 0) !important;
+  }
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints & Reduced Motion
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .m-c6-wing-left,
+  .m-c6-wing-right {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 681px) {
+  .m-c6-hero .m-c4-copy { width: calc(54% - var(--c4-gutter) - 10px); }
+  .m-home > .m-hero.m-c6-hero h1 { font-size: clamp(28px, 4.2vw, 42px); }
+  .m-c6-hero .m-c4-lead { font-size: 16.5px; margin-top: 22px; }
+  .m-c6-rehangar { display: none; }
+}
+
+@media (max-width: 680px) {
+  .m-home > .m-hero.m-c6-hero,
+  html.m-home-paging .m-home > .m-hero.m-c6-hero {
+    --f-l: 5%;
+    --f-r: 95%;
+    --f-t: calc(45% - 162px);
+    --f-b: calc(45% + 162px);
+  }
+  .m-c6-sheet-top,
+  .m-c6-sheet-bottom {
+    left: 16px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+  .m-c6-sheet-ruler,
+  .m-c6-sheet-scale,
+  .m-c6-sheet-brand em {
+    display: none;
+  }
+  .m-c6-halftone-mat {
+    left: calc(var(--f-l) - 12px);
+    top: calc(var(--f-t) - 14px);
+    width: calc(var(--f-r) - var(--f-l) + 24px);
+    height: calc(var(--f-b) - var(--f-t) + 32px);
+  }
+  .m-c6-paper-cross {
+    display: none;
+  }
+  .m-c6-comic-shadow {
+    transform: translate3d(7px, 7px, 0);
+  }
+  html[data-c6-intro="cold"] .m-c6-comic-shadow {
+    transform: translate3d(calc(8px - var(--h-px, 0) * 5px), calc(8px - var(--h-py, 0) * 4px), 0);
+  }
+  .m-c6-hangar-shell {
+    transform-origin: 50% 45%;
+  }
+  .m-c6-comic-caption {
+    left: 10px;
+    font-size: 9.5px;
+    padding: 0 8px;
+  }
+  .m-c6-skip {
+    right: 10px;
+    top: -13px;
+    font-size: 9.5px;
+    padding: 0 8px;
+  }
+  .m-c6-comic-ribbon {
+    width: calc(100% - 20px);
+    height: 30px;
+    bottom: -15px;
+  }
+  .m-c6-ribbon-left { font-size: 10px; }
+  .m-c6-deck-tag { font-size: 10px; }
+  .m-c6-deck-pct { font-size: 12.5px; }
+  .m-c6-mech-berth {
+    top: 45%;
+    width: 168px;
+  }
+  @keyframes c6-shell-retract {
+    from {
+      clip-path: polygon(var(--f-l) var(--f-t), var(--f-r) var(--f-t), var(--f-r) var(--f-b), var(--f-l) var(--f-b));
+    }
+    to {
+      clip-path: polygon(0% 60%, 100% 56%, 100% 100%, 0% 100%);
+    }
+  }
+  @keyframes c6-comic-frame-expand {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(0, 22vh, 0) scale(1.08, 1.25); }
+  }
+  @keyframes c6-comic-shadow-burst {
+    0% { opacity: 1; transform: translate3d(7px, 7px, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(0, 22vh, 0) scale(1.08, 1.25); }
+  }
+  @keyframes c6-stage-dock-morph {
+    0% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 1; }
+    72% { transform: translate3d(-50%, 24vh, 0) scale(.92); opacity: 1; }
+    100% { transform: translate3d(-50%, 24vh, 0) scale(.55); opacity: 0; }
+  }
+
+  .m-home > .m-hero.m-c6-hero,
+  html.m-home-paging .m-home > .m-hero.m-c6-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    padding: 144px 20px 0;
+    border-bottom: 1px solid #2928251c;
+  }
+  .m-c6-hero.is-scrolled-past { visibility: visible; pointer-events: auto; }
+  .m-c6-viewport { display: contents; }
+  .m-c6-hero .m-c5-scroll-dim { display: none; }
+
+  .m-c6-hero .m-c5-backdrop { inset: 0 0 auto; height: 420px; }
+  .m-c6-hero .m-c4-cross { display: none; }
+  .m-c6-hero .m-c4-copy { position: relative; inset: auto; width: 100%; max-width: none; transform: none; }
+  .m-home > .m-hero.m-c6-hero h1 { font-size: clamp(28px, 7.6vw, 40px); line-height: 1.36; }
+  .m-c6-hero .m-c4-lead { font-size: 16px; margin-top: 22px; }
+  .m-c6-hero .m-c4-actions { margin-top: 26px; gap: 12px; }
+  .m-c6-hero .m-c4-button { padding: 11px 18px; min-height: 48px; }
+  .m-c6-hero .m-c4-bottom-left { position: static; margin: 24px 0; translate: none; opacity: 1; }
+
+  .m-c6-hero .m-c4-stage {
+    display: block;
+    position: relative;
+    height: 390px;
+    width: calc(100% + 40px);
+    margin-left: -20px;
+  }
+  .m-c6-panel { inset: 0; width: 100%; clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%); translate: none; }
+  .m-c6-hero .m-c4-reticle { left: 52%; top: 44%; width: min(74vw, 310px); }
+  .m-c6-hero .m-c4-logo {
+    left: 54%;
+    top: 44%;
+    width: min(60vw, 270px);
+    transform: translate(-50%, -52%) rotate(-4deg);
+    opacity: 1;
+  }
+  .m-c6-hero .m-c4-ghost { font-size: 190px; right: -16px; }
+  .m-c6-system { left: 20px; bottom: 66px; font-size: 10px; gap: 8px; }
+  .m-c6-rehangar { padding: 3px 8px; font-size: 9.5px; }
+  .m-c6-hero .m-c4-stripe {
+    width: 100%;
+    height: 52px;
+    clip-path: none;
+    justify-content: space-between;
+    padding-inline: 20px;
+    gap: 8px;
+    font-size: 11px;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-c6-paper-underlay,
+  .m-c6-comic-shadow,
+  .m-c6-hangar-shell,
+  .m-c6-comic-chrome,
+  .m-c6-mech-berth,
+  .m-c6-sparks-canvas,
+  .m-c6-hero .m-c5-scroll-dim { display: none !important; }
+  .m-home > .m-hero.m-c6-hero,
+  html.m-home-paging .m-home > .m-hero.m-c6-hero { position: relative; }
+  .m-c6-hero.is-scrolled-past { visibility: visible; pointer-events: auto; }
+  .m-c6-hero *, .m-c6-hero.is-overdrive * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .m-home:has(> .m-c6-hero) > #explore,
+  .m-home:has(> .m-c6-hero) > #explore > .m-hub-heading,
+  .m-home:has(> .m-c6-hero) > #explore > .m-town,
+  .m-home:has(> .m-c6-hero) > [data-c5-scrub] {
+    transform: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+  }
+  @media (max-width: 680px) {
+    .m-home:has(> .m-c6-hero) > #explore > .m-town {
+      transform: translateX(-50%) !important;
+    }
+  }
+}

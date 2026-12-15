@@ -49,15 +49,14 @@ const glow = (p, r, id, op = 1) => { const [X, Y] = P(...p); return `<circle cx=
 const txt = (p, s, extra = "") => { const [X, Y] = P(...p); return `<text class="lbl" x="${f1(X)}" y="${f1(Y)}" text-anchor="middle" ${extra}>${s}</text>`; };
 
 const SCENES = {
-  /* 01 网易 — 游戏运营触达棋盘：玩家分层 → 策略匹配和内容生成 → 企微触达 → 回复 / 转化反馈 */
+  /* 01 网易 · 互动棋盘 */
   reach: {
     rest: [10, 10],
     zones: [
-      { n: "高价值活跃", s: "新内容推荐", pawns: [[0, 0], [1, 2], [0, 3]] },
-      { n: "付费下滑",   s: "权益提醒",   pawns: [[1, 0], [0, 1], [1, 3]] },
-      { n: "沉默待唤回", s: "回归引导",   pawns: [[0, 0], [1, 1], [0, 2], [1, 3]] }
+      { pawns: [[0, 0], [1, 2], [0, 3]] },
+      { pawns: [[1, 0], [0, 1], [1, 3]] },
+      { pawns: [[0, 0], [1, 1], [0, 2], [1, 3]] }
     ],
-    stages: ["用户理解", "策略匹配", "内容生成", "审核 · 企微发送", "回复 · 转化反馈"],
     T: 15, ZW: 34,
     zx(k) { return -52 + k * (this.ZW + 4); },
     target(i) {
@@ -71,7 +70,7 @@ const SCENES = {
       const stIdx = ph < .1 ? 0 : ph < .2 ? 1 : ph < .3 ? 2 : ph < .58 ? 3 : 4;
       let out = "";
 
-      // AI workflow rail behind the board: 4 stage blocks light up in sequence
+      // Rail behind the board: 4 stage blocks light up in sequence
       const py = -30, pz = z0;
       out += box(-56, py - 6, pz, 112, 14, 3);
       const sx = k => -50 + k * 27;
@@ -80,10 +79,9 @@ const SCENES = {
         if (k > 0) out += line([sx(k - 1) + 10, py + 1, pz + 3], [sx(k), py + 1, pz + 3], lit ? "ra" : "sf");
         out += box(sx(k), py - 3, pz + 3, 10, 8, 8 + (k === 3 ? 4 : 0), lit * (k === 3 && stIdx === 4 ? 1 : lit ? .9 : 0));
       }
-      // tiny rising bars on the feedback block = 回复率提升
       if (stIdx === 4) for (let b = 0; b < 3; b++) out += line([sx(3) + 2 + b * 3, py + 5, pz + 15], [sx(3) + 2 + b * 3, py + 5, pz + 15 + 3 + b * 3 * Math.min(1, (ph - .58) * 4)], "bgline");
 
-      // game board: 3 player segments, checker tiles
+      // game board: 3 zones, checker tiles
       const tiles = [];
       for (let k = 0; k < 3; k++) for (let c = 0; c < 2; c++) for (let r = 0; r < 4; r++) tiles.push({ k, x: this.zx(k) + c * (T + 2), y: -6 + r * T, alt: (c + r) % 2 });
       tiles.sort((a, b) => (a.x + a.y) - (b.x + b.y));
@@ -114,7 +112,7 @@ const SCENES = {
         if (s > .5) heads.push({ ...it, z: z + 9 });
       }
 
-      // message card: generated → flies from the send block to the selected segment
+      // Fly a tile to the active zone
       const zc = [this.zx(v.sel) + 16, 22];
       const from = [sx(3) + 5, py + 1, pz + 22], to = [zc[0], zc[1], z0 + 34];
       let mp = ph < .3 ? 0 : ph < .58 ? (ph - .3) / .28 : 1;
@@ -129,7 +127,7 @@ const SCENES = {
         out += glow([mx, my, mz], 16, i.gid, .25 + .4 * i.h);
       }
 
-      // replies pop up above the targeted players; one converts
+      // Pawn reactions
       if (stIdx === 4) {
         heads.forEach((hd, j) => {
           const a = clamp((ph - .6 - j * .06) / .08); if (a <= 0) return;
@@ -141,17 +139,75 @@ const SCENES = {
             + (conv ? `<path class="bgline" d="M-3.2,-1.6 L-1,.6 L3.2,-3.6"/>` : `<circle class="dot" style="fill:var(--mfc-line)" cx="-3.2" cy="-1.5" r=".9"/><circle style="fill:var(--mfc-line)" cx="0" cy="-1.5" r=".9"/><circle style="fill:var(--mfc-line)" cx="3.2" cy="-1.5" r=".9"/>`)
             + `</g>`;
         });
-        // feedback loop back to the workflow
+        // Return arc
         const fb = clamp((ph - .7) / .15);
         if (fb > 0) out += pathL([[zc[0] + 10, zc[1] - 10, z0 + 6], [lerp(zc[0] + 10, sx(3) + 5, .5), -20, z0 + 30], [sx(3) + 5, py + 1, pz + 16]], "rd", `opacity="${f1(fb * .8)}"`);
       }
 
-      const zn = Z[v.sel];
-      return { svg: out, readout: `${zn.n} → ${zn.s} · <b>${this.stages[stIdx]}</b>` };
+      return { svg: out, readout: "NETEASE  /  <b>AI 策略运营</b>" };
     }
   },
 
-  /* 02 Cookie Cats — three risk tiers; the hovered tier rises with its strategy */
+  /* 02 Inky Paper — 工作台候选步骤 → 纸面清单采用 → 手动启动番茄钟 → 状态回流 */
+  paper: {
+    rest: [6, 8],
+    steps: ["拆解候选步骤", "采用至纸面清单", "手动启动专注", "回流共同状态"],
+    target(i) {
+      let sel = 0, bd = 1e9;
+      for (let k = 0; k < 3; k++) {
+        const [X] = P(-44, -18 + k * 15);
+        const d = Math.abs(X - i.px * 0.65);
+        if (d < bd) { bd = d; sel = k; }
+      }
+      return { sel, s: [0, 1, 2].map(k => k === sel ? 1 : 0) };
+    },
+    render(v, i) {
+      const z0 = -18;
+      const ph = i.h > .5 ? (i.t * .34) % 1 : .72;
+      const stIdx = ph < .22 ? 0 : ph < .48 ? 1 : ph < .8 ? 2 : 3;
+      let out = "";
+
+      // Left-back: Workbench slate with 3 candidate task cards
+      out += box(-58, -28, z0, 38, 50, 3);
+      for (let k = 0; k < 3; k++) {
+        const s = v.s[k], cy = -22 + k * 15, lift = 4 * s;
+        out += box(-52, cy, z0 + 3 + lift, 26, 11, 2.5, s * .85);
+        out += line([-48, cy + 4, z0 + 5.6 + lift], [-31, cy + 4, z0 + 5.6 + lift], s > .5 ? "bgline" : "ln");
+        out += line([-48, cy + 7.5, z0 + 5.6 + lift], [-36, cy + 7.5, z0 + 5.6 + lift], s > .5 ? "bgline" : "sf");
+      }
+
+      // Center: Paper checklist sheet receiving the adopted next action
+      out += box(-10, -24, z0 + 1, 36, 48, 2.5);
+      for (let r = 0; r < 4; r++) {
+        const ry = -16 + r * 10, activeRow = r === 1;
+        out += circ([-3, ry + 1.5, z0 + 3.6], 1.8, activeRow ? "rf" : "ln");
+        out += line([2, ry + 1.5, z0 + 3.6], [20 - (r % 2) * 5, ry + 1.5, z0 + 3.6], activeRow ? "ra" : "ln");
+      }
+
+      // Arc transferring selected candidate from Workbench to Paper
+      const from = [-39, -22 + v.sel * 15 + 5, z0 + 10];
+      const to = [6, -5, z0 + 6];
+      const arcP = ph < .2 ? ph / .2 : 1;
+      out += pathL([from, [lerp(from[0], to[0], .5), lerp(from[1], to[1], .5), z0 + 24], [lerp(from[0], to[0], arcP), lerp(from[1], to[1], arcP), lerp(from[2], to[2], arcP)]], "rd", `opacity=".8"`);
+
+      // Right-front: Tactile Pomodoro dial + manual start progress sector
+      const tx = 44, ty = 6;
+      out += cyl(tx, ty, z0, 14, 5, "f", "f2");
+      const prog = stIdx >= 2 ? clamp((ph - .45) / .42, .18, .88) : .22;
+      out += sector(tx, ty, z0 + 5, 11.2, 1.8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * prog, "at", "ar");
+      out += cyl(tx, ty, z0 + 6.8, 2.4, 2, "f", "f2");
+      if (i.h > .2) out += glow([tx, ty, z0 + 10], 18, i.gid, .22 + .35 * i.h);
+
+      // Return path back to shared state when session completes
+      if (stIdx === 3) {
+        out += pathL([[tx - 6, ty - 10, z0 + 6], [6, -32, z0 + 20], [-38, -26, z0 + 6]], "ra", `opacity=".75"`);
+      }
+
+      return { svg: out, readout: `候选步骤 0${v.sel + 1} → 纸面执行 · <b>${this.steps[stIdx]}</b>` };
+    }
+  },
+
+  /* 02b Cookie Cats — three risk tiers; retained for standalone artwork reuse */
   churn: {
     rest: [-40, 10],
     tiers: [
@@ -213,6 +269,75 @@ const SCENES = {
       for (const o of order) if (ox + o.t.i * S + 15 > gx) out += tile(o.t, o.k);
       const n = v.s.filter(s => s > .5).length;
       return { svg: out, readout: `阈值 ${v.th.toFixed(2)} · 人工复核 <b>${n}</b> / ${T.length} · 自动 ${T.length - n}` };
+    }
+  },
+
+  /* 04 Seven Angry Man — 7 AI jurors debate around shared evidence; stance shifts & polarization */
+  jury: {
+    rest: [14, -8],
+    roles: ["理性证据派", "保守质疑派", "从众摇摆派", "激进控方派", "同理调解派", "经验直觉派", "程序审慎派"],
+    phases: ["初始立场分歧", "呈堂证据质询", "交叉辩论交锋", "立场松动与演化"],
+    seats: Array.from({ length: 7 }, (_, k) => {
+      const a = -Math.PI * 0.72 + (k / 7) * Math.PI * 2;
+      return { k, a, x: Math.cos(a) * 40, y: Math.sin(a) * 34 };
+    }),
+    target(i) {
+      let sel = 0, bd = 1e9;
+      for (const st of this.seats) {
+        const [X, Y] = P(st.x, st.y, -10);
+        const d = Math.hypot(X - i.px, Y - i.py);
+        if (d < bd) { bd = d; sel = st.k; }
+      }
+      return { sel, s: this.seats.map(st => st.k === sel ? 1 : 0) };
+    },
+    render(v, i) {
+      const z0 = -20;
+      const ph = i.h > .5 ? (i.t * .32) % 1 : .62;
+      const pIdx = ph < .22 ? 0 : ph < .5 ? 1 : ph < .78 ? 2 : 3;
+      let out = "";
+
+      // Back seats first, then deliberation table + evidence core, then front seats
+      const ordered = [...this.seats].sort((a, b) => (a.x + a.y) - (b.x + b.y));
+      const drawJuror = (st) => {
+        const s = v.s[st.k];
+        const aligned = (st.k + pIdx) % 3 === 0 || s > .5;
+        const bob = s * i.h * Math.abs(Math.sin(i.t * 5.5)) * 3.2;
+        const base = z0 + 2 * s;
+        let j = ell(st.x, st.y, base, 5.2, "f2");
+        j += cyl(st.x, st.y, base + bob, 3.6, 7.5, aligned ? "at" : "f", aligned ? "ar" : "f2");
+        j += circ([st.x, st.y, base + bob + 11], 4.2, s > .5 ? "rf" : aligned ? "at" : "f");
+        if (s > .5 || (i.h > .3 && st.k === (v.sel + 3) % 7)) {
+          const [X, Y] = P(st.x, st.y, base + bob + 19);
+          const opp = st.k !== v.sel;
+          j += `<g transform="translate(${f1(X)} ${f1(Y)})">`
+            + `<rect class="${opp ? "f" : "rf"}" x="-8" y="-5.5" width="16" height="9" rx="3"/>`
+            + `<path class="${opp ? "f" : "rf"}" d="M-2,3.5 L0,6.5 L2,3.5 Z"/>`
+            + (opp
+              ? `<line class="ln" x1="-3.5" y1="-1" x2="3.5" y2="-1"/>`
+              : `<circle style="fill:#fff" cx="-3" cy="-1" r="1"/><circle style="fill:#fff" cx="0" cy="-1" r="1"/><circle style="fill:#fff" cx="3" cy="-1" r="1"/>`)
+            + `</g>`;
+        }
+        return j;
+      };
+
+      for (const st of ordered) if (st.x + st.y < 0) out += drawJuror(st);
+
+      // Central round deliberation table + shared evidence dossier
+      out += cyl(0, 0, z0, 23, 5.5, "f", "f2");
+      out += box(-8, -6, z0 + 5.5, 16, 12, 2.6, .92);
+      out += line([-4, -2, z0 + 8.2], [4, -2, z0 + 8.2], "bgline");
+      out += line([-4, 1.8, z0 + 8.2], [2, 1.8, z0 + 8.2], "bgline");
+      if (i.h > .2) out += glow([0, 0, z0 + 9], 22, i.gid, .25 + .35 * i.h);
+
+      // Dialogue & evidence arcs between active speaker, evidence core, and counterpoint juror
+      const sp = this.seats[v.sel];
+      const opp = this.seats[(v.sel + 3) % 7];
+      out += pathL([[sp.x * .78, sp.y * .78, z0 + 13], [sp.x * .35, sp.y * .35, z0 + 23], [0, 0, z0 + 9]], "ra");
+      out += pathL([[0, 0, z0 + 9], [opp.x * .4, opp.y * .4, z0 + 25], [opp.x * .78, opp.y * .78, z0 + 13]], "rd", `opacity=".85"`);
+
+      for (const st of ordered) if (st.x + st.y >= 0) out += drawJuror(st);
+
+      return { svg: out, readout: `#0${v.sel + 1} ${this.roles[v.sel]} · <b>${this.phases[pIdx]}</b>` };
     }
   }
 };

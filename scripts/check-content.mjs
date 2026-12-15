@@ -19,8 +19,13 @@ const featured = ['netease-ai-workflow', 'inky-paper', 'urai-lab'];
 assert.deepEqual(ids(home), ['inky-paper', 'netease-ai-workflow', 'seven-angry-man'], 'Home follows the approved personal-site selection');
 assert(!/HV Deep Research|横纵分析|hv-deep-research/i.test(home), 'HV must not appear anywhere on home');
 assert.equal([...home.matchAll(/<section\b/g)].length, 6, 'Home retains six chapters followed by the shared footer');
-const headings = [...home.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => plain(match[1]));
-assert.deepEqual(headings, ['从这里出发', '作品与探索', '我掌握的 技能', '最近喜欢', '屏幕 之外', 'Nice to meet you.']);
+// Decorative spans and line breaks can separate adjacent Chinese characters.
+const headings = [...home.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)]
+  .map((match) => plain(match[1]).replace(/(?<=\p{Script=Han}) (?=\p{Script=Han})/gu, ''));
+assert.deepEqual(headings, ['从这里出发', '作品与探索', '我掌握的技能', '最近喜欢', '屏幕之外', 'Nice to meet you.']);
+assert.equal(plain(cv.match(/<h1\b[^>]*id="cv-name"[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ''), 'Mori', 'Use the public name on the CV');
+assert(home.includes('/mori/mori-share.webp'), 'Use the Mori share image');
+await stat(join(dist, 'mori/mori-share.webp'));
 const hero = home.match(/<section[^>]*class="m-hero[\s\S]*?<\/section>/)?.[0];
 assert(hero && !/教育|硕士|大学/.test(plain(hero)), 'Education belongs in About, not the home hero');
 assert(['社会学法学学士', '计算社会科学（统计学）理学硕士', '2021.9', '2025.7', '2025.9', '2027.7'].every(text => about.includes(text)), 'Preserve the approved degrees and education dates');
@@ -56,23 +61,38 @@ for (const id of featured) {
   const html = await read(`projects/${id}/index.html`);
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
   const actual = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => plain(match[1]));
+  if (id === 'netease-ai-workflow') {
+    if (process.env.MORI_STATIC_PAGES === '1') {
+      assert(html.includes('data-case-contact') && !html.includes('type="password"'), 'Public case must show the contact option');
+    } else {
+      assert(html.includes('data-case-access') && html.includes('type="password"'), 'Missing private case entry');
+    }
+    assert(html.includes('noindex') && !actual.length, 'Protected case must have no static chapters');
+    assert(/data-case-prose[^>]*>\s*<\/div>/.test(main), 'Protected prose must be empty');
+    assert(!(await read('sitemap.xml')).includes(id), 'Private case should not be indexed');
+    continue;
+  }
   assert.deepEqual(actual, sections, `${id}: seven case sections required`);
   assert(html.includes(`data-results-for="${id}"`), `${id}: shared results missing`);
 }
-const netease = await read('projects/netease-ai-workflow/index.html');
-const resultBlock = (html) => html.match(/<div[^>]*data-results-for="netease-ai-workflow"[^>]*>([\s\S]*?)<\/dl>([\s\S]*?)<\/div>/)?.[0];
-assert(resultBlock(cv) && resultBlock(netease), 'Both CV and case need the result block');
-assert.equal(plain(resultBlock(cv)), plain(resultBlock(netease)), 'CV and case metrics and caveats must stay identical');
-assert(plain(netease).includes('整体上线前后对比'), 'Netease result needs comparison scope');
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   return (await Promise.all(entries.map((entry) => entry.isDirectory() ? walk(join(directory, entry.name)) : join(directory, entry.name)))).flat();
 }
+const output = await walk(dist);
+for (const file of output) {
+  assert(!/[\\/](?:access\.json|heading\.html|brief\.html|prose\.html|netease-ai-workflow\.mdx)$/.test(file), 'Private file in build: ' + file);
+  if (!/\.(?:html|js|json|css|xml|svg|map|txt)$/.test(file)) continue;
+  const text = await readFile(file, 'utf8');
+  assert(!/data-results-for="netease-ai-workflow"|客服主动任务|企微发送|小时回复率|高价值玩家|高价值用户|用户理解、策略生成/.test(text), 'Private case detail in public file: ' + file);
+}
 let checkedLinks = 0;
-for (const file of (await walk(dist)).filter((file) => file.endsWith('.html'))) {
+for (const file of output.filter((file) => file.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
-  if (!file.startsWith(join(dist, 'preview') + sep)) {
+  if (!file.startsWith(join(dist, 'preview') + sep) && !file.startsWith(join(dist, 'embeds') + sep)) {
+    assert(html.includes('property="og:site_name" content="Mori"'), 'Use only the public site name in social metadata: ' + file);
+    assert(html.includes('download="Mori_简历.pdf"'), 'Use the public resume filename: ' + file);
     assert.equal([...html.matchAll(/class="m-site-closing"/g)].length, 1, `Shared footer missing or duplicated: ${file}`);
     assert.equal([...html.matchAll(/id="contact"/g)].length, 1, `Contact anchor missing or duplicated: ${file}`);
     assert(html.includes('id="top"'), `Footer back-to-top target missing: ${file}`);

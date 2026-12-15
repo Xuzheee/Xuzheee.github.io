@@ -20,11 +20,7 @@ const titleParts = project.title.split('：');
         </div>
       </div>
     ) : project.id === 'netease-ai-workflow' ? (
-      <div class="workflow-visual" role="img" aria-label="工作流示意：用户理解、策略生成、客服执行、效果反馈，非内部平台截图">
-        <p>让业务经验<br />成为可执行的策略</p>
-        <span class="visual-caption">流程示意，非内部平台截图</span>
-        <ol><li>用户理解<span>标签与行为</span></li><li>策略生成<span>Prompt 与 Schema</span></li><li>客服执行<span>核对与沟通</span></li><li>效果反馈<span>回复与转化</span></li></ol>
-      </div>
+      <img src="/project-netease.svg" alt="保密案例" loading="lazy" />
     ) : (
       <figure><figcaption class="visual-caption">LabelTool · 多模态标注与复核</figcaption><img src={project.img} alt="LabelTool：灾害图像、结构化字段与关系标注界面" width="2465" height="1370" loading="lazy" data-picture /></figure>
     )}

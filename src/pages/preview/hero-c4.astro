@@ -1,0 +1,15 @@
+---
+import MoriLayout from '../../layouts/MoriLayout.astro';
+import HomeSections from '../../components/mori/HomeSections.astro';
+import C4Hero from '../../components/mori/C4Hero.astro';
+import '../../styles/mori-home.css';
+import '../../styles/mori-bookends.css';
+import '../../styles/mori-home-composition.css';
+---
+<MoriLayout title="Mori · 原版首屏 (C4Hero) 对比预览" pageClass="m-home">
+  <C4Hero />
+  <HomeSections />
+</MoriLayout>
+<script>
+  import '../../scripts/home-paging';
+</script>

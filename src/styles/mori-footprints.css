@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Footprints Atlas (足迹与山海) — 3D Isometric Island-to-Mountain Relief Table
+   ========================================================================== */
+.m-about-footprints {
+  padding: 56px 0 12px;
+  border-top: 1px solid #29282528;
+}
+html[data-theme="dark"] .m-about-footprints {
+  border-top-color: #ffffff1a;
+}
+
+.m-about-footprints > h2 {
+  margin-bottom: 24px;
+  color: var(--red);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+.m-atlas {
+  padding: clamp(20px, 2.8vw, 34px);
+  border-radius: 24px;
+  background: radial-gradient(85% 78% at 32% 52%, #f4efe4 0%, #eae5d9 72%, #e3ddd0 100%);
+}
+html[data-theme="dark"] .m-atlas {
+  background: radial-gradient(85% 78% at 32% 52%, #282522 0%, #1f1d1a 70%, #171513 100%);
+}
+.m-atlas:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 6px;
+}
+
+/* Timeline Coordinate Tabs */
+.m-atlas-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.m-atlas-tab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: rgb(251 249 243 / 78%);
+  border: 1px solid #2928251a;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.m-atlas-tab small {
+  font-family: Switzer, ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.m-atlas-tab.is-origin small {
+  color: var(--red);
+}
+.m-atlas-tab strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.m-atlas-tab:hover {
+  transform: translateY(-1px);
+  border-color: #ce3c2b66;
+}
+.m-atlas-tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.m-atlas-tab.is-active small {
+  color: #f5b857;
+}
+.m-atlas-tab.is-active strong {
+  color: var(--paper);
+}
+
+html[data-theme="dark"] .m-atlas-tab {
+  background: rgb(38 35 31 / 86%);
+  border-color: #ffffff1a;
+}
+html[data-theme="dark"] .m-atlas-tab.is-active {
+  background: var(--red);
+  border-color: var(--red);
+}
+html[data-theme="dark"] .m-atlas-tab.is-active small,
+html[data-theme="dark"] .m-atlas-tab.is-active strong {
+  color: #faf6f0;
+}
+
+/* Main Relief Stage + Field Card Split */
+.m-atlas-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.88fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+.m-atlas-stage-wrap {
+  min-width: 0;
+  perspective: 960px;
+}
+.m-atlas-svg {
+  transform: rotateX(var(--atlas-rx, 0deg)) rotateY(var(--atlas-ry, 0deg));
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.m-atlas-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.m-atlas-node {
+  cursor: pointer;
+}
+
+/* Archival Field Card */
+.m-atlas-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fbf9f3;
+  border: 1px solid #2928251c;
+  box-shadow: 0 18px 38px -20px #29282540;
+}
+html[data-theme="dark"] .m-atlas-card {
+  background: #25221f;
+  border-color: #ffffff1a;
+  box-shadow: 0 22px 44px -18px #000000cc;
+}
+.m-atlas-card.is-switching {
+  animation: m-atlas-swap 300ms cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes m-atlas-swap {
+  from { opacity: .45; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.m-atlas-photo {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 0;
+}
+.m-atlas-photo img {
+  display: block;
+  width: 100%;
+  height: 202px;
+  object-fit: cover;
+  border-radius: 11px;
+}
+.m-atlas-coords {
+  position: absolute;
+  right: 18px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(22 21 19 / 76%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: Switzer, ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: #faf6f0;
+}
+
+.m-atlas-info {
+  padding: 16px 20px 20px;
+}
+.m-atlas-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 13px;
+}
+.m-atlas-city {
+  font-weight: 800;
+  color: var(--red);
+}
+.m-atlas-meta time {
+  font-family: Switzer, ui-monospace, monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-atlas-info h3 {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.m-atlas-info p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: var(--ink-soft, #4b4843);
+}
+html[data-theme="dark"] .m-atlas-info p {
+  color: #d6cfc3;
+}
+
+.m-atlas-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #29282517;
+}
+html[data-theme="dark"] .m-atlas-foot {
+  border-top-color: #ffffff14;
+}
+
+.m-atlas-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: Switzer, 'Mori Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.m-atlas-distance::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.m-atlas-link {
+  font-size: 14px;
+  margin-left: auto;
+}
+.m-atlas-link[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .m-atlas-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .m-atlas-body {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .m-about-footprints {
+    padding-top: 36px;
+  }
+  .m-atlas {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .m-atlas-tabs {
+    gap: 8px;
+  }
+  .m-atlas-tab {
+    padding: 9px 12px;
+  }
+  .m-atlas-tab strong {
+    font-size: 13.5px;
+  }
+  .m-atlas-photo img {
+    height: 168px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-atlas-tab, .m-atlas-svg {
+    transition: none;
+  }
+  .m-atlas-svg {
+    transform: none;
+  }
+  .m-atlas-card.is-switching {
+    animation: none;
+  }
+}

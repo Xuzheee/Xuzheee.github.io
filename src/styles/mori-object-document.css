@@ -1,8 +1,165 @@
+@font-face { font-family: 'Mori Sans'; src: url('/fonts/mori-chinese.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Switzer; src: url('/fonts/switzer-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Switzer; src: url('/fonts/switzer-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Switzer; src: url('/fonts/switzer-700.woff2') format('woff2'); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: Anton; src: url('/fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
-.controls{display:none!important}
-html body{color:#292825;--ink:#292825;--muted:#756f6b;--paper:#f6f4ee;font-family:Switzer,'Mori Sans',sans-serif}
-@font-face{font-family:Switzer;src:url('/fonts/switzer-400.woff2')}
-@font-face{font-family:'Mori Sans';src:url('/fonts/mori-chinese.woff2')}
-body .act,body .chip{min-height:44px;font-size:14px;border:1px solid #b7b1a6;box-shadow:none}
-body .chips{box-shadow:0 8px 24px #29282518;border:1px solid #d8d4cb}
-@media(max-width:560px){html body{padding:8px 0 16px}.stage{overflow:visible}body .act{min-height:44px;font-size:14px;padding:8px 14px}.stats{font-size:12px}body .chip{min-height:44px}}
+html {
+  background: transparent;
+  color-scheme: light;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+
+html body {
+  --ink: #292825;
+  --muted: #625b53;
+  --paper: #fcfbf6;
+  --panel: #eae6dc;
+  --rule: #29282535;
+  --signal: #aa2d20;
+  --action: #b83224;
+  --on-action: #fff7ed;
+  color: var(--ink);
+  font-family: Switzer, 'Mori Sans', sans-serif;
+  background: transparent;
+  background-image: none;
+  padding: 18px 18px 24px;
+}
+
+html[data-theme="dark"] body {
+  --ink: #f3eee4;
+  --muted: #bcb0a0;
+  --paper: #211e1a;
+  --panel: #27231f;
+  --rule: #f3eee443;
+  --signal: #ff9b86;
+  --action: #ac3427;
+  color-scheme: dark;
+}
+
+body .controls, body .actions .cap { display: none; }
+
+body .actions {
+  position: relative;
+  inset: auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 8px;
+  max-width: none;
+  margin: 0 0 10px;
+}
+
+body .stepwrap { display: contents; }
+
+body .act {
+  min-height: 42px;
+  padding: 6px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 0 7px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  font-family: Switzer, 'Mori Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+body .act:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--panel);
+}
+body .stepwrap.open .act {
+  border-color: var(--action);
+  color: var(--on-action);
+  background: var(--action);
+}
+
+body .chips {
+  position: static;
+  order: 1;
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 0 10px;
+  background: var(--panel);
+  box-shadow: none;
+}
+body .chip {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 0 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+body .chip:hover {
+  border-color: var(--signal);
+  background: var(--paper);
+  color: var(--signal);
+  transform: none;
+}
+body .chip.current,
+body .chip.current:hover {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+body :is(.act, .chip):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+body .toast {
+  padding: 6px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 0 8px;
+  background: #292825;
+  color: #faf6f0;
+  box-shadow: 0 8px 20px -10px #29282568;
+  font-family: Switzer, 'Mori Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+body .stats {
+  position: static;
+  flex-direction: row;
+  gap: 15px;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+body .stat .k {
+  color: var(--muted);
+  font-family: Switzer, 'Mori Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+body .stat .v { font-family: Anton, Switzer, 'Mori Sans', sans-serif; font-weight: 400; }
+body .stat.small .v { font-family: Switzer, 'Mori Sans', sans-serif; font-weight: 700; }
+
+html[data-theme="dark"] #fig {
+  filter: brightness(.95) contrast(1.03) saturate(.96) drop-shadow(0 18px 28px rgba(0, 0, 0, .44));
+  transition: filter 320ms ease;
+}
+html[data-theme="dark"] #fig path[fill="#756f6b"] { fill: #090807; fill-opacity: .62; }
+html[data-theme="dark"] #fig .tag > path { stroke: #d4cdc2; }
+html[data-theme="dark"] #fig .tag > circle { fill: #d4cdc2; }
+
+@media (max-width: 560px) {
+  html body { padding: 12px 8px 18px; }
+  body .act { min-height: 40px; font-size: 13px; padding: 6px 9px; }
+}

@@ -1,119 +1,114 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import TimeLineElement from "../components/cv/TimeLine.astro";
-import ProjectResults from "../components/ProjectResults.astro";
+import MoriLayout from "../layouts/MoriLayout.astro";
 import { profile, experiences, getProject, skills } from "../data/portfolio";
+import "../styles/mori-case.css";
+import "../styles/mori-editorial.css";
+
 const cvProjects = ["inky-app", "inky-paper", "cookie-cats", "steam-analytics"].map(getProject);
 ---
-
-<BaseLayout title={`CV | ${profile.name}`} description={profile.description} sideBarActiveItemID="cv">
-  <section class="reveal mb-12">
-    <div class="flex flex-col gap-8 md:flex-row md:items-start">
-      <div class="flex-1">
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-base-content/60">Curriculum Vitae</p>
-        <h1 class="mt-3 text-4xl font-bold">{profile.name}</h1>
-        <p class="mt-4 text-lg leading-relaxed text-base-content/80">
-          {profile.introduction}
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-base-content/80">
-          {profile.background}
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-primary" href={profile.resume} download>下载 Resume PDF</a>
-          <a class="btn btn-outline" href={`mailto:${profile.email}`}>联系我</a>
-          <a class="btn btn-ghost" href={profile.github} target="_blank">GitHub</a>
-        </div>
+<MoriLayout
+  title={`在线履历 · ${profile.name}`}
+  description={profile.description}
+  active="about"
+  pageClass="m-editorial-page"
+>
+  <section class="m-cv-hero" aria-labelledby="cv-name">
+    <div>
+      <p class="m-cv-eyebrow">Curriculum Vitae</p>
+      <h1 class="m-cv-title" id="cv-name">{profile.name}</h1>
+      <p class="m-cv-focus">{profile.education} · {profile.focus}</p>
+      <p class="m-cv-lead">{profile.introduction}</p>
+      <p class="m-cv-lead">{profile.background}</p>
+      <div class="m-cv-actions">
+        <a class="m-cv-btn is-primary" href={profile.resume} download="Mori_简历.pdf">下载 Resume PDF ↓</a>
+        <a class="m-cv-btn" href={`mailto:${profile.email}`}>邮件联系</a>
+        <a class="m-cv-btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="m-cv-btn" href="/about/">返回关于我</a>
       </div>
-
-      <div class="w-32 flex-shrink-0 md:w-40">
-        <div class="glow-card aspect-[3/4] w-full overflow-hidden rounded-lg border border-base-300 shadow-lg">
-          <img src="/avatar.jpg" alt="杨黄旭哲" class="h-full w-full object-cover" />
-        </div>
-      </div>
+      <p class="m-cv-sync">
+        下载简历更新于 <time datetime={profile.resumeSyncedAt}>{profile.resumeSyncedAt}</time>；Inky Paper 的近期进展另见案例。
+      </p>
     </div>
 
-    <p class="mt-6 text-sm text-base-content/65">下载简历更新于 <time datetime={profile.resumeSyncedAt}>{profile.resumeSyncedAt}</time>；Inky Paper 的近期进展另见案例。</p>
-
-    <ul class="mt-8 grid gap-3 text-base md:grid-cols-2">
-      <li><span class="font-semibold">邮箱：</span>{profile.email}</li>
-      <li><span class="font-semibold">电话：</span>{profile.phone}</li>
-      <li><span class="font-semibold">个人网页：</span>{profile.website}</li>
-      <li><span class="font-semibold">英语：</span>CET-6 / IELTS 6.5</li>
-    </ul>
-  </section>
-
-  <section class="reveal reveal-delay-1 mb-12">
-    <div class="mb-5">
-      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-base-content/60">Education</p>
-      <h2 class="mt-2 text-3xl font-bold">教育背景</h2>
-    </div>
-
-    <div class="time-line-container grid gap-4">
-      <TimeLineElement
-        title="计算社会科学硕士"
-        subtitle="2025.09 - 2027.06（预计）| 香港中文大学（深圳）"
-      >
-        相关课程：统计建模、机器学习、数据挖掘、文本分析、回归分析、高级统计学。
-      </TimeLineElement>
-      <TimeLineElement
-        title="社会学 法学学士"
-        subtitle="2021.09 - 2025.07 | 中国农业大学"
-      >
-        主修课程：社会科学统计分析、定量研究方法、社会政策理论。曾担任校新闻中心记者，并获优秀学生记者奖项。
-      </TimeLineElement>
+    <div class="m-cv-portrait">
+      <img src="/mori/portrait-selected.webp" alt={profile.name} width="900" height="900" />
     </div>
   </section>
 
-  <section class="reveal reveal-delay-2 mb-12">
-    <div class="mb-5">
-      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-base-content/60">Experience</p>
-      <h2 class="mt-2 text-3xl font-bold">实习与研究经历</h2>
-    </div>
+  <ul class="m-cv-meta-bar" aria-label="基本联系与语言信息">
+    <li><strong>邮箱</strong><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+    <li><strong>个人主页</strong>{profile.website}</li>
+    <li><strong>英语水平</strong>CET-6 / IELTS 6.5</li>
+    <li><strong>实习案例</strong>需凭密码查看</li>
+  </ul>
 
-    <div class="time-line-container grid gap-4">
+  <section class="m-cv-section" aria-labelledby="cv-edu-title">
+    <div class="m-cv-section-head">
+      <span>01</span>
+      <h2 id="cv-edu-title">教育背景</h2>
+    </div>
+    <div class="m-cv-timeline">
+      <article class="m-cv-entry">
+        <h3>计算社会科学硕士</h3>
+        <p class="m-cv-entry-sub">2025.09 - 2027.06（预计） | 香港中文大学（深圳）</p>
+        <p class="m-cv-entry-body">相关课程：统计建模、机器学习、数据挖掘、文本分析、回归分析、高级统计学。</p>
+      </article>
+      <article class="m-cv-entry">
+        <h3>社会学 法学学士</h3>
+        <p class="m-cv-entry-sub">2021.09 - 2025.07 | 中国农业大学</p>
+        <p class="m-cv-entry-body">主修课程：社会科学统计分析、定量研究方法、社会政策理论。曾担任校新闻中心记者，并获优秀学生记者奖项。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="m-cv-section" aria-labelledby="cv-exp-title">
+    <div class="m-cv-section-head">
+      <span>02</span>
+      <h2 id="cv-exp-title">实习与研究经历</h2>
+    </div>
+    <div class="m-cv-timeline">
       {experiences.map((item) => (
-        <div>
-          <TimeLineElement title={item.title} subtitle={[item.project.period, item.organization].filter(Boolean).join(" | ")}>
+        <article class="m-cv-entry">
+          <h3>{item.title}</h3>
+          <p class="m-cv-entry-sub">{[item.project.period, item.organization].filter(Boolean).join(" | ")}</p>
+          <p class="m-cv-entry-body">
             {item.project.description} {item.project.id === "urai-lab" && item.project.result + "。"}
-            {item.project.hasCase && <a class="ml-2 text-primary underline underline-offset-4" href={`/projects/${item.project.id}/`}>阅读案例</a>}
-          </TimeLineElement>
-          {item.project.id === "netease-ai-workflow" && <div class="pl-9"><ProjectResults projectId={item.project.id} /></div>}
-        </div>
+            {item.project.hasCase && <a class="m-cv-inline-link" href={`/projects/${item.project.id}/`}>阅读案例 →</a>}
+          </p>
+        </article>
       ))}
     </div>
   </section>
 
-  <section class="reveal reveal-delay-2 mb-12">
-    <div class="mb-5">
-      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-base-content/60">Selected Projects</p>
-      <h2 class="mt-2 text-3xl font-bold">代表项目</h2>
+  <section class="m-cv-section" aria-labelledby="cv-proj-title">
+    <div class="m-cv-section-head">
+      <span>03</span>
+      <h2 id="cv-proj-title">代表项目</h2>
     </div>
-
-    <div class="grid gap-4">
+    <div class="m-cv-cards">
       {cvProjects.map((project) => (
-        <div class="glow-card rounded-lg border border-base-300 p-5">
-          <h3 class="font-bold">{project.title}</h3>
-          <p class="mt-2 leading-relaxed text-base-content/80">{project.description}</p>
-          <p class="mt-2 text-sm text-base-content/75">{project.result}</p>
-          {project.hasCase && <a class="mt-3 inline-block text-primary underline underline-offset-4" href={`/projects/${project.id}/`}>阅读案例</a>}
-        </div>
+        <article class="m-cv-card">
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <p class="m-cv-card-result">{project.result}</p>
+          {project.hasCase && <a class="m-cv-inline-link" style="margin-left:0;margin-top:10px" href={`/projects/${project.id}/`}>阅读案例 →</a>}
+        </article>
       ))}
     </div>
   </section>
 
-  <section class="reveal reveal-delay-3 mb-6">
-    <div class="mb-5">
-      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-base-content/60">Skills</p>
-      <h2 class="mt-2 text-3xl font-bold">技能</h2>
+  <section class="m-cv-section" aria-labelledby="cv-skill-title">
+    <div class="m-cv-section-head">
+      <span>04</span>
+      <h2 id="cv-skill-title">技能与方法</h2>
     </div>
-
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="m-cv-cards">
       {skills.map((skill) => (
-        <div class="glow-card rounded-lg border border-base-300 p-5">
-          <h3 class="font-bold">{skill.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed">{skill.description}</p>
-        </div>
+        <article class="m-cv-card">
+          <h3>{skill.title}</h3>
+          <p>{skill.description}</p>
+        </article>
       ))}
     </div>
   </section>
-</BaseLayout>
+</MoriLayout>

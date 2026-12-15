@@ -25,7 +25,7 @@ const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
-const CLAMP_BODY = 0.15;
+const CLAMP_BODY = 0.09;
 const FACE_WIDTH = 1024;
 
 const FINISHES = {
@@ -221,10 +221,10 @@ const loadImage = (cache, url) => {
 const cardLayout = (orientation, cornerRadius) => {
   const [width, height] = CARD_SIZES[orientation] || CARD_SIZES.portrait;
   const radius = mix(0.03, Math.min(width, height) * 0.2, clamp(cornerRadius, 0, 1));
-  const slot = { width: 0.34, height: 0.07, y: height / 2 - 0.13 };
+  const slot = { width: 0.16, height: 0.074, y: height / 2 - 0.13 };
   const ringY = height / 2 - 0.055;
-  // A slightly off-centre attachment gives the resting badge a natural lean.
-  return { width, height, radius, slot, ringY, hangX: -0.085, hangY: ringY + RING_RADIUS };
+  // Keep the load point aligned with the punched slot.
+  return { width, height, radius, slot, ringY, hangX: 0, hangY: ringY + RING_RADIUS };
 };
 
 const buildCardGeometry = layout => {
@@ -573,16 +573,16 @@ const solvePin = (body, grab, target) => {
   pushBody(body, r, normal.multiplyScalar(lambda));
 };
 
-const placeHanging = (sim, layout, intro) => {
+const placeHanging = (sim, layout, angle = 0) => {
   const { nodes, previous, velocities, body, anchor } = sim;
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
     nodes[i].copy(nodes[i - 1]);
-    if (intro) nodes[i].x += sim.rest;
-    else nodes[i].y -= sim.rest;
+    nodes[i].x += sim.rest * Math.sin(angle);
+    nodes[i].y -= sim.rest * Math.cos(angle);
   }
   body.quaternion.identity();
-  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+  if (angle) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), angle);
   body.hang.set(layout.hangX, layout.hangY, 0);
   const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
   body.position.copy(nodes[JOINTS]).sub(offset);
@@ -769,8 +769,8 @@ export function createLanyard(container, {
     const canvas = renderer.domElement;
     canvas.className = 'lanyard-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    // Render above the whole page while retaining the original layout anchor.
-    Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '1000', pointerEvents: 'none', opacity: '0', filter: 'drop-shadow(10px 16px 12px rgba(57,46,31,.22))' });
+    // Keep the swinging card above page content and below the sticky navigation.
+    Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '30', pointerEvents: 'none', opacity: '0', filter: 'drop-shadow(10px 16px 12px rgba(57,46,31,.22))' });
     document.body.appendChild(canvas);
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -882,7 +882,7 @@ export function createLanyard(container, {
     let imageToken = 0;
     let prepared = false;
     let viewDirty = true;
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const paintFaces = () => {
       const s = settingsRef.current;
@@ -913,6 +913,7 @@ export function createLanyard(container, {
       start();
     };
 
+    let entryAngle = 0;
     const frameView = () => {
       const s = settingsRef.current;
       const aspect = view.width / view.height;
@@ -929,9 +930,19 @@ export function createLanyard(container, {
       foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-      const anchorY = viewHeight / 2 + 0.04;
+      // On the two-column layout the ribbon can run to the page edge.
+      // In the stacked layout it starts beneath the heading.
+      const topClearance = window.innerWidth > 900
+        ? Math.max(0, container.getBoundingClientRect().top + window.scrollY)
+        : 0;
+      const anchorY = viewHeight / 2 + topClearance * viewHeight / view.height;
       const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
+      // Reserve enough room for the outer bottom corner throughout the first swing.
+      // User-driven dragging still uses the whole window.
+      const reach = anchorY - cardTop + layout.height;
+      const clearance = Math.max(0, (viewWidth - layout.width) / 2 - Math.abs(anchorX));
+      entryAngle = Math.asin(Math.min(0.28, clearance * 0.84 / reach));
       sim.anchor.set(anchorX, anchorY, 0);
       configureSimulation(sim, layout, anchorY - hangTop);
       sim.nodes[0].copy(sim.anchor);
@@ -960,10 +971,10 @@ export function createLanyard(container, {
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
-          placeHanging(sim, layout, s.intro && !reducedMotion);
+          placeHanging(sim, layout, s.intro && !motion.matches ? entryAngle : 0);
           placed = true;
         } else if (layoutKey !== applied.layoutKey) {
-          placeHanging(sim, layout, false);
+          placeHanging(sim, layout);
         }
       }
 
@@ -989,7 +1000,7 @@ export function createLanyard(container, {
           renderer.initTexture(strapTexture);
           renderer.compileAsync(scene, camera).then(() => {
             if (!alive || token !== imageToken) return;
-            placeHanging(sim, layout, s.intro && !reducedMotion);
+            placeHanging(sim, layout, s.intro && !motion.matches ? entryAngle : 0);
             container.dataset.side = 'front';
             prepared = true;
             render();
@@ -1032,7 +1043,6 @@ export function createLanyard(container, {
         clampMesh.geometry.dispose();
         clampMesh.geometry = buildClampGeometry(strapScale);
       }
-      canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
       start();
@@ -1149,18 +1159,18 @@ export function createLanyard(container, {
         spinAir: 0.03,
         nodeDrag: 2,
         nodeAir: 0.2,
-        twist: 30,
-        twistDamping: 3,
+        twist: 54,
+        twistDamping: 7,
         grip: 40,
         gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1)
+        breeze: motion.matches ? 0 : clamp(s.breeze, 0, 1)
       };
     };
 
     const tick = now => {
       raf = 0;
       if (!alive) return;
-      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
+      const dt = Math.min(1 / 15, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
       const current = physics();
@@ -1168,7 +1178,7 @@ export function createLanyard(container, {
       const body = sim.body;
       if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
         sim.grab = null;
-        placeHanging(sim, layout, false);
+        placeHanging(sim, layout);
       }
       render();
       const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
@@ -1202,8 +1212,20 @@ export function createLanyard(container, {
     };
 
     const setCursor = value => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
+      if (container.style.cursor !== value) container.style.cursor = value;
     };
+
+    const settleSide = () => {
+      if (!motion.matches || !prepared) return;
+      const angle = sim.turn;
+      placeHanging(sim, layout);
+      sim.turn = sim.twist = sim.twistRaw = angle;
+      sim.body.quaternion.setFromAxisAngle(scratch.a.set(0, 1, 0), angle);
+      sim.body.previousQuaternion.copy(sim.body.quaternion);
+      sim.calm = 2;
+      render();
+    };
+    motion.addEventListener('change', settleSide);
 
     const flip = point => {
       if (!prepared) return;
@@ -1216,59 +1238,64 @@ export function createLanyard(container, {
       }
       sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
       container.dataset.side = sim.turn === 0 ? 'front' : 'back';
-      body.angular.addScaledVector(up, FLIP_SPIN * direction);
+      container.dataset.interacted = 'true';
+      container.dispatchEvent(new Event('lanyardflip'));
+      if (motion.matches) settleSide();
+      else body.angular.addScaledVector(up, FLIP_SPIN * direction);
     };
 
     const onPointerDown = event => {
-      if (!prepared || !settingsRef.current.interactive || event.button > 0) return;
+      if (!visible || !prepared || !event.isPrimary || !settingsRef.current.interactive || event.button !== 0 || event.target.closest?.('.m-header')) return;
       toPointer(event);
       const hit = pickCard();
       if (!hit) return;
-      event.stopPropagation();
-      sim.grab = {
-        local: hit.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
-        rotation: sim.body.quaternion.clone(),
-        reach: hit.distance,
-        from: hit.point.clone(),
-        target: hit.point.clone()
-      };
-      container.dataset.dragging = 'true';
-      press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
+      // Do not attach the card to a finger until a horizontal drag is established.
+      press = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone(), reach: hit.distance };
       canvas.setPointerCapture?.(event.pointerId);
-      setCursor('grabbing');
-      event.preventDefault();
-      start();
+      if (event.pointerType === 'mouse') event.preventDefault();
     };
 
     const onPointerMove = event => {
-      if (!settingsRef.current.interactive) return;
+      if (!visible || !prepared || !settingsRef.current.interactive || !event.isPrimary) return;
+      if (press && !sim.grab && press.id === event.pointerId) {
+        const dx = event.clientX - press.x, dy = event.clientY - press.y;
+        if (Math.hypot(dx, dy) < 7) return;
+        if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) {
+          press = null;
+          return;
+        }
+        sim.grab = {
+          local: press.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
+          rotation: sim.body.quaternion.clone(), reach: press.reach,
+          from: press.point.clone(), target: press.point.clone()
+        };
+        container.dataset.dragging = 'true';
+        container.dataset.interacted = 'true';
+        setCursor('grabbing');
+      }
+      if (!sim.grab && event.pointerType === 'touch') return;
       toPointer(event);
       if (sim.grab) {
-        if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
         raycaster.ray.at(sim.grab.reach, sim.grab.target);
         start();
         return;
       }
-      if (event.pointerType === 'touch') return;
       hovering = !!pickCard();
       setCursor(hovering ? 'grab' : '');
     };
 
     const onPointerUp = event => {
-      if (!sim.grab) return;
+      if (!press || event.pointerId !== press.id) return;
+      const dragged = !!sim.grab;
       sim.grab = null;
       container.dataset.dragging = 'false';
-      if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
+      if (!dragged && event.type === 'pointerup' && performance.now() - press.time < 500 &&
+          Math.hypot(event.clientX - press.x, event.clientY - press.y) < 7) flip(press.point);
       press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
       setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
-      start();
-    };
-
-    const onTouchStart = event => {
-      if (!settingsRef.current.interactive || event.touches.length !== 1) return;
-      toPointer(event.touches[0]);
-      if (pickCard()) event.preventDefault();
+      if (motion.matches && dragged) settleSide();
+      if (!motion.matches) start();
     };
 
     document.addEventListener('pointerdown', onPointerDown, true);
@@ -1276,7 +1303,6 @@ export function createLanyard(container, {
     document.addEventListener('pointerup', onPointerUp, true);
     document.addEventListener('pointercancel', onPointerUp, true);
     canvas.addEventListener('lostpointercapture', onPointerUp);
-    document.addEventListener('touchstart', onTouchStart, { passive: false, capture: true });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1324,7 +1350,7 @@ export function createLanyard(container, {
       document.removeEventListener('pointerup', onPointerUp, true);
       document.removeEventListener('pointercancel', onPointerUp, true);
       canvas.removeEventListener('lostpointercapture', onPointerUp);
-      document.removeEventListener('touchstart', onTouchStart, true);
+      motion.removeEventListener('change', settleSide);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
@@ -1334,7 +1360,7 @@ export function createLanyard(container, {
     };
     return {
       dispose,
-      flip: () => { flip(sim.body.position); start(); },
-      reset: () => { sim.grab = null; placeHanging(sim, layout, false); sim.turn = 0; container.dataset.side = 'front'; render(); start(); }
+      flip: () => { flip(sim.body.position); if (!motion.matches) start(); },
+      reset: () => { sim.grab = null; placeHanging(sim, layout); sim.turn = 0; container.dataset.side = 'front'; render(); start(); }
     };
 }

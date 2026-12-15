@@ -1,0 +1,52 @@
+---
+import { favoriteFilms } from '../../data/mori';
+import '../../styles/mori-projector.css';
+const initial = favoriteFilms[0];
+---
+<div class="m-projector-wrap m-studio-frame" data-story-projector tabindex="0" role="region" aria-label="35mm 私藏电影放映机，可使用左右方向键或点击胶片盘切换">
+  <div class="m-projector-toolbar">
+    <div class="m-projector-controls">
+      <button type="button" class="m-projector-btn" data-projector-play aria-pressed="false">
+        <span class="m-projector-dot" aria-hidden="true"></span>
+        <span data-projector-play-label>开始放映</span>
+      </button>
+      <button type="button" class="m-projector-btn" data-projector-fps aria-pressed="false">24 FPS 标准</button>
+      <button type="button" class="m-projector-btn" data-projector-dark aria-pressed="false">🌙 暗房观影</button>
+    </div>
+    <span class="m-projector-status" data-projector-status>{initial.reel} · 已暂停</span>
+  </div>
+
+  <div class="m-projector-canvas" data-projector-svg></div>
+
+  <div class="m-projector-deck">
+    <div class="m-projector-reels" role="group" aria-label="切换四部最喜欢的电影胶片">
+      {favoriteFilms.map((film, idx) => (
+        <button
+          type="button"
+          class:list={['m-reel-pill', { 'is-active': idx === 0 }]}
+          data-film-index={idx}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          <small>{film.reel}</small>
+          <strong>《{film.title}》</strong>
+          <span>{film.subtitle}</span>
+        </button>
+      ))}
+    </div>
+
+    <article class="m-projector-card" data-projector-card aria-live="polite">
+      <div>
+        <div class="m-projector-card-top">
+          <span data-film-reel>{initial.reel}</span>
+          <small data-film-meta>{initial.meta}</small>
+        </div>
+        <h3 data-film-title>《{initial.title}》<em data-film-sub>{initial.subtitle}</em></h3>
+        <p data-film-note>{initial.note}</p>
+      </div>
+      <ul class="m-projector-motifs" data-film-motifs>
+        {initial.motifs.map((m) => <li>{m}</li>)}
+      </ul>
+    </article>
+  </div>
+</div>
+<script>import '../../scripts/story-projector';</script>

@@ -2,7 +2,7 @@
 title: "告别键盘侠时代：深度解析“氛围编程（Vibe Coding）”的艺术与科学"
 shortTitle: "氛围编程的艺术与科学"
 description: "从 Andrej Karpathy 提出的 Vibe Coding 概念出发，系统梳理其核心原理、工作流、案例、优势与挑战。"
-pubDate: "Apr 8 2026"
+pubDate: "2026-04-08"
 tags: ["AI", "vibe-coding", "software-development"]
 badge: "Tech Essay"
 ---
@@ -17,7 +17,7 @@ badge: "Tech Essay"
 
 ## 什么是“氛围编程”？不仅仅是对话
 
-**氛围编程（Vibe Coding）**的核心，在于利用强大的大语言模型来处理具体的代码实现，而人类则专注于顶层设计和意图表达。
+<strong>氛围编程（Vibe Coding）</strong>的核心，在于利用强大的大语言模型来处理具体的代码实现，而人类则专注于顶层设计和意图表达。
 
 你只需要告诉 AI 你想构建什么，它就会为你生成代码并直接运行。
 
@@ -42,7 +42,7 @@ badge: "Tech Essay"
 - **计算思维（Computational Thinking）**：思考如何将逻辑适配到复杂的棋盘配置中，以及如何强制执行规则。
 - **过程思维（Procedural Thinking）**：思考如何赢得漂亮，例如采用什么策略、设置哪些边界条件。
 
-为了把这些思考转化成 AI 能理解的语言，**PRD（产品需求文档）**成了关键工具。
+为了把这些思考转化成 AI 能理解的语言，<strong>PRD（产品需求文档）</strong>成了关键工具。
 
 一个好的 PRD，通常应包含：
 

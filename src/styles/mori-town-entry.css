@@ -1,0 +1,212 @@
+/* The poster separates along its existing seam. Keep the real town in one sticky layer. */
+.town-sheet, .town-trim { display: none; }
+/* Single-row header, stacked poster. Keep the map controls clear of the header. */
+@media (min-width:601px) and (max-width:680px) {
+  html:has(.m-home > .m-c8-hero) { scroll-padding-top:90px; }
+}
+/* Keep the chapter rail reachable, with a quieter resting state over the map. */
+@media (hover:hover) {
+  .m-chapter-rail:has([data-chapter-link="explore"].is-active):not(:hover,:focus-within) a:not(.is-active) {
+    background:none;
+    opacity:.35;
+    box-shadow:none;
+  }
+  .m-chapter-rail:has([data-chapter-link="explore"].is-active):not(:hover,:focus-within) a:not(.is-active) span {
+    display:block;
+    height:2px;
+    width:8px;
+    background:currentColor;
+    overflow:hidden;
+    text-indent:-99px;
+  }
+}
+.m-home-site:has([data-chapter-link="explore"].is-active) .m-locus-label { font-size:0; }
+.m-home-site:has([data-chapter-link="explore"].is-active) .m-locus-label::after { content:'↑'; font-size:16px; }
+
+/* Echo the selected menu command on the paper, without a second set of instructions. */
+html .m-home:has(> .m-c8-hero) > #explore {
+  border:0 !important;
+  box-shadow:none;
+  background:#f6f4ee;
+}
+html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading {
+  position:absolute;
+  z-index:8;
+  left: max(4vw, calc((100% - 1760px) / 2 + 50px));
+  top:112px;
+  border:0;
+  padding:0;
+  margin:0;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:none !important;
+  box-shadow:none;
+  backdrop-filter:none;
+  pointer-events:none;
+  rotate:-4deg;
+}
+html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading .m-display {
+  position:absolute;
+  overflow:hidden;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+}
+html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::before {
+  display:block;
+  content:"";
+  width:24px; height:29px;
+  background:#e13b23;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,61% 60%,50% 100%,40% 60%,0 50%,39% 40%);
+  border-radius:0;
+  padding:0;
+}
+html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::after {
+  display:block;
+  content:"EXPLORE";
+  color:#2c2624;
+  font:400 clamp(32px,3.3vw,58px)/1 Anton,Impact,sans-serif;
+  letter-spacing:-.02em;
+  transform:skewX(-6deg);
+}
+html[data-theme="dark"] .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::after,
+html .m-home:has(> .m-c8-hero) > #explore[data-town-night=true] > .m-hub-heading::after { color:#fff3de; }
+.m-home:has(> #explore[data-town-night=true]) > #explore { background:#201f21; }
+@media(max-width:680px) {
+  html .m-home-site:has([data-chapter-link="explore"].is-active) > .m-header.is-hidden {
+    transform:none;
+  }
+  html .m-home:has(> .m-c8-hero) > #explore {
+    padding:0 !important;
+    margin:0 !important;
+    width:100%;
+    max-width:none;
+  }
+  html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading {
+    top:18px; left:5%; gap:4px;
+  }
+  html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::after {font-size:28px;}
+  html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::before {width:16px;height:19px;}
+  html .m-home > #explore > .m-town {
+    width:100% !important;
+    border:0;
+    border-radius:0;
+    margin:0;
+    clip-path:none;
+    box-shadow:none;
+  }
+  html .m-home > #explore > .m-town iframe { height:clamp(452px, 100svh - 230px, 620px) !important; }
+}
+html[data-town-open] {
+  & .m-home > [data-c8-hero].m-hero.m-c8-hero {
+    --c5-smooth: 0 !important;
+    --c5-veil: 0 !important;
+    background: transparent !important;
+    position: sticky !important;
+    top: 0;
+    z-index: 32;
+    visibility: visible;
+    border-bottom-color: transparent;
+    pointer-events: none;
+  }
+  & .m-home > [data-c8-hero] .m-c8-viewport {
+    background: transparent;
+  }
+  & [data-c8-hero] :is(.m-c5-scroll-dim,.m-c6-hangar) { display: none !important; }
+  & [data-c8-hero] .m-c8-cmd { pointer-events: auto; }
+  &[data-town-live] .m-home > #explore { pointer-events: auto; }
+  & [data-c8-hero] .m-c8-logo { pointer-events: none !important; }
+  & .town-sheet, & .town-trim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(var(--phase-edge), 0 100%, 0 0);
+  }
+  & .town-trim {
+    z-index: -2;
+    translate: var(--trim-a);
+    opacity: var(--rim);
+  }
+  & .town-trim.is-right {
+    clip-path: polygon(var(--phase-edge), 100% 100%, 100% 0);
+    translate: var(--trim-b);
+  }
+  & [data-c8-hero] :is(.town-sheet,.m-c8-backdrop,.m-c8-copy,.m-c8-bottom-left) {
+    translate: var(--leaf-a) !important;
+    transition: none !important;
+    will-change: translate;
+  }
+  & [data-c8-hero] :is(.m-c8-panel-wrap,.m-c8-logo) {
+    translate: var(--leaf-b) !important;
+    will-change: translate;
+  }
+  & .m-home > #explore {
+    position: sticky !important;
+    top: auto !important;
+    bottom: var(--dock) !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    --c5-town-ease: 1;
+    pointer-events: none;
+  }
+  & #explore :is(.m-hub-heading,.m-town-fallback-links) {
+    opacity: var(--label) !important;
+    transition: none !important;
+  }
+  & #explore .m-town-fallback-art {
+    transform: translateY(var(--rise)) scale(var(--zoom));
+    transform-origin: 50% 66%;
+  }
+  & .m-chapter-rail:not(:focus-within) {
+    opacity: var(--label) !important;
+    transform: translate(0,-50%) !important;
+    transition: none !important;
+  }
+  & .town-trim {
+    background:
+      radial-gradient(#f45338 1px,transparent 1.5px) 0 0 / 5px 5px, #241a20;
+  }
+  & .town-trim.is-right {
+    background:
+      radial-gradient(#ac231b 1px, transparent 1.6px) 0 0 / 5px 5px,#f34c32;
+  }
+  & .town-trim.is-inset { background: #ec3d27; translate: var(--inner-a); }
+  & .town-trim.is-right.is-inset { background: #fff6dc; translate: var(--inner-b); }
+}
+@media(min-width:681px) {
+  html[data-town-open] .m-home > #explore > .m-town {
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}
+@media(max-width:680px) {
+  /* Allow the browser to composite the first WebGL frame behind the opaque poster. */
+  html[data-town-prime] .m-home > #explore {
+    opacity: 1 !important;
+    z-index: 0;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: none;
+  }
+  html[data-town-prime] .m-home > #explore > .m-hub-heading { visibility:hidden; }
+  html[data-town-prime] .m-home > #explore > .m-town { translate: 0 calc(-100% - 2px); }
+  /* The phone has a horizontal seam. Use it rather than bisecting the helmet. */
+  html[data-town-open] {
+    & .town-sheet { clip-path: polygon(0 0,100% 0,var(--crease)); }
+    & .town-trim { display: none; }
+    & [data-c8-hero] .m-c8-stage {
+      translate: var(--leaf-b);
+      clip-path: polygon(0 0,100% 0,100% 100%,calc(2.4 * var(--cut)) 100%);
+      will-change: translate;
+    }
+    & [data-c8-hero] :is(.m-c8-panel-wrap,.m-c8-logo) { translate: none !important; }
+    & [data-c8-hero] .m-c8-backdrop { clip-path: inset(0 0 45%); }
+    & .m-home-site > .m-header { transform: none; }
+  }
+  html[data-town-over] [data-c8-hero] { visibility: hidden !important; }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#EAE7DF"/>
+  <rect x="28" y="28" width="544" height="344" rx="8" fill="#F6F4EE" stroke="#292825" stroke-opacity="0.14"/>
+  <text x="56" y="72" fill="#E84632" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.5">QUALITATIVE FIELDWORK</text>
+  <text x="56" y="108" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800">节水灌溉社会接受度与政策激励研究</text>
+  <g transform="translate(56, 152)">
+    <rect x="0" y="0" width="136" height="136" rx="8" fill="#EAE7DF"/>
+    <text x="68" y="62" text-anchor="middle" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800">田野访谈</text>
+    <text x="68" y="92" text-anchor="middle" fill="#E84632" font-family="Consolas, monospace" font-size="22" font-weight="700">30+ 农户</text>
+    <line x1="146" y1="68" x2="170" y2="68" stroke="#E84632" stroke-width="2.5"/>
+    <rect x="178" y="0" width="136" height="136" rx="8" fill="#EAE7DF"/>
+    <text x="246" y="62" text-anchor="middle" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800">机制识别</text>
+    <text x="246" y="92" text-anchor="middle" fill="#55514A" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600">激励 × 行为接受度</text>
+    <line x1="324" y1="68" x2="348" y2="68" stroke="#E84632" stroke-width="2.5"/>
+    <rect x="356" y="0" width="136" height="136" rx="8" fill="#292825"/>
+    <text x="424" y="62" text-anchor="middle" fill="#F6F4EE" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800">服务落地</text>
+    <text x="424" y="92" text-anchor="middle" fill="#EAE7DF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14">实施痛点与建议</text>
+  </g>
+  <text x="56" y="348" fill="#756F6B" font-family="Consolas, monospace" font-size="13">2024.08  ·  FIELD INTERVIEWS &amp; PUBLIC DATA</text>
+</svg>

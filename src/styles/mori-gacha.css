@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Chaos Gacha (灵感扭蛋) — Isometric Mechanical Dispenser & Collectible Cards
+   ========================================================================== */
+.m-gacha {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  margin-top: 28px;
+  padding: clamp(24px, 3.2vw, 42px);
+  border-radius: 24px;
+  background: radial-gradient(82% 78% at 26% 48%, #f4efe4 0%, #eae5d9 72%, #e3ddd0 100%);
+}
+
+html[data-theme="dark"] .m-gacha {
+  background: radial-gradient(84% 76% at 26% 48%, #282522 0%, #1f1d1a 68%, #181614 100%);
+}
+
+.m-gacha-stage-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.m-gacha-machine {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+}
+.m-gacha-crank {
+  position: absolute;
+  left: var(--gacha-crank-x);
+  top: var(--gacha-crank-y);
+  width: max(44px, 18%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.m-gacha-crank:active {
+  cursor: grabbing;
+}
+.m-gacha-crank:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.m-gacha-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.m-gacha-card-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.m-gacha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.m-gacha-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.m-gacha-filter {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgb(246 244 238 / 72%);
+  border: 1px solid #2928251a;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.m-gacha-filter:hover {
+  color: var(--ink);
+}
+.m-gacha-filter.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+html[data-theme="dark"] .m-gacha-filter {
+  background: rgb(38 35 31 / 85%);
+  border-color: #ffffff1a;
+  color: #b5aea2;
+}
+html[data-theme="dark"] .m-gacha-filter.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #faf6f0;
+}
+
+.m-gacha-count {
+  font-family: Switzer, ui-monospace, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Collectible Letterpress Slip */
+.m-gacha-slip {
+  --gacha-accent: #ee523d;
+  position: relative;
+  padding: clamp(22px, 2.8vw, 32px);
+  border-radius: 18px;
+  background: #fbf9f3;
+  border: 1px solid #2928251c;
+  border-top: 4px solid var(--gacha-accent);
+  box-shadow: 0 18px 36px -20px #2928253d;
+}
+html[data-theme="dark"] .m-gacha-slip {
+  background: #25221f;
+  border-color: #ffffff1a;
+  border-top-color: var(--gacha-accent);
+  box-shadow: 0 22px 44px -20px #000000cc;
+}
+
+.m-gacha-slip.is-popping {
+  animation: m-gacha-card-pop 380ms cubic-bezier(.2, .9, .3, 1.15);
+}
+@keyframes m-gacha-card-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+.m-gacha-slip-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.m-gacha-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gacha-accent) 14%, transparent);
+  color: var(--gacha-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.m-gacha-source {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.m-gacha-title {
+  margin-top: 16px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.m-gacha-body {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: var(--ink-soft, #4b4843);
+}
+html[data-theme="dark"] .m-gacha-body {
+  color: #d6cfc3;
+}
+
+.m-gacha-slip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed #29282521;
+}
+html[data-theme="dark"] .m-gacha-slip-foot {
+  border-top-color: #ffffff1a;
+}
+
+.m-gacha-jump {
+  font-size: 14.5px;
+}
+.m-gacha-jump[hidden] {
+  display: none !important;
+}
+
+.m-gacha-spin-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 20px;
+  border-radius: 12px;
+  background: var(--red);
+  color: #faf6f0;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.m-gacha-spin-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+}
+.m-gacha.is-spinning .m-gacha-spin-btn svg {
+  transform: rotate(360deg);
+}
+.m-gacha-spin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+  background: #d63c29;
+}
+.m-gacha-spin-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+html[data-theme="dark"] .m-gacha-spin-btn {
+  border-color: #0d0c0b;
+  box-shadow: 0 3px 0 #0d0c0b;
+}
+html[data-theme="dark"] .m-gacha-spin-btn:hover {
+  background: #ff624d;
+  box-shadow: 0 5px 0 #0d0c0b;
+}
+
+/* Interactive Progress / History Recall Dots */
+.m-gacha-dots {
+  --gacha-dot-idle: #29282521;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 4px;
+}
+html[data-theme="dark"] .m-gacha-dots { --gacha-dot-idle: #ffffff21; }
+.m-gacha-dots button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: default;
+}
+.m-gacha-dots button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 0;
+}
+.m-gacha-dots button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--gacha-dot-idle);
+  transition: width 200ms ease, transform 160ms ease, background-color 200ms ease;
+}
+.m-gacha-dots button.is-seen {
+  cursor: pointer;
+}
+.m-gacha-dots button.is-seen::before {
+  background: #ce3c2b78;
+}
+.m-gacha-dots button.is-seen:not(.is-current):hover::before {
+  transform: scale(1.3);
+  background: var(--red);
+}
+.m-gacha-dots button.is-current::before {
+  width: 20px;
+  background: var(--red);
+}
+
+@media (max-width: 900px) {
+  .m-gacha {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 18px;
+  }
+  .m-gacha-machine {
+    max-width: 300px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-gacha-spin-btn, .m-gacha-spin-btn svg, .m-gacha-dots button::before {
+    transition: none;
+  }
+  .m-gacha-slip.is-popping {
+    animation: none;
+  }
+}

@@ -1,0 +1,15 @@
+---
+import MoriLayout from '../../layouts/MoriLayout.astro';
+import HomeSections from '../../components/mori/HomeSections.astro';
+import C6Hero from '../../components/mori/C6Hero.astro';
+import '../../styles/mori-home.css';
+import '../../styles/mori-bookends.css';
+import '../../styles/mori-home-composition.css';
+---
+<MoriLayout title="Mori · C6Hero 版本对比预览" pageClass="m-home">
+  <C6Hero />
+  <HomeSections />
+</MoriLayout>
+<script>
+  import '../../scripts/home-paging';
+</script>

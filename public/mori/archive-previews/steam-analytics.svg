@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#EAE7DF"/>
+  <rect x="28" y="28" width="544" height="344" rx="8" fill="#F6F4EE" stroke="#292825" stroke-opacity="0.14"/>
+  <text x="56" y="72" fill="#E84632" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.5">GAME ANALYTICS · QUADRANT</text>
+  <text x="56" y="108" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800">Steam 市场热度 × 玩家口碑矩阵</text>
+  <g transform="translate(76, 138)">
+    <rect width="448" height="176" rx="6" fill="#EAE7DF"/>
+    <line x1="224" y1="16" x2="224" y2="160" stroke="#292825" stroke-opacity="0.28" stroke-dasharray="4 4"/>
+    <line x1="24" y1="88" x2="424" y2="88" stroke="#292825" stroke-opacity="0.28" stroke-dasharray="4 4"/>
+    <circle cx="318" cy="48" r="11" fill="#E84632"/>
+    <circle cx="362" cy="36" r="14" fill="#E84632"/>
+    <circle cx="286" cy="64" r="8" fill="#CE3C2B"/>
+    <circle cx="132" cy="46" r="9" fill="#292825"/>
+    <circle cx="168" cy="58" r="7" fill="#292825"/>
+    <circle cx="336" cy="126" r="9" fill="#756F6B"/>
+    <circle cx="118" cy="132" r="7" fill="#756F6B"/>
+    <text x="348" y="78" fill="#E84632" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700">双高长线标杆</text>
+    <text x="46" y="36" fill="#55514A" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700">高口碑潜力作</text>
+    <text x="320" y="150" fill="#756F6B" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12">高热度争议区</text>
+  </g>
+  <text x="56" y="348" fill="#756F6B" font-family="Consolas, monospace" font-size="13">TOP SELLERS EDA  ·  REGRESSION &amp; CLASSIFICATION</text>
+</svg>

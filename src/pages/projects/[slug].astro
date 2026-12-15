@@ -1,8 +1,14 @@
 ---
 import { getCollection } from "astro:content";
+import Arrow from "../../components/mori/Arrow.astro";
 import ProjectArtwork from "../../components/mori/ProjectArtwork.astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { profile, getProject } from "../../data/portfolio";
+import CaseHeading from "../../components/mori/CaseHeading.astro";
+import CaseGate from "../../components/mori/CaseGate.astro";
+import { chapters } from "../../data/case-chapters";
+import MoriLayout from "../../layouts/MoriLayout.astro";
+import { profile, getProject, projects, featuredProjects } from "../../data/portfolio";
+import { LINKS } from "../../data/town";
+import "../../styles/mori-case.css";
 
 export async function getStaticPaths() {
   const cases = await getCollection("cases");
@@ -14,36 +20,132 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const project = getProject(entry.data.projectId);
+const locked = project.id === 'netease-ai-workflow';
 const { Content } = await entry.render();
 const date = entry.data.updatedDate.toISOString().slice(0, 10);
+const lead = locked ? project.description : entry.data.lead ?? project.description;
+const siblings = featuredProjects.filter((item) => item.id !== project.id);
+const caseNumber = (id: string) => String(featuredProjects.findIndex(item => item.id === id) + 1).padStart(2, '0');
+const [name, subject] = project.title.split('：');
 ---
-<BaseLayout title={`${project.title} | ${profile.name}`} description={project.description} image={project.img} sideBarActiveItemID="projects" ogType="article">
-  <article class="case-study max-w-[750px]" data-case-study={project.id}>
-    <a href={`/projects#${project.id}`} class="text-sm text-primary underline underline-offset-4">← 返回项目总览</a>
-    <header class="mb-8 mt-6">
-      <span class="badge badge-secondary">{project.badge}</span>
-      <h1 class="mt-4 text-3xl font-bold leading-tight md:text-4xl">{project.title}</h1>
-      <p class="mt-5 text-lg leading-relaxed text-base-content/80">{project.description}</p>
-      <div class="m-case-artwork"><ProjectArtwork projectId={project.id} /></div>
-      <dl class="mt-6 grid gap-3 rounded-lg border border-base-300 p-4 text-sm sm:grid-cols-2">
-        <div><dt class="text-base-content/65">我的职责</dt><dd class="mt-1">{project.role}</dd></div>
-        {project.period && <div><dt class="text-base-content/65">项目经历</dt><dd class="mt-1">{project.period}</dd></div>}
-        <div><dt class="text-base-content/65">状态</dt><dd class="mt-1">{project.status}</dd></div>
-        <div><dt class="text-base-content/65">案例更新</dt><dd class="mt-1"><time datetime={date}>{date}</time></dd></div>
-      </dl>
-      {project.links && <div class="mt-5 flex flex-wrap gap-3">{project.links.map((link) => <a class="btn btn-outline btn-sm" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div>}
-    </header>
-    <div class="prose prose-lg max-w-none prose-headings:scroll-mt-20 prose-a:text-primary">
-      <Content />
+<MoriLayout
+  title={`${project.title} · 案例详情 | Mori`}
+  description={lead}
+  noIndex={locked}
+  image={project.img || '/mori/mori-share.webp'}
+  active="projects"
+  pageClass="m-case-page"
+  ogType="article"
+>
+  <article class="case-study m-case-study" data-case-study={project.id}>
+    <div class="m-case-path">
+      <a href={`/projects/#${project.id}`} class="m-case-back"><Arrow direction="left" />返回作品总览</a>
+      {locked && <button type="button" data-case-lock hidden>重新锁定</button>}
+      <a href="/#explore" class="m-case-seal" aria-label={`从${LINKS.works.seal}回到小镇`}>
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="7.5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+          {Array.from({length: 8}, (_, i) => <path d="M16 5.4v3.5" transform={`rotate(${45*i} 16 16)`} stroke="currentColor" stroke-width="2" stroke-linecap="round"/>)}
+        </svg>
+        {LINKS.works.seal}
+      </a>
+      <span class="m-case-index">{caseNumber(project.id)} <i>/</i> {String(featuredProjects.length).padStart(2, '0')}</span>
     </div>
-    <footer class="mt-10 flex flex-wrap gap-3 border-t border-base-300 pt-6">
-      <a href="/projects" class="btn btn-outline btn-sm">查看全部项目</a>
-      <a href="/cv" class="btn btn-outline btn-sm">查看简历</a>
-      <a href={`mailto:${profile.email}`} class="btn btn-primary btn-sm">联系我</a>
+
+    <header class="m-case-header">
+      <div data-case-heading>
+        <h1 class="m-case-title" style={`view-transition-name:case-title-${project.id}`}>{name}{subject && <><span class="m-case-colon">：</span><span class="m-case-subject">{subject}</span></>}</h1>
+        {!locked && <p class="m-case-lead">{lead}</p>}
+      </div>
+
+      <div class="m-case-overview-grid">
+        <div class="m-case-artwork"><ProjectArtwork projectId={project.id} transitionName={`case-artwork-${project.id}`} /></div>
+        <div class="m-case-brief">
+          {locked ? <CaseGate period={project.period} /> : <>
+          <div class="m-case-badges">
+            <span class="m-case-badge">{project.badge}</span>
+            {project.status && project.id !== 'inky-paper' && <span>{project.status}</span>}
+            {project.period && <span>{project.period}</span>}
+          </div>
+          {project.results && (
+            <div class="m-case-kpis" aria-label="关键结果概览">
+              {project.results.map((r) => (
+                <div class="m-case-kpi">
+                  <span>{r.label}</span>
+                  <strong>{r.value}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+          <dl class="m-case-specs">
+            <div><dt>我的职责</dt><dd>{project.role}</dd></div>
+            <div><dt>方法与工具</dt><dd>{project.stack}</dd></div>
+          </dl>
+          <div class="m-case-links">
+            <a class="m-case-ext-btn is-primary" href="#sec-1">开始阅读 <Arrow direction="down" /></a>
+            <a class="m-case-results-link" href="#sec-6">查看结果及局限 <Arrow direction="down" /></a>
+          </div>
+          {project.links && <div class="m-case-resources">
+            {project.links.map(link => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+          </div>}
+          </>}
+        </div>
+      </div>
+    </header>
+
+    <div class="m-case-body" hidden={locked}>
+      <aside class="m-case-toc" aria-label="案例章节导览">
+        <p class="m-case-toc-label">Chapters</p>
+        <button type="button" class="m-case-toggle" aria-expanded="false" aria-controls="case-contents">
+          <span data-case-current></span> <span>目录 <Arrow direction="down" /></span>
+        </button>
+        <nav data-section-nav id="case-contents" aria-label="跳转至章节">
+          {chapters.map(({id, num, label}, idx) => (
+            <a href={`#${id}`} class:list={[{ 'is-current': idx === 0 }]} aria-current={idx === 0 ? 'location' : undefined}>
+              <i>{num}</i><span>{label}</span>
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <div class="m-case-prose" data-case-prose>
+        {!locked && <>
+          <Content components={{ h2: CaseHeading }} />
+          <p class="m-case-date">案例核对于 <time datetime={date}>{date}</time></p>
+        </>}
+      </div>
+    </div>
+
+    <footer class="m-case-next" aria-label="继续阅读其他重点案例">
+      <p class="m-case-next-label">继续阅读</p>
+      <div class="m-case-next-grid">
+        {siblings.map((item) => (
+          <a class="m-case-next-card" href={`/projects/${item.id}/`}>
+            <div>
+              <small><b>{caseNumber(item.id)}</b>{item.badge}</small>
+              <h3>{item.title}</h3>
+              <p>{item.result}</p>
+            </div>
+            <span class="m-link">阅读案例 <Arrow /></span>
+          </a>
+        ))}
+      </div>
+      <div class="m-case-next-actions">
+        <a href="/projects/" class="m-case-ext-btn">查看全部 {projects.length} 个项目</a>
+        <a href="/cv/" class="m-case-ext-btn">查看在线履历</a>
+        <a href={`mailto:${profile.email}`} class="m-case-ext-btn is-primary">邮件交流</a>
+      </div>
     </footer>
   </article>
-</BaseLayout>
-<style>
-  .case-study { min-width: 0; overflow-wrap: anywhere; }
-  .case-study :global(img) { max-width: 100%; height: auto; }
-</style>
+  <dialog class="m-case-viewer" aria-labelledby="case-caption">
+    <div class="m-case-viewer-bar">
+      <button type="button" data-case-zoom aria-pressed="false">放大查看</button>
+      <button type="button" data-case-close autofocus>关闭 <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="m-case-pan" tabindex="0" role="region" aria-label="项目截图">
+      <img alt="" />
+    </div>
+    <p id="case-caption"></p>
+  </dialog>
+</MoriLayout>
+<script>import '../../scripts/case-reading';</script>

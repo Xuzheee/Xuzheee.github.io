@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#EAE7DF"/>
+  <rect x="28" y="28" width="544" height="344" rx="8" fill="#F6F4EE" stroke="#292825" stroke-opacity="0.14"/>
+  <text x="56" y="72" fill="#E84632" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.5">SURVEY &amp; OLS REGRESSION</text>
+  <text x="56" y="108" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800">农村居民满意度治理指标验证</text>
+  <g transform="translate(56, 144)">
+    <rect width="146" height="162" rx="6" fill="#EAE7DF"/>
+    <text x="73" y="74" text-anchor="middle" fill="#E84632" font-family="Consolas, monospace" font-size="34" font-weight="700">800+</text>
+    <text x="73" y="114" text-anchor="middle" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700">结构化样本问卷</text>
+  </g>
+  <g transform="translate(226, 144)">
+    <rect width="146" height="162" rx="6" fill="#EAE7DF"/>
+    <text x="73" y="74" text-anchor="middle" fill="#292825" font-family="Consolas, monospace" font-size="34" font-weight="700">50+</text>
+    <text x="73" y="114" text-anchor="middle" fill="#292825" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700">农户深度访谈</text>
+  </g>
+  <g transform="translate(396, 144)">
+    <rect width="148" height="162" rx="6" fill="#292825"/>
+    <text x="74" y="74" text-anchor="middle" fill="#F6F4EE" font-family="Consolas, monospace" font-size="34" font-weight="700">3 项</text>
+    <text x="74" y="114" text-anchor="middle" fill="#EAE7DF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700">指标优化建议</text>
+  </g>
+  <text x="56" y="348" fill="#756F6B" font-family="Consolas, monospace" font-size="13">2023.08 - 2023.10  ·  QUANTITATIVE &amp; FIELDWORK</text>
+</svg>

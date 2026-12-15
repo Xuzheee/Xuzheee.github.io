@@ -1,0 +1,403 @@
+---
+import Arrow from './Arrow.astro';
+import MoriSignature from './MoriSignature.astro';
+import '../../styles/mori-c6-hero.css';
+import '../../styles/mori-c7-hero.css';
+
+const commands = [
+  {
+    id: 'explore',
+    channel: 'CH.01',
+    en: 'EXPLORE',
+    zh: '随便逛逛',
+    href: '#explore',
+    word: 'TOWN',
+    caption: '3D 交互小镇 · 点击建筑进门',
+    arrow: 'down' as const,
+  },
+  {
+    id: 'work',
+    channel: 'CH.02',
+    en: 'WORK',
+    zh: '看看作品',
+    href: '/projects/',
+    word: 'WORK',
+    caption: 'Inky Paper · 网易互娱 · 多智能体陪审团',
+    arrow: 'diagonal' as const,
+  },
+  {
+    id: 'interests',
+    channel: 'CH.03',
+    en: 'INTERESTS',
+    zh: '游戏 · 电影 · 音乐',
+    href: '/interests/',
+    word: 'PLAY',
+    caption: 'Persona 5 Royal · 电锯人 · 黑胶唱片机',
+    arrow: 'diagonal' as const,
+  },
+  {
+    id: 'about',
+    channel: 'CH.04',
+    en: 'ABOUT',
+    zh: '关于我',
+    href: '/about/',
+    word: 'MORI',
+    caption: '个人履历 · 足迹地图 · 联系方式',
+    arrow: 'diagonal' as const,
+  },
+];
+---
+<section
+  class="m-hero m-c4-hero m-c5-hero m-c6-hero m-c7-hero m-scene"
+  aria-label="你好，我是 Mori"
+  data-c6-hero
+  data-c7-hero
+  data-c7-cmd="explore"
+>
+  <script is:inline>
+    try {
+      const root = document.documentElement;
+      const params = new URLSearchParams(window.location.search);
+      const forceIntro = params.has('intro');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+      const isReload = navEntry && navEntry.type === 'reload';
+      const seen = !forceIntro && !isReload && sessionStorage.getItem('mori-c6-intro') === '1';
+      root.dataset.c6Intro = reduced ? 'skip' : seen ? 'warm' : 'cold';
+      if (root.dataset.c6Intro === 'cold') {
+        window.setTimeout(() => {
+          if (root.dataset.c6Intro === 'cold') root.dataset.c6Intro = 'ready';
+        }, 8800);
+      }
+    } catch {
+      document.documentElement.dataset.c6Intro = 'ready';
+    }
+  </script>
+
+  <!-- Layer 0–D: Untouched C6 Pixel Hangar Assembly Intro -->
+  <div class="m-c6-paper-underlay" aria-hidden="true">
+    <div class="m-c6-sheet-top">
+      <span class="m-c6-sheet-brand">
+        <i class="m-c6-sheet-mark"></i>
+        <b>MORI STUDIO</b>
+        <em>// ARCHIVE SPEC SHEET</em>
+      </span>
+      <span class="m-c6-sheet-ruler">00 ···· 01 ···· 02 ···· 03 ···· 04</span>
+      <span class="m-c6-sheet-meta">
+        <span>ISSUE NO. 01 · HANGAR BAY</span>
+        <span class="m-c6-cmyk" aria-hidden="true">
+          <i class="is-k"></i><i class="is-r"></i><i class="is-y"></i><i class="is-c"></i>
+        </span>
+      </span>
+    </div>
+
+    <div class="m-c6-halftone-mat">
+      <span class="m-c6-crop is-tl"></span>
+      <span class="m-c6-crop is-tr"></span>
+      <span class="m-c6-crop is-bl"></span>
+      <span class="m-c6-crop is-br"></span>
+    </div>
+
+    <div class="m-c6-wing-left">
+      <div class="m-c6-wing-watermark">01</div>
+
+      <div class="m-c6-ortho-card">
+        <div class="m-c6-wing-kicker">FIG 1.1 // M-CREST ORTHOGRAPHIC</div>
+        <svg class="m-c6-ortho-svg" viewBox="0 0 220 132" fill="none">
+          <line x1="110" y1="6" x2="110" y2="126" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.35" />
+          <line x1="14" y1="70" x2="206" y2="70" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.35" />
+          <circle cx="110" cy="70" r="48" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.32" />
+          <path d="M56 106 L68 42 L94 74 L110 52 L126 74 L152 42 L164 106 L140 106 L133 78 L110 98 L87 78 L80 106 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M110 46 L62 18 L78 40 L110 56 L142 40 L158 18 Z" class="is-accent" stroke-width="1.4" stroke-linejoin="round" />
+          <line x1="56" y1="118" x2="164" y2="118" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+          <line x1="56" y1="114" x2="56" y2="122" stroke="currentColor" stroke-width="1" opacity="0.65" />
+          <line x1="164" y1="114" x2="164" y2="122" stroke="currentColor" stroke-width="1" opacity="0.65" />
+          <text x="110" y="127" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="1.4" fill="currentColor" opacity="0.65">448 × 600 PX</text>
+          <line x1="158" y1="22" x2="182" y2="14" class="is-accent" stroke-width="0.9" />
+          <text x="185" y="16" font-size="7.5" font-weight="700" class="is-accent-fill">V-FIN</text>
+        </svg>
+      </div>
+
+      <ul class="m-c6-spec-checklist">
+        <li class="m-c6-spec-item" data-c6-spec-step="0">
+          <i class="m-c6-spec-box"></i>
+          <span class="m-c6-spec-idx">01</span>
+          <span class="m-c6-spec-name">INNER FRAME</span>
+          <em class="m-c6-spec-ok">OK</em>
+        </li>
+        <li class="m-c6-spec-item" data-c6-spec-step="1">
+          <i class="m-c6-spec-box"></i>
+          <span class="m-c6-spec-idx">02</span>
+          <span class="m-c6-spec-name">TORSO SHELL</span>
+          <em class="m-c6-spec-ok">OK</em>
+        </li>
+        <li class="m-c6-spec-item" data-c6-spec-step="2">
+          <i class="m-c6-spec-box"></i>
+          <span class="m-c6-spec-idx">03</span>
+          <span class="m-c6-spec-name">REACTOR CORE</span>
+          <em class="m-c6-spec-ok">OK</em>
+        </li>
+        <li class="m-c6-spec-item" data-c6-spec-step="3">
+          <i class="m-c6-spec-box"></i>
+          <span class="m-c6-spec-idx">04</span>
+          <span class="m-c6-spec-name">BIPEDAL LEGS</span>
+          <em class="m-c6-spec-ok">OK</em>
+        </li>
+        <li class="m-c6-spec-item" data-c6-spec-step="4">
+          <i class="m-c6-spec-box"></i>
+          <span class="m-c6-spec-idx">05</span>
+          <span class="m-c6-spec-name">GAUNTLET ARMS</span>
+          <em class="m-c6-spec-ok">OK</em>
+        </li>
+        <li class="m-c6-spec-item" data-c6-spec-step="5">
+          <i class="m-c6-spec-box"></i>
+          <span class="m-c6-spec-idx">06</span>
+          <span class="m-c6-spec-name">M-VISOR HEAD</span>
+          <em class="m-c6-spec-ok">OK</em>
+        </li>
+      </ul>
+    </div>
+
+    <div class="m-c6-wing-right">
+      <div class="m-c6-wing-kicker is-right">FIG 1.2 // STAGE VECTOR 14.0°</div>
+
+      <div class="m-c6-compass-wrap">
+        <svg class="m-c6-compass-svg" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="84" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.34" />
+          <circle cx="100" cy="100" r="62" class="is-accent" stroke-width="1" opacity="0.32" />
+          <circle cx="100" cy="100" r="36" stroke="currentColor" stroke-width="0.9" opacity="0.22" />
+          <path d="M100 6 V22 M100 178 V194 M6 100 H22 M178 100 H194" stroke="currentColor" stroke-width="1.3" opacity="0.46" />
+          <line x1="120" y1="18" x2="80" y2="182" class="is-accent" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65" />
+          <text x="128" y="34" font-size="8.5" font-weight="800" class="is-accent-fill">14°</text>
+        </svg>
+        <div class="m-c6-compass-core">
+          <span>OUTPUT</span>
+          <strong data-c6-kw>0.0 MW</strong>
+        </div>
+      </div>
+
+      <div class="m-c6-wing-telemetry">
+        <div><span>BAY SECTOR</span><b>01-EAST</b></div>
+        <div><span>SCALE RATIO</span><b>1 : 24 PX</b></div>
+        <div><span>STAGE DOCK</span><b>77.5% · 48%</b></div>
+      </div>
+
+      <div class="m-c6-launch-stamp" data-c6-stamp>
+        <span>VERIFIED // LAUNCH READY</span>
+      </div>
+    </div>
+
+    <div class="m-c6-sheet-bottom">
+      <span class="m-c6-sheet-motto">A LITTLE LOGIC. A LITTLE CHAOS.</span>
+      <span class="m-c6-sheet-scale">HEAVY-INK ARCADE COMIC EDITION</span>
+      <span class="m-c6-sheet-modes">GAMES · MOVIES · MUSIC · MAKING</span>
+    </div>
+
+    <span class="m-c6-paper-cross is-tl"></span>
+    <span class="m-c6-paper-cross is-tr"></span>
+    <span class="m-c6-paper-cross is-bl"></span>
+    <span class="m-c6-paper-cross is-br"></span>
+  </div>
+
+  <div class="m-c6-comic-shadow" aria-hidden="true"></div>
+
+  <div class="m-c6-hangar-shell" data-c6-shell aria-hidden="true">
+    <div class="m-c6-hangar" data-c6-hangar>
+      <canvas class="m-c6-back-canvas" data-c6-back-canvas></canvas>
+      <div class="m-c6-skylight"></div>
+      <div class="m-c6-hangar-vignette"></div>
+    </div>
+    <canvas class="m-c6-front-canvas" data-c6-front-canvas></canvas>
+    <div class="m-c6-stage-morph"></div>
+  </div>
+
+  <div class="m-c6-comic-chrome" data-c6-hangar-hud>
+    <div class="m-c6-comic-border" aria-hidden="true">
+      <span class="m-c6-comic-halftone is-tl"></span>
+      <span class="m-c6-comic-halftone is-br"></span>
+    </div>
+
+    <div class="m-c6-comic-caption" aria-hidden="true">
+      <i class="m-c6-caption-dot"></i>
+      <span>BAY 01 // MORI-01</span>
+    </div>
+
+    <button class="m-c6-skip" type="button" tabindex="-1" data-c6-skip>SKIP · ESC</button>
+
+    <div class="m-c6-comic-ribbon" data-c6-ribbon aria-hidden="true">
+      <div class="m-c6-ribbon-cells" data-c6-ribbon-cells>
+        {Array.from({ length: 16 }).map(() => (
+          <i class="m-c6-ribbon-cell" />
+        ))}
+      </div>
+      <span class="m-c6-ribbon-sheen"></span>
+      <div class="m-c6-ribbon-copy">
+        <span class="m-c6-ribbon-left">
+          <b>MORI-01</b>
+          <i class="m-c6-ribbon-sep">//</i>
+          <em class="m-c6-deck-tag" data-c6-stage-tag>SCAN</em>
+        </span>
+        <span class="m-c6-deck-pct" data-c6-pct>00%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-c6-mech-berth" data-c6-mech-berth aria-hidden="true">
+    <span class="m-c6-hangar-aura"></span>
+    <span class="m-c6-thruster-plume"></span>
+    <span class="m-c6-ground-shadow"></span>
+
+    <span class="m-c6-recoil" data-c6-recoil>
+      <span class="m-c6-rig">
+        <img class="m-c6-part is-blueprint" src="/mori/c6/blueprint.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset />
+        <img class="m-c6-part is-endo" src="/mori/c6/endoskeleton.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="endo" />
+        <img class="m-c6-part is-leg-l" src="/mori/c6/leg-left.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="legs" />
+        <img class="m-c6-part is-leg-r" src="/mori/c6/leg-right.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="legs" />
+        <img class="m-c6-part is-arm-l" src="/mori/c6/arm-left.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="armL" />
+        <img class="m-c6-part is-arm-r" src="/mori/c6/arm-right.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="armR" />
+        <img class="m-c6-part is-vfin-l" src="/mori/c6/vfin-left.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="vfin" />
+        <img class="m-c6-part is-vfin-r" src="/mori/c6/vfin-right.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="vfin" />
+        <img class="m-c6-part is-head" src="/mori/c6/head.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="head" />
+        <img class="m-c6-part is-torso" src="/mori/c6/torso.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="torso" />
+        <img class="m-c6-part is-core" src="/mori/c6/core.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="core" />
+        <img class="m-c6-part is-pelvis" src="/mori/c6/pelvis.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset data-c6-part="legs" />
+        <img class="m-c6-part is-ignition" src="/mori/c6/ignition.webp" alt="" width="448" height="600" fetchpriority="high" draggable="false" data-c6-asset />
+
+        <span class="m-c6-laser"></span>
+        <span class="m-c6-visor-flare"></span>
+        <span class="m-c6-core-flare"></span>
+      </span>
+    </span>
+  </div>
+
+  <canvas class="m-c6-sparks-canvas" data-c6-canvas aria-hidden="true"></canvas>
+
+  <!-- Main C7 Persona-Inspired Game UI Viewport -->
+  <div class="m-c5-viewport m-c6-viewport m-c7-viewport" data-c6-viewport>
+    <div class="m-c4-backdrop m-c5-backdrop m-c7-backdrop" aria-hidden="true">
+      <div class="m-c5-grid-Fine"></div>
+      <div class="m-c7-paper-halftone"></div>
+    </div>
+
+    <!-- Top-Left Compact Live Date & Time-of-Day HUD -->
+    <div class="m-c7-hud" aria-hidden="true" lang="en">
+      <span class="m-c7-hud-date">
+        <strong data-c7-date>12/01</strong>
+        <em data-c7-day>TUE</em>
+      </span>
+      <span class="m-c7-hud-phase" data-c7-phase>DAYTIME</span>
+    </div>
+
+    <!-- Left Column: Crisp Identity + Staggered Game Command Menu -->
+    <div class="m-c4-copy m-c7-copy">
+      <div class="m-c7-identity">
+        <h1>
+          <span class="m-c5-line is-l1">
+            <span class="m-c5-line-inner">你好，欢迎来玩</span>
+          </span>
+          <span class="m-c5-line is-l2">
+            <span class="m-c5-line-inner">
+              <span class="m-c4-name">我是 <span class="m-c6-sig-wrap"><img src="/mori/c4/signature.webp" alt="Mori" width="295" height="142" fetchpriority="high" data-c6-asset /><MoriSignature /></span></span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="m-c4-lead m-c7-lead">喜欢游戏、电影、音乐，也喜欢动手做些有意思的东西</p>
+      </div>
+
+      <nav class="m-c7-menu" aria-label="主选单" data-c7-menu>
+        {commands.map((cmd, idx) => (
+          <a
+            class:list={['m-c7-cmd', { 'is-active': idx === 0 }]}
+            href={cmd.href}
+            style={`--step:${idx}`}
+            data-c7-item={cmd.id}
+            data-c7-channel={cmd.channel}
+            data-c7-word={cmd.word}
+            data-c7-caption={cmd.caption}
+          >
+            <span class="m-c7-cmd-flash" aria-hidden="true"></span>
+            <span class="m-c7-cmd-blade" aria-hidden="true"></span>
+            <span class="m-c7-cmd-cursor" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="currentColor">
+                <polygon points="1,1 11,6 1,11 3.6,6" />
+              </svg>
+            </span>
+            <span class="m-c7-cmd-en" lang="en">{cmd.en}</span>
+            <span class="m-c7-cmd-zh">{cmd.zh}</span>
+            <span class="m-c7-cmd-arrow" aria-hidden="true">
+              <Arrow direction={cmd.arrow} />
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="m-c4-bottom-left m-c7-bottom-left">
+      <p class="m-c4-motto" lang="en">
+        <span class="m-c5-balance" aria-hidden="true"><i></i></span>
+        <span>A little logic. A little chaos.</span>
+      </p>
+    </div>
+
+    <!-- Right Multi-Plane Diagonal Stage + Dynamic Pose M Emblem -->
+    <div class="m-c4-stage m-c7-stage">
+      <div class="m-c7-slash-back" aria-hidden="true"></div>
+      <div class="m-c7-slash-edge" aria-hidden="true"></div>
+
+      <div class="m-c4-panel m-c6-panel m-c7-panel" aria-hidden="true">
+        <div class="m-c7-crt"></div>
+        <div class="m-c7-stage-halftone"></div>
+        <div class="m-c7-channel-flash" data-c7-stage-flash></div>
+        <div class="m-c4-ghost m-c7-ghost" data-c7-stage-word>TOWN</div>
+        <div class="m-c4-reticle m-c7-reticle">
+          <svg viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="154" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7" opacity="0.34" />
+            <circle cx="180" cy="180" r="118" stroke="currentColor" stroke-width="1" opacity="0.2" />
+            <path d="M180 12 V34 M180 326 V348 M12 180 H34 M326 180 H348" stroke="currentColor" stroke-width="1.4" opacity="0.48" />
+          </svg>
+        </div>
+      </div>
+
+      <button
+        class="m-c4-logo m-c7-logo"
+        type="button"
+        aria-label="Mori 标志，点击重播启动扫描，连点三次触发混沌过载，按住 Shift 点击重返机库观看机甲组装"
+        data-c6-logo
+      >
+        <span class="m-c6-relay-wake" aria-hidden="true"></span>
+        <span class="m-c4-aura" aria-hidden="true"></span>
+        <span class="m-c4-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="m-c4-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="m-c4-float"><span class="m-c4-shake"><span class="m-c4-rig">
+          <img class="m-c4-horn" src="/mori/c4/horn.webp" alt="" width="564" height="525" decoding="async" draggable="false" data-c6-asset />
+          <img class="m-c4-fang" src="/mori/c4/fang.webp" alt="" width="564" height="525" decoding="async" draggable="false" data-c6-asset />
+          <img class="m-c4-left" src="/mori/c4/shell.webp" alt="" width="564" height="525" fetchpriority="high" draggable="false" data-c6-asset />
+          <img class="m-c4-right" src="/mori/c4/shell.webp" alt="" width="564" height="525" decoding="async" draggable="false" />
+          <img class="m-c4-eye" src="/mori/c4/eye.webp" alt="" width="564" height="525" decoding="async" draggable="false" data-c6-asset />
+          <span class="m-c4-scan" aria-hidden="true"></span><span class="m-c4-scanline" aria-hidden="true"></span>
+        </span></span></span>
+      </button>
+
+      <!-- Unified Slanted Bottom-Right Channel & System Bar -->
+      <div class="m-c7-stage-bar">
+        <div class="m-c7-channel-readout">
+          <span class="m-c7-channel-code" data-c7-channel-code lang="en">CH.01</span>
+          <span class="m-c7-channel-text" data-c7-channel-text>3D 交互小镇 · 点击建筑进门</span>
+        </div>
+
+        <div class="m-c7-system-inline">
+          <span class="m-c7-sys-tag" data-c6-state lang="en">MORI-01</span>
+          <span class="m-c7-sys-status" data-c6-progress lang="en">● ONLINE</span>
+          <button class="m-c6-rehangar m-c7-rehangar" type="button" data-c6-rehangar title="重播微缩像素机库组装" lang="en">↻ RE-ASSEMBLE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-c5-scroll-dim" aria-hidden="true"></div>
+  </div>
+
+  <span class="m-c4-sr" role="status" aria-live="polite" data-c6-announcement></span>
+</section>
+<script>import '../../scripts/c6-hero';</script>
+<script>import '../../scripts/c7-hero';</script>

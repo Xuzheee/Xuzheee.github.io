@@ -1,0 +1,462 @@
+.p-bg,
+.p-art,
+.p-stage-details {
+  display: none;
+}
+
+/* Don't flash the fallback poster before the warm start paints the mask. */
+html[data-c6-intro="warm"]:not([data-reveal="mask"]) [data-c8-hero] .m-c8-viewport {
+  animation: await-mask 600ms step-end;
+}
+@keyframes await-mask { from { visibility:hidden; } to { visibility:visible; } }
+
+/* Lay out the poster beneath the opaque hangar before the opening starts. */
+html[data-reveal="mask"][data-c6-intro] {
+  & .m-c8-hero {
+    --phase-edge: 58% 0%, 52% 32%, 55% 30%, 49.4% 70%, 53% 67%, 51% 100%;
+    --phase-logo-x: 75%;
+    --phase-logo-y: 50%;
+    --phase-logo-size: min(40.8vw, 65svh);
+    --phase-rotation: -3deg;
+    --phase-sticker: drop-shadow(0 0 1px #18171b) drop-shadow(3px 4px 0 #fff6e6);
+  }
+
+  & .m-c8-hero :is(.m-c8-seam-reticle, .m-c8-reticle, .m-c8-ghost,
+    .m-c8-stage-top, .m-c8-stage-foot, .m-c8-stage-ornaments, .m-c8-lead,
+    .m-c8-motto, .m-c8-seam-svg, .m-c8-stage-grain, .m-c8-channel-flash) {
+    display: none !important;
+  }
+
+  & .m-c8-panel-wrap {
+    filter: none;
+    clip-path: polygon(var(--phase-edge), 100% 100%, 100% 0%);
+  }
+
+  & .m-home > .m-c8-hero .m-c8-panel {
+    background: none !important;
+    clip-path: none !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  & .m-c8-panel::before,
+  & .m-c8-panel::after {
+    display: none;
+  }
+
+  & .m-c8-hero .m-c8-copy {
+    width: 53% !important;
+    padding-left: 4.6vw;
+  }
+
+  & .m-c8-hero .m-c8-menu {
+    max-width: min(36vw, 530px);
+    margin-top: clamp(28px, 5vh, 66px);
+  }
+
+  & .m-c8-identity h1 {
+    font-size: clamp(42px, min(4.55vw, 8.3vh), 92px) !important;
+    letter-spacing: -.065em !important;
+  }
+
+  & .m-c8-identity h1 .m-c6-sig-wrap {
+    transform: translateY(.06em) rotate(-3deg);
+  }
+
+  & .m-c8-hero .m-c8-logo {
+    overflow: visible;
+    left: var(--phase-logo-x);
+    top: var(--phase-logo-y);
+    width: var(--phase-logo-size);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    isolation: isolate;
+    cursor: pointer;
+    outline-offset: -14px;
+    transition: transform 340ms cubic-bezier(.22, 1.24, .36, 1), scale 230ms ease;
+  }
+
+  & .m-c8-hero .m-c8-logo > :not(.p-rig) {
+    display: none;
+  }
+
+  & .m-c8-hero .m-c8-logo:hover {
+    scale: 1.023;
+  }
+
+  & .p-rig,
+  & .p-art,
+  & .p-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  & .p-art { filter: var(--phase-sticker); }
+}
+
+/* The native opening animates this off-screen control into view for one beat. */
+html[data-reveal="mask"][data-c6-intro="opening"] .m-chapter-rail.is-on-hero:not(:focus-within) {
+  animation: none;
+}
+
+@keyframes phase-art-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.face-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: var(--phase-rotation);
+}
+
+.p-bg {
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(148deg, #ff5834 29%, #e63824 70%, #bf231e);
+}
+
+.p-ink,
+.p-dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.p-dots {
+  background: radial-gradient(circle, #430b11 1.1px, transparent 1.45px) 0 0 / 6px 6px;
+  opacity: .29;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(34deg, black 36%, transparent 68%, black 83%);
+}
+
+.p-orbit {
+  position: absolute;
+  left: 76.5%;
+  top: 48.5%;
+  width: min(38.5vw, 62svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-11deg);
+  border-radius: 50%;
+  border: 2px solid #fff0d8b3;
+  box-shadow: 0 0 0 10px #fff4df2b, 0 0 0 11px #fff4df6b;
+}
+
+.p-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: inherit;
+  border: 2px solid #fff4debd;
+  border-left-color: transparent;
+}
+
+.p-index {
+  position: absolute;
+  top: max(96px, 11%);
+  right: 4%;
+  color: #fff1d6;
+  font: 400 min(8.8vw, 18svh)/1 Anton, sans-serif;
+  letter-spacing: -.025em;
+  transform: skew(-12deg) rotate(-6deg);
+}
+
+html[data-reveal="mask"][data-c6-intro] {
+  & .m-c8-hero {
+    --phase-logo-x: 75.25%;
+    --phase-logo-y: 47.222222%;
+    --phase-logo-size: min(37.083333vw, 59.333333svh);
+    --platform-gap: max(24px, 6.4%);
+    --phase-rotation: -6deg;
+    --phase-sticker: drop-shadow(3px 4px 0 #fff4db) drop-shadow(12px 13px 0 #2515193d);
+  }
+
+  & .m-c8-hero .m-c8-logo {
+    transform: translate(-50%, -50%);
+    scale: none;
+    transition: none;
+    filter: none;
+    --platform-top: calc(91% + var(--platform-gap));
+    --projector-center: calc(var(--platform-top) + 7.18%);
+  }
+
+  & .m-c8-panel::before,
+  & .m-c8-panel::after {
+    display: block;
+  }
+
+  & .p-bg {
+    background: linear-gradient(109deg, #f04b2b 36%, #e33323 85%, #c41b1b);
+  }
+
+  & .p-dots {
+    opacity: .18;
+    background: radial-gradient(circle, #400308 1.35px, transparent 1.7px) 0 0 / 6px 6px;
+    mask-image: linear-gradient(26deg, black 47%, transparent 64%, black 82%);
+  }
+
+  & .p-orbit {
+    left: 76%;
+    top: 48%;
+    width: min(40vw, 60svh);
+    transform: translate(-50%, -50%) rotate(-14deg);
+    border: 1px dashed #ffeac8a3;
+    box-shadow: 0 0 0 11px #fff3, 0 0 0 12px #ffe7ce8c;
+  }
+
+  & .p-orbit::after {
+    border: 3px solid #fff4de;
+    border-left-color: transparent;
+    opacity: .72;
+    rotate: 25deg;
+  }
+
+  & .p-index {
+    right: 2.4%;
+    top: 10%;
+    color: #fff4da;
+    font: 400 min(12vw, 21vh)/1 Anton, sans-serif;
+    letter-spacing: -.04em;
+    transform: skew(-11deg) rotate(-7deg);
+  }
+
+  & .p-stage-details {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  & .p-platform {
+    position: absolute;
+    left: 50.9%;
+    top: var(--platform-top);
+    translate: -50% 0;
+    width: 95.7%;
+    height: auto;
+    overflow: visible;
+  }
+
+  & .p-stage-glints {
+    position: absolute;
+    inset: 0;
+  }
+
+  & .p-stage-glints i {
+    position: absolute;
+    width: var(--star-size);
+    aspect-ratio: .79;
+    translate: -50% -50%;
+    rotate: 8deg;
+    background: #fff7e8;
+    clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 58%, 50% 100%, 40% 60%, 0 50%, 39% 40%);
+  }
+
+  & .p-stage-glints i:nth-child(1) { top: 39%; left: -.5%; --star-size: 6.5%; --star-entry: 1450ms; --star-period: 9.4s; --star-offset: -1s; }
+  & .p-stage-glints i:nth-child(2) { top: 29.5%; left: 4.9%; --star-size: 3.2%; --star-entry: 1570ms; --star-period: 7.8s; --star-offset: -4.6s; }
+  & .p-stage-glints i:nth-child(3) { top: 70%; left: 93.5%; --star-size: 9.3%; --star-entry: 1510ms; --star-period: 11.6s; --star-offset: -4s; }
+  & .p-stage-glints i:nth-child(4) { top: 75.8%; left: 100.4%; --star-size: 4.3%; --star-entry: 1710ms; --star-period: 10.9s; --star-offset: -3s; }
+}
+
+.p-projection { display: none; }
+.p-projector-glow, .p-return-ring { opacity: 0; }
+
+/* The hit area stays put as the stars and the outer rim sway. */
+[data-reveal="mask"]:not([data-c6-intro="cold"]) [data-c8-hero] .m-c8-logo {
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    pointer-events: auto;
+  }
+  &::before { inset: 23% -6% 17%; }
+  &::after {
+    top: 90%;
+    bottom: calc(88.5% - var(--projector-center));
+    left: 0;
+    right: -1.8%;
+    clip-path: polygon(0 0, 100% 0, 100% 66%, 94% 83%, 77% 95%, 56% 100%, 44% 100%, 23% 95%, 6% 83%, 0 66%);
+  }
+}
+
+[data-reveal="mask"][data-c6-intro="cold"] .m-c8-hero {
+  & .m-c8-panel, & .m-c8-panel-wrap { opacity: 1; }
+  & .m-c8-logo { pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the real hero animates. The two town wings inherit a static snapshot. */
+  [data-reveal="mask"] [data-c8-hero] {
+    & .p-rig { transform-origin: 50.9% 58%; }
+    & .p-stage-glints i {
+      animation: phase-star-shimmer var(--star-period) var(--star-offset) infinite ease-in-out;
+    }
+    & .p-projector-glow, & .p-return-ring { transition: opacity 360ms ease-out; }
+    & .p-drive-ring, & .p-return-ring {
+      animation: phase-drive-loop 4s linear infinite paused;
+    }
+    & .p-return-ring { animation-name: phase-return-loop; animation-duration: 5s; }
+    & .is-energized {
+      & .p-drive-ring, & .p-return-ring { animation-play-state: running; }
+      & .p-return-ring { opacity: .8; }
+      & .p-projector-glow { opacity: .44; }
+    }
+  }
+
+  /* Replace the old fixed 76% landing and the delayed second red panel.
+     The pixel mech collapses onto the actual emitter on both layouts. */
+  html[data-reveal="mask"][data-c6-intro="opening"] [data-c8-hero] {
+    & .m-c6-mech-berth {
+      /* The horizontal glide slows while the descent accelerates. */
+      animation:
+        phase-dock-glide 650ms cubic-bezier(.35,.04,.28,1) both,
+        phase-dock-land 650ms cubic-bezier(.54,.03,.53,1) both,
+        phase-dock-out 245ms ease-in 395ms both;
+    }
+    & .m-c6-rig, & .m-c8-panel, & .m-c8-panel-wrap { animation: none; }
+    & .m-c6-thruster-plume, & .m-c6-stage-morph { display: none; }
+    & .m-c6-hangar-shell, & .m-c6-comic-shadow, & .m-c6-comic-chrome {
+      animation: phase-hangar-out 375ms cubic-bezier(.33,0,.6,1) both;
+    }
+    & .m-c6-hangar-shell { will-change: transform,opacity; }
+  }
+
+  .m-c8-hero[data-c8-hero].is-mask-projecting {
+    & .p-platform { animation: phase-platform-in 340ms cubic-bezier(.22,.8,.24,1) 215ms both; }
+    & .p-projector-glow { animation: phase-projector-glow 1100ms ease-in-out 425ms both; }
+    & .p-art {
+      clip-path: inset(-12% -16% calc(1% - var(--platform-gap)) -16%);
+    }
+    & .face-art { animation: phase-projector-rise 820ms cubic-bezier(.22,.56,.28,1) 555ms both; }
+    & .p-projection {
+      display: block;
+      position: absolute;
+      inset: -4% -9% calc(2% - var(--platform-gap));
+      transform-origin: 50.75% 100%;
+      clip-path: polygon(7% 0, 93% 0, 75% 98%, 70% 99%, 60% 100%, 40% 100%, 30% 99%, 25% 98%);
+      background:
+        repeating-linear-gradient(90deg, transparent 0 15px, #fff4c153 15px 16px, transparent 16px 24px),
+        linear-gradient(to top, #fff1bfe8, #ffcf7b6e 20%, #ffdda621 54%, transparent 94%);
+      animation: phase-projector-beam 915ms ease-out 445ms both;
+    }
+    & .p-stage-glints i { animation: phase-star-in 325ms ease-out var(--star-entry) both; }
+  }
+}
+@keyframes phase-hangar-out {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: .9; }
+}
+@keyframes phase-dock-glide {
+  from { translate: 0 0; }
+  to { translate: var(--dock-x) 0; }
+}
+@keyframes phase-dock-land {
+  from { transform: translate3d(-50%, calc(-50% + var(--idle-y, 0px)), 0) scale(1); }
+  to { transform: translate3d(-50%, calc(-50% + var(--dock-y)), 0) scale(.015); }
+}
+@keyframes phase-dock-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes phase-drive-loop { to { stroke-dashoffset: -304; } }
+@keyframes phase-return-loop { to { stroke-dashoffset: 512; } }
+@keyframes phase-platform-in {
+  from { opacity: 0; scale: .65 .3; transform-origin: 50% 43.33%; }
+  to { opacity: 1; scale: 1; transform-origin: 50% 43.33%; }
+}
+@keyframes phase-projector-rise {
+  /* Translate on the stage's vertical axis, independent of the mask's -6° tilt. */
+  0% { translate: 0 57%; scale: .68; opacity: 0; }
+  100% { translate: 0 0; scale: 1; opacity: 1; }
+}
+@keyframes phase-projector-beam {
+  0% { opacity: 0; transform: scale(.5,.04); }
+  16% { opacity: .98; transform: scale(.8,.19); }
+  55% { opacity: .64; transform: scale(1,1); }
+  100% { opacity: 0; transform: scale(1,1); }
+}
+@keyframes phase-projector-glow {
+  0%, 100% { opacity: 0; }
+  16%, 49% { opacity: 1; }
+}
+
+@keyframes phase-star-in {
+  0% { opacity: 0; scale: .55; }
+  37% { opacity: 1; scale: 1.32; }
+  66% { opacity: .87; scale: .96; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes phase-star-shimmer {
+  0%, 53%, 61%, 100% { opacity: 1; scale: 1; }
+  55% { opacity: .67; scale: .82; }
+  57% { opacity: 1; scale: 1.14; }
+}
+
+@media (min-width: 681px) {
+  html[data-reveal="mask"] .m-c8-hero .m-c8-cmd-zh { white-space: nowrap; }
+  html[data-reveal="mask"] .m-c8-hero .m-c8-copy { max-width: calc(624px + 4.6vw); }
+}
+
+@media (min-width: 681px) and (max-width: 1010px) {
+  html[data-reveal="mask"][data-c6-intro] {
+    & .m-c8-hero .m-c8-copy { padding-left: 0; }
+    & .m-c8-identity h1 { font-size: 4.1vw !important; }
+    & .m-c8-hero .m-c8-menu { max-width: 41vw; }
+  }
+}
+
+@media (max-width: 680px) {
+  html[data-reveal="mask"][data-c6-intro] {
+    & .m-home > .m-c8-hero { padding-top: clamp(126px, 15svh, 135px); }
+    & .m-c8-hero {
+      --phase-logo-x: 50%;
+      --phase-logo-y: 50%;
+      --phase-logo-size: min(69vw, 88%, 340px);
+    }
+    & .m-c8-hero .m-c8-copy { width: 100% !important; padding: 0; }
+    & .m-c8-hero .m-c8-menu { max-width: 100%; margin-top: 20px; }
+    & .m-c8-identity h1 { font-size: clamp(30px, 8.1vw, 48px) !important; }
+    & .m-c8-hero .m-c8-stage { height: var(--phase-stage-height, clamp(235px, 100svh - 475px, 360px)); }
+    & .m-c8-panel-wrap { clip-path: polygon(0 10%, 55% 3%, 53% 7%, 100% 0, 100% 100%, 0 100%); }
+    & .p-ink { width: 200%; left: -100%; }
+    & .p-orbit { left: 50%; width: min(68vw, 310px); }
+    & .p-index { display: none; }
+  }
+
+  html[data-reveal="mask"][data-c6-intro] {
+    & .m-c8-hero {
+      --phase-logo-x: 50%;
+      --phase-logo-y: 44%;
+      --platform-gap: 8.6%;
+      --phase-stage-height: clamp(252px, 100svh - 475px, 360px);
+      --phase-logo-size: min(70vw, calc(var(--phase-stage-height) * .8), 320px);
+    }
+    & .m-c8-hero .m-c8-bottom-left { margin-bottom: clamp(3px, 100svh - 707px, 20px); }
+    & .p-orbit { left: 50%; width: min(68vw, 300px); }
+    @media (max-height: 664px) {
+      & .m-c8-hero { --phase-stage-height: clamp(188px, 100svh - 377px, 252px); }
+      & .m-c8-identity h1 { font-size: 28px !important; }
+      & .m-c8-hero .m-c8-menu { margin-top: 14px; gap: 9px; }
+      & .m-c8-cmd-row { min-height: 52px; padding-block: 6px; gap: 2px; }
+      & .m-c8-hero .m-c8-bottom-left { margin-top: 10px; }
+    }
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal="mask"] .m-c8-hero {
+    & .m-c8-logo { transition: none !important; }
+    & :is(.p-art, .p-stage-details) { animation: none !important; }
+  }
+}

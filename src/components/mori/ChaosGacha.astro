@@ -1,0 +1,82 @@
+---
+import Arrow from './Arrow.astro';
+import { gachaCategories, gachaItems } from '../../data/gacha';
+import '../../styles/mori-gacha.css';
+
+const initial = gachaItems[0];
+---
+<div class="m-gacha m-studio-frame" data-chaos-gacha>
+  <div class="m-gacha-stage-col">
+    <div class="m-gacha-machine">
+      <div class="m-gacha-svg" data-gacha-svg aria-hidden="true"></div>
+      <button type="button" class="m-gacha-crank" data-gacha-crank aria-label="点击或拖动旋柄抽取灵感扭蛋" hidden></button>
+    </div>
+  </div>
+
+  <div class="m-gacha-card-col">
+    <div class="m-gacha-head">
+      <div class="m-gacha-filters" role="group" aria-label="筛选扭蛋类别">
+        {gachaCategories.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={['m-gacha-filter', { 'is-active': idx === 0 }]}
+            data-gacha-cat={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+      <span class="m-gacha-count" data-gacha-count>01 / {gachaItems.length}</span>
+    </div>
+
+    <article
+      class="m-gacha-slip"
+      data-gacha-slip
+      style={`--gacha-accent:${initial.accent}`}
+      aria-live="polite"
+    >
+      <div class="m-gacha-slip-top">
+        <span class="m-gacha-tag" data-gacha-tag>{initial.categoryLabel}</span>
+        <span class="m-gacha-source" data-gacha-source>{initial.source}</span>
+      </div>
+
+      <h3 class="m-gacha-title" data-gacha-title>{initial.title}</h3>
+      <p class="m-gacha-body" data-gacha-body>{initial.body}</p>
+
+      <div class="m-gacha-slip-foot">
+        <a
+          class="m-link m-gacha-jump"
+          data-gacha-link
+          href={initial.href ?? '#gacha'}
+          hidden={!initial.href}
+        >
+          <span data-gacha-link-label>{initial.linkLabel ?? '查看详情'}</span>
+          <Arrow direction="diagonal" />
+        </a>
+        <button type="button" class="m-gacha-spin-btn" data-gacha-spin-btn>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15.2 9a6.2 6.2 0 1 1-1.6-4.2" />
+            <path d="M15.5 3.3v3.3h-3.3" />
+          </svg>
+          再拧一颗
+        </button>
+      </div>
+    </article>
+
+    <div class="m-gacha-dots" data-gacha-dots role="group" aria-label="已抽到的灵感卡记录">
+      {gachaItems.map((item, idx) => (
+        <button
+          type="button"
+          class:list={[{ 'is-seen': idx === 0, 'is-current': idx === 0 }]}
+          data-dot-idx={idx}
+          data-dot-id={item.id}
+          disabled={idx !== 0}
+          aria-current={idx === 0 ? 'true' : undefined}
+          aria-label={idx === 0 ? `回看：${item.title}` : '待抽取'}
+        ></button>
+      ))}
+    </div>
+  </div>
+</div>
+<script>import '../../scripts/chaos-gacha';</script>

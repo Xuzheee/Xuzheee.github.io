@@ -1,0 +1,58 @@
+---
+import '../../styles/mori-town-callouts.css';
+import TownFallback from '../../components/mori/TownFallback.astro';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mori 机关坊市全息沙盘</title>
+    <script is:inline>
+      if (window !== parent) document.documentElement.dataset.townEmbedded = 'true';
+      try {
+        if (localStorage.getItem('mori-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="town-static"><TownFallback /></div>
+    <div id="stage">
+      <div id="sky" aria-hidden="true">
+        <div id="skyN"></div>
+        <div id="skyS"></div>
+        <div id="stars"></div>
+      </div>
+
+      <div id="tip" aria-hidden="true"></div>
+      <div id="bubble" aria-hidden="true"></div>
+
+      <button id="inspect" type="button" aria-label="放大小镇，可拖动查看细节" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.8" />
+          <path d="m15 15 6 6M7 10h6" />
+          <path class="plus" d="M10 7v6" />
+        </svg>
+      </button>
+      <button id="mode" type="button" aria-label="切换暗房赛博夜肆" aria-pressed="false" data-night="false">
+        <svg class="mode-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg class="mode-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <span data-mode-label>赛博夜肆</span>
+      </button>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+      <nav id="nav" aria-label="机关坊市沙盘入口"></nav>
+    </div>
+
+    <script>
+      import '../../scripts/town-sandbox/index';
+    </script>
+  </body>
+</html>

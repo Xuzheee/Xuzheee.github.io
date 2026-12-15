@@ -1,20 +1,19 @@
 ---
-import BaseLayout from "@layouts/BaseLayout.astro";
-import HorizontalCard from "@components/HorizontalCard.astro";
+import MoriLayout from "../../../../layouts/MoriLayout.astro";
+import Arrow from "../../../../components/mori/Arrow.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../../../../lib/createSlug";
+import { formatPostDate, writingTitle } from "../../../../lib/writing";
+import "../../../../styles/mori-editorial.css";
 
 export async function getStaticPaths({ paginate }) {
-  const all_posts = await getCollection("blog");
-  const all_tags = all_posts.flatMap((post) => {
-    return post.data.tags || [];
-  });
+  const allPosts = await getCollection("blog");
+  allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
 
-  return all_tags.flatMap((tag) => {
-    const filtred_posts = all_posts.filter((post) => {
-      return post.data.tags?.includes(tag);
-    });
-    return paginate(filtred_posts, {
+  return uniqueTags.flatMap((tag) => {
+    const filtered = allPosts.filter((post) => post.data.tags?.includes(tag));
+    return paginate(filtered, {
       params: { tag },
       pageSize: 10,
     });
@@ -22,77 +21,53 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
-const params = Astro.params;
+const { tag } = Astro.params;
+const allPosts = await getCollection("blog");
+const allTags = [...new Set(allPosts.flatMap((p) => p.data.tags || []))];
 ---
+<MoriLayout
+  title={`#${tag} · ${writingTitle} | Mori`}
+  description={`包含标签 #${tag} 的文章列表。`}
+  active=""
+  pageClass="m-editorial-page"
+>
+  <header class="m-writing-head">
+    <div>
+      <h1 class="m-display">#{tag}</h1>
+      <p>标签筛选下的思考与随笔。</p>
+    </div>
+    <a class="m-cv-btn" href="/blog/">← 查看全部文章</a>
+  </header>
 
-<BaseLayout title={"Blog - " + params.tag} sideBarActiveItemID="blog">
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Blog - {params.tag}</div>
-  </div>
-  {
-    page.data.length === 0 ? (
-      <div class="bg-base-200 border-l-4 border-secondary w-full p-4 min-w-full">
-        <p class="font-bold">Sorry!</p>
-        <p>There are no blog posts to show at the moment. Check back later!</p>
-      </div>
-    ) : (
-      <ul>
-        {page.data.map((post) => (
-          <>
-            <HorizontalCard
-              title={post.data.title}
-              img={post.data.heroImage}
-              desc={post.data.description}
-              url={"/blog/" + createSlug(post.data.title, post.slug)}
-              target="_self"
-              badge={post.data.badge}
-              tags={post.data.tags}
-            />
-            <div class="divider my-0" />
-          </>
-        ))}
-      </ul>
-    )
-  }
+  <nav class="m-writing-tags" aria-label="文章标签筛选">
+    <a class="m-tag-pill" href="/blog/">全部文章</a>
+    {allTags.map((t) => (
+      <a class:list={["m-tag-pill", { "is-active": t === tag }]} href={`/blog/tag/${t}/`} aria-current={t === tag ? "page" : undefined}>#{t}</a>
+    ))}
+  </nav>
 
-  <div class="flex justify-between">
-    {
-      page.url.prev ? (
-        <a href={page.url.prev} class="btn btn-ghost my-10 mx-5">
-          {" "}
-          <svg
-            class="h-6 w-6 fill-current md:h-8 md:w-8"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-          >
-            <path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" />
-          </svg>{" "}
-          Recent posts
-        </a>
-      ) : (
-        <div />
-      )
-    }
-    {
-      page.url.next ? (
-        <a href={page.url.next} class="btn btn-ghost my-10 mx-5">
-          Older Posts{" "}
-          <svg
-            class="h-6 w-6 fill-current md:h-8 md:w-8"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-          >
-            {" "}
-            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
-          </svg>
-        </a>
-      ) : (
-        <div />
-      )
-    }
+  <ul class="m-post-list">
+    {page.data.map((post) => {
+      const postUrl = `/blog/${createSlug(post.data.title, post.slug)}/`;
+      return (
+        <li class="m-post-row">
+          <div class="m-post-date">
+            <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatPostDate(post.data.pubDate)}</time>
+            {post.data.badge && <br />}
+            {post.data.badge && <span>{post.data.badge}</span>}
+          </div>
+          <div class="m-post-main">
+            <h2><a href={postUrl}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+          </div>
+          <a class="m-post-cta" href={postUrl}>阅读全文 <Arrow /></a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="m-pagination">
+    {page.url.prev ? <a href={page.url.prev} class="m-cv-btn">← 较新文章</a> : <span />}
+    {page.url.next ? <a href={page.url.next} class="m-cv-btn">较早文章 →</a> : <span />}
   </div>
-</BaseLayout>
+</MoriLayout>

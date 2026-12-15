@@ -21,13 +21,13 @@
     "name": "asen",
     "page": "https://music.apple.com/us/album/%E5%9C%A8%E9%9B%A8%E5%90%8E%E9%86%92%E6%9D%A5/1845141403",
     "asset": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/0f/8f/db0f8fe2-6fb4-888c-211b-8bda9cd0b3b2/cover.jpg/1200x1200bb.jpg",
-    "file": "asen.jpg"
+    "file": "asen.webp"
   },
   {
     "name": "bully",
     "page": "https://music.apple.com/us/album/bully/1888707282",
     "asset": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4b/38/d1/4b38d146-381d-ace2-73df-24074576e62b/656465138828_cover.jpg/1200x1200bb.jpg",
-    "file": "bully.jpg"
+    "file": "bully.webp"
   },
   {
     "name": "lsc",

@@ -330,10 +330,33 @@ function mountFigure(cfg){
     const loop = () => { const now = performance.now(), dt = Math.max(0, Math.min(.05,(now-last)/1000)); last = now; const more = step(dt) !== false; ui.render(); if (more) setTimeout(loop, 16); };
     setTimeout(loop, 16); };
 
-  // clickable parts react on press, not on click: while something animates, the scene is redrawn every frame, so the
-  // element under the pointer is replaced between press and release and a 'click' would never fire
-  svg.addEventListener('pointerdown', e => { if (e.button) return; const a = e.target.closest('[data-act]'); if (!a || !cfg.acts || !cfg.acts[a.dataset.act]) return;
-    e.preventDefault(); cfg.acts[a.dataset.act](st, a, ui); ui.render(); });
+  // Keep the original part while the scene redraws, and wait for a tap before acting.
+  const tapSlop = 9;
+  let pressedPart = null;
+  svg.addEventListener('pointerdown', e => {
+    const part = e.target.closest('[data-act]');
+    const action = part && cfg.acts?.[part.dataset.act];
+    if (!e.isPrimary || e.button || pressedPart || !action) return;
+    pressedPart = { part, action, id:e.pointerId, x:e.clientX, y:e.clientY, moved:false };
+    svg.setPointerCapture(e.pointerId);
+  });
+  const movedTooFar = (event, press) => Math.hypot(event.clientX - press.x, event.clientY - press.y) > tapSlop;
+  svg.addEventListener('pointermove', e => {
+    if (pressedPart?.id === e.pointerId && movedTooFar(e, pressedPart)) pressedPart.moved = true;
+  });
+  const clearPress = e => {
+    if (pressedPart?.id === e.pointerId) pressedPart = null;
+  };
+  svg.addEventListener('pointercancel', clearPress);
+  svg.addEventListener('lostpointercapture', clearPress);
+  svg.addEventListener('pointerup', e => {
+    if (pressedPart?.id !== e.pointerId) return;
+    const press = pressedPart;
+    pressedPart = null;
+    if (press.moved || movedTooFar(e, press)) return;
+    press.action(st, press.part, ui);
+    ui.render();
+  });
   const btns = document.getElementById('btns');
   const stepEls = [];
   if (btns) cfg.buttons.forEach((b, i) => {
@@ -343,6 +366,7 @@ function mountFigure(cfg){
     wrap.appendChild(el); btns.appendChild(wrap); stepEls.push(el);
     if (!b.choices){ el.onclick = () => { closeChips(); b.onClick(st, ui); ui.render(); }; return; }
     const chips = document.createElement('div'); chips.className = 'chips'; wrap.appendChild(chips);
+    el.setAttribute('aria-expanded', 'false');
     el.onclick = e => { e.stopPropagation(); const open = !wrap.classList.contains('open'); closeChips();
       if (!open) return;
       chips.innerHTML = '';
@@ -355,9 +379,12 @@ function mountFigure(cfg){
           if (c.current) return ui.flash(`${c.label} — already set`);
           if (c.disabled) return ui.flash(c.why || `${c.label} isn't possible right now`);
           c.onClick(st, ui); ui.render(); }; chips.appendChild(ch); }
-      wrap.classList.add('open'); };
+      wrap.classList.add('open'); el.setAttribute('aria-expanded', 'true'); };
   });
-  function closeChips(){ document.querySelectorAll('.stepwrap.open').forEach(w => w.classList.remove('open')); }
+  function closeChips(){ document.querySelectorAll('.stepwrap.open').forEach(w => {
+    w.classList.remove('open');
+    w.querySelector('.act').setAttribute('aria-expanded', 'false');
+  }); }
   document.addEventListener('click', closeChips);
 
   document.getElementById('wb').oninput = e => document.getElementById('wob').setAttribute('scale', (e.target.value * INK_K).toFixed(2));

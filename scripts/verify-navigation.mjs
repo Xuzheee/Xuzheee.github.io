@@ -51,14 +51,15 @@ async function click(page, selector) {
 }
 async function townContext(page) {
   await waitFor(page, `document.querySelector('[data-town]').dataset.ready==='true'`);
+  const isTownUrl = (u = '') => u === 'about:srcdoc' || u.endsWith('/embeds/town.html');
   const { frameTree } = await page.send('Page.getFrameTree');
-  const child = frameTree.childFrames?.find(frame => frame.frame.url === 'about:srcdoc');
+  const child = frameTree.childFrames?.find(frame => isTownUrl(frame.frame.url));
   let send = page.send.bind(page);
   let frameId = child?.frame.id;
   if (!frameId) {
     // Chrome isolates the sandboxed model in its own renderer process.
     const { targetInfos } = await browser.send('Target.getTargets');
-    const target = targetInfos.find(target => target.type === 'iframe' && target.url === 'about:srcdoc' && target.parentId === page.targetId);
+    const target = targetInfos.find(target => target.type === 'iframe' && isTownUrl(target.url) && target.parentId === page.targetId);
     assert.ok(target, 'Town target exists');
     const { sessionId } = await browser.send('Target.attachToTarget', { targetId: target.targetId, flatten: true });
     send = (method, params) => browser.send(method, params, sessionId);

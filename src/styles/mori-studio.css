@@ -1,0 +1,707 @@
+/* ==========================================================================
+   Mori Unified Studio Craft, Archival Print Grain & Warm Darkroom System
+   ========================================================================== */
+
+/* 1. Subtle Archival Paper / Film Grain Overlay */
+.mori-site::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+html[data-theme="dark"] .mori-site::before {
+  opacity: .034;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mori-site::before { display: none; }
+}
+
+/* Smooth Theater House-Light Dimming ONLY During Manual Theme Toggle (Zero FOUC on Load) */
+html.m-theme-anim,
+html.m-theme-anim body,
+html.m-theme-anim .m-header,
+html.m-theme-anim .m-nav-track,
+html.m-theme-anim .m-nav-pill-body,
+html.m-theme-anim .m-theme-toggle,
+html.m-theme-anim .m-header-contact,
+html.m-theme-anim .m-logo-script,
+html.m-theme-anim .m-studio-frame,
+html.m-theme-anim .m-site-closing,
+html.m-theme-anim .m-favorites,
+html.m-theme-anim .m-c4-hero,
+html.m-theme-anim .m-c4-panel,
+html.m-theme-anim .m-skill-proof,
+html.m-theme-anim .m-case-brief,
+html.m-theme-anim .m-case-toc,
+html.m-theme-anim .m-projector-card,
+html.m-theme-anim .m-reel-pill,
+html.m-theme-anim .m-gacha-slip,
+html.m-theme-anim .m-atlas-card {
+  transition:
+    background-color 360ms cubic-bezier(.22, 1, .36, 1),
+    background 360ms cubic-bezier(.22, 1, .36, 1),
+    color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 320ms ease !important;
+}
+
+/* 2. Unified Studio Frame (.m-studio-frame) with Architectural Registration Ticks */
+.m-studio-frame {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 44%) 0%, rgb(234 231 223 / 64%) 100%);
+  border: 1px solid #2928251a;
+  box-shadow: 0 1px 0 #ffffffcc inset, 0 16px 38px -22px #29282529;
+  overflow: hidden;
+  transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+}
+.m-studio-frame::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: .46;
+  transition: opacity 220ms ease;
+  --tick: #29282566;
+  background:
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 9px 1.5px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 1.5px 9px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 0 / 9px 1.5px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 0 / 1.5px 9px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 0 100% / 9px 1.5px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 0 100% / 1.5px 9px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 100% / 9px 1.5px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 100% / 1.5px 9px no-repeat;
+}
+.m-studio-frame:hover {
+  border-color: #ce3c2b47;
+  box-shadow: 0 1px 0 #ffffffd9 inset, 0 22px 46px -22px #29282538;
+}
+.m-studio-frame:hover::after {
+  opacity: .88;
+  --tick: var(--red);
+}
+
+/* 3. Architectural Stage Index Badges (.m-stage-tag) */
+.m-stage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid #29282517;
+  font-family: Switzer, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.m-stage-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px #e8463221;
+  flex-shrink: 0;
+}
+.m-favorites .m-stage-tag {
+  background: #ffffff12;
+  border-color: #ffffff1c;
+  color: #d3cec5;
+}
+
+/* 4. Header Action Cluster & Day/Darkroom Toggle Button */
+.m-header-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.m-theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.25px solid rgb(41 40 37 / 15%);
+  background: radial-gradient(circle at 50% 30%, rgb(253 251 247 / 72%) 0%, rgb(230 225 213 / 56%) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 85%),
+    inset 0 -1px 2px rgb(41 40 37 / 5%),
+    0 2px 5px -1px rgb(41 40 37 / 7%);
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(.16, 1, .3, 1), background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.m-theme-toggle:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 10px -3px rgb(206 60 43 / 24%);
+}
+.m-theme-toggle:hover .m-theme-icon-moon {
+  transform: rotate(-16deg) scale(1.04);
+}
+html[data-theme="dark"] .m-theme-toggle:hover .m-theme-icon-sun {
+  transform: rotate(22deg) scale(1.05);
+}
+.m-theme-toggle:active {
+  transform: translateY(1px) scale(.95);
+}
+.m-theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  grid-area: 1 / 1;
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.m-theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-45deg) scale(.65);
+}
+.m-theme-icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+html[data-theme="dark"] .m-theme-icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+html[data-theme="dark"] .m-theme-icon-moon {
+  opacity: 0;
+  transform: rotate(45deg) scale(.65);
+}
+@media (max-width: 900px) and (min-width: 601px) {
+  .m-header-actions { gap: 5px; }
+  .m-theme-toggle { width: 40px; height: 40px; }
+}
+@media (max-width: 600px) {
+  .m-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 6px;
+  }
+  .m-header-actions .m-header-contact {
+    margin: 0;
+  }
+  .m-theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+  }
+}
+
+/* 5. Tactile Micro-Motion & Cross-Page Shared Element Transitions */
+.m-button,
+.m-cv-btn,
+.m-case-ext-btn {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms ease;
+}
+.m-button:active,
+.m-cv-btn:active,
+.m-case-ext-btn:active {
+  transform: translateY(1px) scale(.985);
+}
+::view-transition-group(case-artwork-netease-ai-workflow),
+::view-transition-group(case-artwork-inky-paper),
+::view-transition-group(case-artwork-urai-lab),
+::view-transition-group(case-title-netease-ai-workflow),
+::view-transition-group(case-title-inky-paper),
+::view-transition-group(case-title-urai-lab) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ==========================================================================
+   6. Refined Warm Espresso-Charcoal Darkroom Theme (html[data-theme="dark"])
+   ========================================================================== */
+html[data-theme="dark"] {
+  --paper: #161513;
+  --panel: #22201d;
+  --ink: #f3efe7;
+  --muted: #a69f94;
+  --red: #ee523d;
+  color-scheme: dark;
+}
+html[data-theme="dark"] body.mori-site {
+  background-color: var(--paper);
+  background-image: radial-gradient(90% 55% at 50% 0%, rgb(46 40 34 / 45%) 0%, transparent 72%);
+  background-attachment: fixed;
+}
+html[data-theme="dark"] ::selection {
+  background: var(--red);
+  color: #faf6f0;
+}
+
+/* Darkroom Studio Frame & Isometric Cards */
+html[data-theme="dark"] .m-studio-frame {
+  background: linear-gradient(180deg, rgb(42 39 35 / 82%) 0%, rgb(26 24 21 / 94%) 100%);
+  border-color: #f3efe71a;
+  box-shadow: 0 1px 0 #ffffff12 inset, 0 22px 48px -20px #000000b3;
+}
+html[data-theme="dark"] .m-studio-frame::after {
+  --tick: #f3efe747;
+}
+html[data-theme="dark"] .m-studio-frame:hover {
+  border-color: #ee523d6b;
+  box-shadow: 0 1px 0 #ffffff1c inset, 0 26px 56px -20px #000000cc;
+}
+html[data-theme="dark"] .m-studio-frame:hover::after {
+  --tick: var(--red);
+}
+html[data-theme="dark"] .m-stage-tag {
+  background: #25221f;
+  border-color: #f3efe71a;
+  color: #bdb6ab;
+}
+html[data-theme="dark"] .m-stage-tag::before {
+  box-shadow: 0 0 0 3px #ee523d2e, 0 0 8px #ee523d66;
+}
+
+/* Darkroom Project Artwork & Isometric FeaturedCards (Distinct 3D Lit/Shaded Planes) */
+html[data-theme="dark"] .m-project-artwork {
+  background: radial-gradient(85% 80% at 50% 45%, #26231f 0%, #1c1a17 100%);
+}
+html[data-theme="dark"] .m-artwork-sheet p {
+  color: #afa89d;
+}
+html[data-theme="dark"] .m-artwork-sheet.is-interface img {
+  border-color: #ffffff21;
+  box-shadow: 0 14px 30px -10px #000000a6;
+}
+html[data-theme="dark"] .m-featured-cards .pc {
+  --mfc-bg: #33302b;
+  --mfc-bg2: #25221e;
+  --mfc-line: #a49c90;
+  --mfc-soft: #f3efe71c;
+  --mfc-title: #f3efe7;
+  --mfc-muted: #b0a99e;
+  --mfc-red: #ee523d;
+  --mfc-red-l: #d94632;
+  --mfc-red-r: #ad3424;
+}
+html[data-theme="dark"] .m-featured-cards .pc.is-on {
+  --mfc-bg: #3b3731;
+  --mfc-bg2: #2a2723;
+  --mfc-line: #d4cdc1;
+  --mfc-soft: #f3efe726;
+  --mfc-title: #f3efe7;
+  --mfc-muted: #c4bdb2;
+}
+html[data-theme="dark"] .m-featured-cards .pc .stage {
+  background: radial-gradient(88% 82% at 50% 44%, #272420 0%, #1b1917 100%);
+}
+html[data-theme="dark"] .m-featured-cards .bgline {
+  stroke: #faf6f0;
+}
+/* Prevent dual corner-tick collision inside FeaturedCards stage */
+.m-featured-cards .stage.m-studio-frame::after,
+.m-project-artwork.m-studio-frame:has(.m-featured-cards)::after {
+  display: none;
+}
+
+/* Warm Tungsten Desk-Lamp Pool for Turntable & Bookshelf in Darkroom */
+html[data-theme="dark"] .m-turntable.m-studio-frame,
+html[data-theme="dark"] .m-bookshelf.m-studio-frame {
+  background:
+    radial-gradient(64% 58% at 52% 48%, rgb(82 68 52 / 36%) 0%, rgb(38 35 31 / 88%) 66%, rgb(24 22 19 / 96%) 100%);
+}
+
+/* Darkroom Header & Chapter Rail */
+html[data-theme="dark"] .mori-site > .m-header {
+  background: linear-gradient(180deg, rgb(33 30 27 / 88%) 0%, rgb(22 20 18 / 90%) 100%);
+  border-color: rgb(243 239 231 / 12%);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 68%),
+    0 14px 34px -8px rgb(0 0 0 / 72%),
+    inset 0 1px 0 rgb(255 250 242 / 13%),
+    inset 0 -1px 0 rgb(0 0 0 / 55%);
+}
+html[data-theme="dark"] .mori-site > .m-header.is-scrolled {
+  background: linear-gradient(180deg, rgb(30 27 24 / 95%) 0%, rgb(19 17 15 / 96%) 100%);
+  border-color: rgb(243 239 231 / 15%);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 78%),
+    0 18px 40px -10px rgb(0 0 0 / 82%),
+    inset 0 1px 0 rgb(255 250 242 / 15%),
+    inset 0 -1px 0 rgb(0 0 0 / 60%);
+}
+html[data-theme="dark"] .m-header nav {
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .m-nav-track {
+  background: linear-gradient(180deg, rgb(14 12 11 / 48%) 0%, rgb(31 28 25 / 42%) 100%);
+  border-color: rgb(243 239 231 / 9%);
+  box-shadow:
+    inset 0 1.5px 3px rgb(0 0 0 / 42%),
+    0 1px 0 rgb(255 250 242 / 7%);
+}
+html[data-theme="dark"] .m-nav-pill-body {
+  background: linear-gradient(168deg, rgb(216 70 52 / 72%) 0%, rgb(184 48 33 / 78%) 100%);
+  border-color: rgb(255 236 228 / 24%);
+  box-shadow:
+    inset 0 1px .5px rgb(255 236 228 / 22%),
+    1.5px 1.5px 0 rgb(0 0 0 / 38%),
+    0 4px 10px -3px rgb(0 0 0 / 42%);
+}
+html[data-theme="dark"] .m-header nav a[aria-current="page"]::before {
+  background: #ff6d59;
+  box-shadow: 0 0 0 2px rgb(255 109 89 / 22%);
+}
+html[data-theme="dark"] .m-header-locus {
+  color: #a9a298;
+}
+html[data-theme="dark"] .m-header-locus:hover {
+  color: #f3efe7;
+}
+html[data-theme="dark"] .m-locus-sep {
+  background: rgb(243 239 231 / 18%);
+}
+html[data-theme="dark"] .m-header-progress {
+  background: linear-gradient(90deg, #e84632 0%, #ff6d59 65%, #ff9a87 100%);
+}
+html[data-theme="dark"] .m-header-needle::after {
+  background: #ff8b78;
+  box-shadow: 0 0 9px 1.5px rgb(255 109 89 / 82%), 0 0 2px #ffffff;
+}
+html[data-theme="dark"] .m-logo {
+  color: #f3efe7;
+}
+html[data-theme="dark"] .m-logo:hover,
+html[data-theme="dark"] .m-logo:focus-visible {
+  color: #ff6d59;
+}
+html[data-theme="dark"] .m-logo-mark {
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 60%));
+}
+html[data-theme="dark"] .m-theme-toggle {
+  border-color: rgb(245 195 108 / 20%);
+  background: radial-gradient(circle at 50% 30%, rgb(55 50 44 / 62%) 0%, rgb(32 29 26 / 56%) 100%);
+  color: #f5c36c;
+  box-shadow:
+    inset 0 1px 0 rgb(255 250 242 / 10%),
+    0 0 12px -4px rgb(245 195 108 / 18%),
+    0 3px 8px -2px rgb(0 0 0 / 45%);
+}
+html[data-theme="dark"] .m-theme-toggle:hover {
+  border-color: rgb(255 215 138 / 48%);
+  color: #ffd78a;
+  background: radial-gradient(circle at 50% 30%, rgb(66 56 46 / 78%) 0%, rgb(39 33 28 / 74%) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 250 242 / 16%),
+    0 0 16px -3px rgb(255 215 138 / 34%);
+}
+html[data-theme="dark"] .m-header-contact {
+  border-color: rgb(243 239 231 / 52%);
+  background: linear-gradient(180deg, rgb(50 46 41 / 62%) 0%, rgb(33 30 27 / 58%) 100%);
+  color: #f3efe7;
+  box-shadow:
+    inset 0 1px 0 rgb(255 250 242 / 10%),
+    0 2.5px 0 rgb(206 60 43 / 78%),
+    0 6px 12px -3px rgb(0 0 0 / 45%);
+}
+html[data-theme="dark"] .m-header-contact .m-contact-arrow .is-clone {
+  color: #ff7a68;
+}
+html[data-theme="dark"] .m-header-contact:hover {
+  background: linear-gradient(180deg, #432b24 0%, #2b1b17 100%);
+  border-color: #ff6d59;
+  box-shadow:
+    inset 0 1px 0 rgb(255 220 210 / 16%),
+    0 4px 0 #ce3c2b,
+    0 8px 16px -4px rgb(0 0 0 / 72%);
+}
+html[data-theme="dark"] .m-chapter-rail {
+  background: rgb(30 28 25 / 86%);
+  border-color: #f3efe71a;
+  box-shadow: 0 12px 30px -12px #00000099;
+}
+html[data-theme="dark"] .m-chapter-rail a:hover {
+  background: #ffffff12;
+}
+html[data-theme="dark"] .m-chapter-rail a em {
+  background: #2d2925;
+  color: #faf6f0;
+  border: 1px solid #ffffff1a;
+}
+
+/* Preserve crisp warm ivory ink on vermilion surfaces in Darkroom */
+html[data-theme="dark"] .m-header nav a[data-highlighted="true"],
+html[data-theme="dark"] .m-chapter-rail a.is-active,
+html[data-theme="dark"] .m-circle,
+html[data-theme="dark"] .m-closing-email-arrow,
+html[data-theme="dark"] .m-cv-btn.is-primary,
+html[data-theme="dark"] .m-tag-pill:hover,
+html[data-theme="dark"] .m-tag-pill.is-active,
+html[data-theme="dark"] .m-article-badge,
+html[data-theme="dark"] .m-case-badge:not(.is-muted),
+html[data-theme="dark"] .m-case-ext-btn.is-primary,
+html[data-theme="dark"] .m-practice-steps li.is-accent,
+html[data-theme="dark"] .m-lanyard-ribbon {
+  color: #faf6f0;
+}
+html[data-theme="dark"] .m-cv-btn:not(.is-primary):hover,
+html[data-theme="dark"] .m-case-ext-btn:not(.is-primary):hover,
+html[data-theme="dark"] .m-case-back:hover,
+html[data-theme="dark"] .m-dialog-close:hover,
+html[data-theme="dark"] .m-dialog-cert-link:hover {
+  color: #161513;
+}
+html[data-theme="dark"] .m-cv-btn.is-primary:hover,
+html[data-theme="dark"] .m-case-ext-btn.is-primary:hover {
+  color: #161513;
+}
+
+/* Darkroom C4 Hero & Home Sections */
+html[data-theme="dark"] .m-home > .m-hero.m-c4-hero {
+  background: radial-gradient(80% 70% at 24% 46%, #211f1c 0%, #161513 72%);
+  border-bottom-color: #ffffff14;
+}
+html[data-theme="dark"] .m-c4-panel {
+  background:
+    radial-gradient(64% 58% at 56% 46%, rgb(255 138 98 / 22%) 0%, transparent 70%),
+    linear-gradient(155deg, #d84330 0%, #b93322 58%, #8c2317 100%);
+}
+html[data-theme="dark"] .m-c4-lead {
+  color: #d3ccc0;
+}
+html[data-theme="dark"] .m-c4-button:not(.m-c4-primary) {
+  border-color: #f3efe759;
+  color: #f3efe7;
+}
+html[data-theme="dark"] .m-c4-button:hover {
+  background: #f3efe7;
+  color: #161513;
+  border-color: #f3efe7;
+}
+html[data-theme="dark"] .m-c4-sticker {
+  background: #23211e;
+  color: #f3efe7;
+  border-color: #f3efe766;
+  box-shadow: 4px 4px 0 #00000099;
+}
+html[data-theme="dark"] .m-c4-hero.is-overdrive .m-c4-sticker {
+  background: #ee523d;
+  color: #fff8ed;
+  border-color: #ffd075;
+  box-shadow: 4px 4px 0 #000000b3;
+}
+html[data-theme="dark"] .m-c4-hero.is-overdrive .m-c4-sticker b {
+  color: #ffd075;
+}
+html[data-theme="dark"] .m-c4-stripe {
+  background: #100f0e;
+  border-top: 1px solid #ffffff14;
+}
+html[data-theme="dark"] .m-favorites {
+  background: linear-gradient(180deg, #23201d 0%, #1c1a17 100%);
+  color: #f3efe7;
+  border-radius: 24px;
+  border: 1px solid #f3efe714;
+  box-shadow: 0 24px 56px -24px #000000b3;
+}
+html[data-theme="dark"] .m-favorites .m-display {
+  color: #f3efe7;
+}
+html[data-theme="dark"] .m-skills-stage canvas {
+  filter: drop-shadow(0 16px 26px rgb(0 0 0 / 60%));
+}
+html[data-theme="dark"] .m-skill-proof {
+  background: #23211e;
+  border-top: 1px solid #ffffff12;
+  border-right: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff12;
+  box-shadow: 0 14px 32px -16px #0000008c;
+}
+
+/* Media Framing & Rim Separation on Dark Surfaces */
+html[data-theme="dark"] .m-sleeve-cover,
+html[data-theme="dark"] .m-record-cover,
+html[data-theme="dark"] .m-game-art img,
+html[data-theme="dark"] .m-offscreen figure img,
+html[data-theme="dark"] .m-photo-grid button,
+html[data-theme="dark"] .m-album-list img {
+  box-shadow: 0 14px 32px -12px #000000a6, 0 0 0 1px #ffffff17;
+}
+html[data-theme="dark"] .m-game-titles button::before {
+  background: #57524b;
+}
+html[data-theme="dark"] .m-game-titles button.is-active::before {
+  background: var(--red);
+  box-shadow: 0 0 0 3px #ee523d33;
+}
+
+/* Archive Preview Cards & Lanyard Darkroom Polish */
+html[data-theme="dark"] .m-archive-entry {
+  border-bottom: 1px solid #ffffff0f;
+}
+html[data-theme="dark"] .m-archive-preview,
+html[data-theme="dark"] .m-archive.is-browse .m-browse-image {
+  border-radius: 10px;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 20px 44px -12px #000000bf;
+  filter: brightness(.95);
+}
+html[data-theme="dark"] .lanyard-canvas {
+  filter: drop-shadow(0 20px 30px rgb(0 0 0 / 62%)) !important;
+}
+html[data-theme="dark"] .m-lanyard-hint {
+  background: rgb(38 35 31 / 90%);
+  border-color: #ffffff21;
+  color: #cbc4b8;
+  box-shadow: 0 8px 22px -8px #00000099;
+}
+html[data-theme="dark"] .m-lanyard-card {
+  box-shadow: 0 18px 40px #00000080;
+}
+
+/* Darkroom Readable Body Copy & Dividers Across All Editorial / Case / Archive Views */
+html[data-theme="dark"] .m-skill-proof p,
+html[data-theme="dark"] .m-experience-description,
+html[data-theme="dark"] .m-practice-details dd,
+html[data-theme="dark"] .m-practice-results dt,
+html[data-theme="dark"] .m-practice-note,
+html[data-theme="dark"] .m-interest-lead,
+html[data-theme="dark"] .m-photo-grid.is-expanded figcaption,
+html[data-theme="dark"] .m-project-dialog .m-dialog-lead,
+html[data-theme="dark"] .m-cv-focus,
+html[data-theme="dark"] .m-cv-lead,
+html[data-theme="dark"] .m-cv-entry-body,
+html[data-theme="dark"] .m-cv-card p,
+html[data-theme="dark"] .m-writing-head p,
+html[data-theme="dark"] .m-post-main p,
+html[data-theme="dark"] .m-article-desc,
+html[data-theme="dark"] .m-article-prose,
+html[data-theme="dark"] .m-article-prose blockquote,
+html[data-theme="dark"] .m-results-item .m-results-note,
+html[data-theme="dark"] .m-results-caveat,
+html[data-theme="dark"] .m-case-lead,
+html[data-theme="dark"] .m-case-toc nav a,
+html[data-theme="dark"] .m-case-prose,
+html[data-theme="dark"] .m-case-diagram-box span,
+html[data-theme="dark"] .m-case-step small,
+html[data-theme="dark"] .m-case-next-card p {
+  color: #d0c9be;
+}
+html[data-theme="dark"] .m-practice-workflow,
+html[data-theme="dark"] .m-practice-tool a,
+html[data-theme="dark"] .m-case-brief,
+html[data-theme="dark"] .m-case-toc,
+html[data-theme="dark"] .m-results-card,
+html[data-theme="dark"] .m-cv-card,
+html[data-theme="dark"] .m-cv-meta-bar,
+html[data-theme="dark"] .m-case-next-card {
+  border: 1px solid #ffffff12;
+}
+html[data-theme="dark"] .m-case-next-card:hover {
+  border-color: var(--red);
+  background: #282521;
+}
+html[data-theme="dark"] .m-article-prose th,
+html[data-theme="dark"] .m-post-tags a:hover {
+  background: #2f2c28;
+  color: #f3efe7;
+}
+html[data-theme="dark"] .m-project-dialog {
+  background: #201e1b;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 28px 72px -16px #000000cc;
+}
+html[data-theme="dark"] .m-project-dialog::backdrop {
+  background: rgb(10 9 8 / 80%);
+}
+html[data-theme="dark"] .m-project-dialog .m-token {
+  background: #161513;
+  color: #d8d1c6;
+  border: 1px solid #ffffff17;
+}
+html[data-theme="dark"] .m-toast {
+  background: #2c2824;
+  color: #faf6f0;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 12px 30px -8px #00000099;
+}
+html[data-theme="dark"] .m-about-education,
+html[data-theme="dark"] .m-about-schools article + article,
+html[data-theme="dark"] .m-practice-entry,
+html[data-theme="dark"] .m-practice-earlier,
+html[data-theme="dark"] .m-cv-hero,
+html[data-theme="dark"] .m-cv-section,
+html[data-theme="dark"] .m-cv-entry,
+html[data-theme="dark"] .m-writing-head,
+html[data-theme="dark"] .m-post-row,
+html[data-theme="dark"] .m-article-header,
+html[data-theme="dark"] .m-case-header,
+html[data-theme="dark"] .m-case-kpis,
+html[data-theme="dark"] .m-case-prose h2,
+html[data-theme="dark"] .m-case-next,
+html[data-theme="dark"] .m-results-caveat,
+html[data-theme="dark"] .m-dialog-bar {
+  border-color: #ffffff17;
+}
+html[data-theme="dark"] .m-case-artwork,
+html[data-theme="dark"] .m-case-diagram,
+html[data-theme="dark"] .m-case-diagram-box,
+html[data-theme="dark"] .m-surface-card img,
+html[data-theme="dark"] .m-cv-portrait {
+  border-color: #ffffff1a;
+}
+html[data-theme="dark"] .m-case-toc nav a:hover {
+  background: #ffffff0f;
+}
+html[data-theme="dark"] .m-case-toc nav a.is-current {
+  background: #161513;
+  color: var(--red);
+  box-shadow: 0 2px 8px #00000066;
+}
+
+/* Darkroom Shared Closing Footer */
+html[data-theme="dark"] .m-site-closing {
+  --paper: #161513;
+  --panel: #211f1c;
+  --ink: #f3efe7;
+  --muted: #a69f94;
+  --red: #ee523d;
+  border: 1px solid #f3efe717;
+  border-radius: 22px;
+  box-shadow: 0 22px 50px -24px #000000b3;
+}
+html[data-theme="dark"] .m-closing-route {
+  color: #d0c9be;
+}
+html[data-theme="dark"] .m-closing-email,
+html[data-theme="dark"] .m-closing-bottom {
+  border-color: #ffffff1a;
+}
+html[data-theme="dark"] .m-closing-wordmark {
+  filter: url('#mori-footer-colors-dark');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.m-theme-anim,
+  html.m-theme-anim *,
+  .m-theme-toggle,
+  .m-theme-toggle svg,
+  .m-studio-frame,
+  .m-studio-frame::after,
+  .m-button,
+  .m-cv-btn,
+  .m-case-ext-btn {
+    transition: none !important;
+  }
+}

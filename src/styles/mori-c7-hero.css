@@ -1,0 +1,860 @@
+/* ==========================================================================
+   Mori Homepage C7Hero — Unified Airy Vermilion & Warm Ochre Persona UI
+   Harmonized with Mori's site palette while eliminating heavy black slabs:
+     Ground    : Warm Paper #F6F4EE / Soft Parchment #EAE7DF (Darkroom: #161513)
+     Type Ink  : Warm Charcoal #292825 / Muted #756F6B
+     Primary   : Mori Vermilion #E84632 (#EE5039 -> #B92D1E)
+     Secondary : Warm Ochre Gold #E4AF48 (#ECC066 -> #D6942A)
+   Hover uses ONE consistent color grammar; motion & camera pose drive tension.
+   ========================================================================== */
+
+.m-home > .m-hero.m-c7-hero,
+html.m-home-paging .m-home > .m-hero.m-c7-hero {
+  --c7-ink: #292825;
+  --c7-ivory: #faf6f0;
+  --c7-panel-soft: var(--panel, #eae7df);
+  --c7-red: var(--red, #e84632);
+  --c7-ochre: #e4af48;
+  --c7-bevel-a: #ecc066;
+  --c7-bevel-b: #d6942a;
+  --c4-accent-glow: 255 154 92;
+  --c7-slash-shift: 0%;
+  --pose-x: 0px;
+  --pose-y: 0px;
+  --pose-rot: -4deg;
+  --pose-scale: 1;
+}
+
+/* Command-driven camera pose & subtle bevel shift (unified warm palette, zero color jumping) */
+.m-home > .m-hero.m-c7-hero[data-c7-cmd="explore"],
+html.m-home-paging .m-home > .m-hero.m-c7-hero[data-c7-cmd="explore"] {
+  --c4-accent-glow: 255 148 88;
+  --c7-slash-shift: 0%;
+  --pose-x: 0px;
+  --pose-y: 0px;
+  --pose-rot: -4deg;
+  --pose-scale: 1;
+}
+.m-home > .m-hero.m-c7-hero[data-c7-cmd="work"],
+html.m-home-paging .m-home > .m-hero.m-c7-hero[data-c7-cmd="work"] {
+  --c4-accent-glow: 255 210 132;
+  --c7-slash-shift: -1.1%;
+  --pose-x: -11px;
+  --pose-y: -7px;
+  --pose-rot: -8.5deg;
+  --pose-scale: 1.055;
+}
+.m-home > .m-hero.m-c7-hero[data-c7-cmd="interests"],
+html.m-home-paging .m-home > .m-hero.m-c7-hero[data-c7-cmd="interests"] {
+  --c4-accent-glow: 255 186 98;
+  --c7-slash-shift: 0.9%;
+  --pose-x: 10px;
+  --pose-y: -10px;
+  --pose-rot: 4.5deg;
+  --pose-scale: 1.03;
+}
+.m-home > .m-hero.m-c7-hero[data-c7-cmd="about"],
+html.m-home-paging .m-home > .m-hero.m-c7-hero[data-c7-cmd="about"] {
+  --c4-accent-glow: 255 232 192;
+  --c7-slash-shift: -0.4%;
+  --pose-x: -4px;
+  --pose-y: 2px;
+  --pose-rot: -1.5deg;
+  --pose-scale: 1.085;
+}
+
+/* Warm Layered Paper Atmosphere on Left Side */
+.m-c7-hero .m-c7-viewport {
+  background:
+    radial-gradient(54% 48% at 14% 16%, rgb(236 188 102 / 16%) 0%, transparent 72%),
+    radial-gradient(46% 52% at 34% 86%, rgb(232 70 50 / 7%) 0%, transparent 74%),
+    radial-gradient(62% 58% at 24% 48%, rgb(255 255 255 / 58%) 0%, transparent 74%),
+    var(--c4-cream);
+}
+html[data-theme="dark"] .m-c7-hero .m-c7-viewport {
+  background:
+    radial-gradient(50% 44% at 16% 20%, rgb(228 175 72 / 9%) 0%, transparent 74%),
+    radial-gradient(46% 48% at 32% 84%, rgb(232 70 50 / 8%) 0%, transparent 74%),
+    var(--c4-cream);
+}
+
+/* Subtle warm-ochre halftone along the right cut seam */
+.m-c7-paper-halftone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(214 148 42 / 36%) 1.2px, transparent 1.3px);
+  background-size: 9px 9px;
+  opacity: .5;
+  mask-image: linear-gradient(104deg, transparent 62%, #000 96%);
+  -webkit-mask-image: linear-gradient(104deg, transparent 62%, #000 96%);
+}
+
+/* ==========================================================================
+   1. Top-Left Airy Paper Date & Phase HUD (Zero Black Blocks in Light Mode)
+   ========================================================================== */
+.m-c7-hud {
+  position: absolute;
+  left: var(--c4-gutter);
+  top: calc(var(--header, 68px) + clamp(22px, 3vh, 36px));
+  z-index: 6;
+  display: inline-flex;
+  align-items: stretch;
+  font-family: var(--c4-mono);
+  pointer-events: none;
+  user-select: none;
+  transform: skewX(-12deg) translate3d(0, calc(var(--c5-smooth, 0) * -28px), 0);
+}
+html[data-c6-intro="ready"] .m-c7-hud {
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.55), 1);
+}
+
+.m-c7-hud-date,
+.m-c7-hud-phase {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+}
+.m-c7-hud-date {
+  gap: 7px;
+  background: var(--c7-panel-soft);
+  color: var(--c7-ink);
+  border: 1px solid rgb(41 40 37 / 11%);
+  border-left: 3.5px solid var(--c7-red);
+}
+.m-c7-hud-date strong {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  transform: skewX(12deg);
+}
+.m-c7-hud-date em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--c7-red);
+  transform: skewX(12deg);
+}
+.m-c7-hud-phase {
+  background: rgb(252 250 245 / 90%);
+  color: #5c564f;
+  border: 1px solid rgb(41 40 37 / 11%);
+  border-left: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.m-c7-hud-phase::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  background: var(--c7-ochre);
+  transform: skewX(12deg);
+}
+
+html[data-theme="dark"] .m-c7-hud-date {
+  background: #272320;
+  color: #f6f4ee;
+  border-color: rgb(246 244 238 / 12%);
+  border-left: 3.5px solid var(--c7-red);
+}
+html[data-theme="dark"] .m-c7-hud-date em {
+  color: var(--c7-ochre);
+}
+html[data-theme="dark"] .m-c7-hud-phase {
+  background: rgb(246 244 238 / 6%);
+  color: rgb(246 244 238 / 86%);
+  border-color: rgb(246 244 238 / 12%);
+}
+
+/* ==========================================================================
+   2. Left Column: Crisp Identity + Unified Vermilion & Ochre Command Menu
+   ========================================================================== */
+.m-c7-hero .m-c7-copy {
+  position: absolute;
+  left: var(--c4-gutter);
+  top: calc(50% + 24px);
+  transform: translateY(-50%);
+  z-index: 6;
+  width: calc(52% - var(--c4-gutter) - 12px);
+  max-width: 640px;
+}
+
+.m-home > .m-hero.m-c7-hero h1 {
+  font-size: clamp(34px, 3.85vw, 58px);
+  line-height: 1.24;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  color: var(--c4-ink);
+}
+
+.m-c7-hero .m-c7-lead {
+  margin-top: 16px;
+  font-size: clamp(15.5px, 1.22vw, 18.5px);
+  line-height: 1.65;
+  font-weight: 500;
+  color: #57524c;
+  max-width: 42ch;
+}
+html[data-theme="dark"] .m-c7-hero .m-c7-lead {
+  color: #c4beb4;
+}
+
+/* Staggered Persona Command Menu */
+.m-c7-menu {
+  margin-top: clamp(26px, 3.8vh, 42px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(6px, 1vh, 10px);
+  translate: 0 calc(var(--c5-smooth, 0) * -28px);
+}
+html[data-c6-intro="ready"] .m-c7-menu {
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.28), 1);
+}
+
+.m-c7-cmd {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: clamp(290px, 28vw, 396px);
+  padding: 10px 22px 10px 18px;
+  margin-left: calc(var(--step, 0) * 14px);
+  color: var(--c4-ink);
+  isolation: isolate;
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(.22, 1.32, .36, 1),
+    color 120ms ease;
+}
+
+/* Unified Vermilion Blade + Warm Ochre Offset Shadow Slice (NO black slabs, NO rainbow jump) */
+.m-c7-cmd-blade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c7-red);
+  box-shadow: 6px 5px 0 var(--c7-ochre);
+  transform: skewX(-12deg) scaleX(.06);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 210ms cubic-bezier(.2, 1.24, .34, 1),
+    opacity 120ms ease;
+}
+
+/* Crisp Warm-Ochre Leading Edge Bar */
+.m-c7-cmd-blade::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--c7-ochre);
+}
+
+/* Warm Ochre Slash Flash on Switch */
+.m-c7-cmd-flash {
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  background: var(--c7-ochre);
+  transform: skewX(-12deg) translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.m-c7-cmd.is-snapping .m-c7-cmd-flash {
+  animation: c7-cmd-ochre-snap 200ms cubic-bezier(.2, 1, .3, 1) forwards;
+}
+@keyframes c7-cmd-ochre-snap {
+  0% { opacity: .88; transform: skewX(-12deg) translate3d(-12px, -2px, 0) scaleX(.94); }
+  55% { opacity: .55; transform: skewX(-12deg) translate3d(10px, 5px, 0) scaleX(1.03); }
+  100% { opacity: 0; transform: skewX(-12deg) translate3d(16px, 6px, 0) scaleX(1.05); }
+}
+
+.m-c7-cmd-cursor {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  color: #fde8b8;
+  opacity: 0;
+  transform: translateX(-8px) scale(.6);
+  transition:
+    transform 190ms cubic-bezier(.22, 1.38, .36, 1),
+    opacity 110ms ease;
+}
+.m-c7-cmd-cursor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.m-c7-cmd-en {
+  font-family: Anton, var(--c4-font);
+  font-size: clamp(23px, 2.35vw, 33px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .015em;
+  color: color-mix(in srgb, var(--c4-ink) 74%, transparent);
+  transition: color 120ms ease, letter-spacing 180ms ease;
+}
+
+.m-c7-cmd-zh {
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--c4-muted);
+  transition: color 120ms ease;
+}
+
+.m-c7-cmd-arrow {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  color: var(--c7-ivory);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    transform 200ms cubic-bezier(.22, 1.32, .36, 1),
+    opacity 120ms ease;
+}
+.m-c7-cmd-arrow .m-arrow {
+  width: 100%;
+  height: 100%;
+}
+
+/* Unified Active / Hover / Focus State */
+.m-c7-cmd.is-active,
+.m-c7-cmd:hover,
+.m-c7-cmd:focus-visible {
+  transform: translate3d(10px, -1px, 0) rotate(-1deg);
+  outline: none;
+}
+.m-c7-cmd:focus-visible .m-c7-cmd-blade {
+  outline: 2.5px solid var(--c7-red);
+  outline-offset: 4px;
+}
+.m-c7-cmd.is-active .m-c7-cmd-blade,
+.m-c7-cmd:hover .m-c7-cmd-blade,
+.m-c7-cmd:focus-visible .m-c7-cmd-blade {
+  opacity: 1;
+  transform: skewX(-12deg) scaleX(1);
+}
+.m-c7-cmd.is-active .m-c7-cmd-cursor,
+.m-c7-cmd:hover .m-c7-cmd-cursor,
+.m-c7-cmd:focus-visible .m-c7-cmd-cursor {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.m-c7-cmd.is-active .m-c7-cmd-en,
+.m-c7-cmd:hover .m-c7-cmd-en,
+.m-c7-cmd:focus-visible .m-c7-cmd-en {
+  color: var(--c7-ivory);
+  letter-spacing: .03em;
+}
+.m-c7-cmd.is-active .m-c7-cmd-zh,
+.m-c7-cmd:hover .m-c7-cmd-zh,
+.m-c7-cmd:focus-visible .m-c7-cmd-zh {
+  color: rgb(250 246 240 / 88%);
+}
+.m-c7-cmd.is-active .m-c7-cmd-arrow,
+.m-c7-cmd:hover .m-c7-cmd-arrow,
+.m-c7-cmd:focus-visible .m-c7-cmd-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.m-c7-cmd:active {
+  transform: translate3d(12px, 1px, 0) rotate(-1deg) scale(.985);
+}
+
+html[data-theme="dark"] .m-c7-cmd-en {
+  color: rgb(246 244 238 / 78%);
+}
+html[data-theme="dark"] .m-c7-cmd-zh {
+  color: #a69f96;
+}
+
+/* ==========================================================================
+   3. Right Multi-Plane Diagonal Stage (Warm Ochre Bevel + Paper Slit + Vermilion)
+   ========================================================================== */
+.m-c7-slash-back {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50.6%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(170deg, var(--c7-bevel-a) 0%, var(--c7-bevel-b) 100%);
+  clip-path: polygon(
+    calc(17.2% + var(--c7-slash-shift, 0%) + var(--c5-smooth, 0) * 9%) 0,
+    100% 0,
+    100% 100%,
+    calc(4.4% + var(--c7-slash-shift, 0%)) 100%
+  );
+  translate: calc(var(--c5-smooth, 0) * 26%) 0;
+  transition: clip-path 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Crisp Paper-Cut Negative Space Slit separating the Warm Ochre Bevel & Red Stage */
+.m-c7-slash-edge {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 47.6%;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--c4-cream);
+  clip-path: polygon(
+    calc(15.2% + var(--c5-smooth, 0) * 8%) 0,
+    calc(16.75% + var(--c5-smooth, 0) * 8%) 0,
+    3.1% 100%,
+    1.55% 100%
+  );
+  translate: calc(var(--c5-smooth, 0) * 23%) 0;
+}
+
+/* Rich Multi-Stop Vermilion Stage with Warm Ochre Rim Sheen */
+.m-c7-hero .m-c7-panel {
+  z-index: 1;
+  background:
+    radial-gradient(66% 52% at 22% 12%, rgb(246 196 96 / 20%) 0%, transparent 66%),
+    radial-gradient(68% 58% at 60% 48%, rgb(255 156 108 / 28%) 0%, transparent 70%),
+    linear-gradient(162deg, #ee5039 0%, #dc3e2b 54%, #b92d1e 100%);
+}
+
+/* Ultra-Subtle Tonal Scanlines inside the Red Stage */
+.m-c7-crt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(112 22 14 / 9%) 0px,
+    rgb(112 22 14 / 9%) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: .55;
+}
+
+/* Warm-Crimson Halftone Corner inside the Red Stage */
+.m-c7-stage-halftone {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  height: 46%;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(122 26 18 / 28%) 1.35px, transparent 1.45px);
+  background-size: 8px 8px;
+  mask-image: radial-gradient(84% 84% at 14% 92%, #000 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(84% 84% at 14% 92%, #000 0%, transparent 74%);
+}
+
+/* Soft Warm Ivory-Gold Light Sweep on Cut-In */
+.m-c7-channel-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    106deg,
+    transparent 26%,
+    rgb(252 232 190 / 42%) 50%,
+    transparent 74%
+  );
+  transform: translateX(-110%);
+}
+.m-c7-channel-flash.is-flashing {
+  animation: c7-stage-sweep 290ms cubic-bezier(.18, .9, .24, 1) forwards;
+}
+@keyframes c7-stage-sweep {
+  0% { opacity: 0; transform: translateX(-90%); }
+  30% { opacity: .55; }
+  100% { opacity: 0; transform: translateX(105%); }
+}
+
+/* Oversized Kinetic Stage Word (TOWN / WORK / PLAY / MORI) */
+.m-c7-hero .m-c7-ghost {
+  right: -12px;
+  top: 47%;
+  font-size: clamp(170px, 19vw, 250px);
+  letter-spacing: .01em;
+  color: rgb(255 248 238 / 12%);
+  -webkit-text-stroke: 1.2px rgb(255 244 226 / 18%);
+  transition: opacity 160ms ease, letter-spacing 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.m-c7-hero .m-c7-ghost.is-swapping {
+  animation: c7-word-cut 240ms cubic-bezier(.2, 1.22, .36, 1) both;
+}
+@keyframes c7-word-cut {
+  0% { opacity: 0; letter-spacing: .12em; }
+  100% { opacity: 1; letter-spacing: .01em; }
+}
+
+.m-c7-hero[data-c7-cmd="work"] .m-c7-reticle svg {
+  animation-duration: 24s;
+}
+
+/* Dynamic M Emblem Pose Transitions */
+.m-c7-hero .m-c7-logo {
+  transform:
+    translate3d(
+      calc(-50% + var(--pose-x, 0px) + var(--rig-x, 0) * 10px + var(--c5-smooth, 0) * 36px),
+      calc(-52% + var(--pose-y, 0px) + var(--rig-y, 0) * 8px - var(--c5-smooth, 0) * 44px),
+      0
+    )
+    rotate(var(--pose-rot, -4deg))
+    scale(calc(var(--pose-scale, 1) - var(--c5-smooth, 0) * .065));
+  transition: transform 340ms cubic-bezier(.22, 1.24, .36, 1);
+}
+
+/* ==========================================================================
+   4. Unified Slanted Bottom-Right Warm Paper Dock (Zero Heavy Black Bar!)
+   ========================================================================== */
+.m-c7-stage-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 47.6%;
+  height: 58px;
+  z-index: 6;
+  background: var(--c4-cream);
+  clip-path: polygon(1.6% 0, 100% 0, 100% 100%, 0 100%);
+  border-top: 2px solid var(--c7-ochre);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 var(--c4-gutter) 0 28px;
+  color: var(--c7-ink);
+  transform: translate3d(calc(var(--c5-smooth, 0) * 18%), calc(var(--c5-smooth, 0) * 26px), 0);
+}
+html[data-c6-intro="ready"] .m-c7-stage-bar {
+  opacity: clamp(0, calc(1 - var(--c5-smooth, 0) * 1.55), 1);
+}
+
+.m-c7-channel-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.m-c7-channel-code {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: var(--c7-red);
+  color: var(--c7-ivory);
+  font-family: var(--c4-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  transform: skewX(-10deg);
+}
+.m-c7-channel-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3d3934;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-c7-system-inline {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--c4-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #6b655e;
+}
+.m-c7-sys-status {
+  color: var(--c7-red);
+}
+.m-c7-rehangar {
+  margin-left: 2px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: var(--c7-panel-soft);
+  border: 1px solid rgb(41 40 37 / 16%);
+  color: var(--c7-ink);
+  transform: skewX(-10deg);
+}
+.m-c7-rehangar:hover {
+  background: var(--c7-red);
+  border-color: var(--c7-red);
+  color: #ffffff;
+  transform: skewX(-10deg) translateY(-1px);
+}
+
+/* Darkroom Bottom Dock */
+html[data-theme="dark"] .m-c7-stage-bar {
+  background: #1d1b19;
+  color: #f6f4ee;
+  border-top-color: rgb(228 175 72 / 65%);
+}
+html[data-theme="dark"] .m-c7-channel-text {
+  color: rgb(250 246 240 / 86%);
+}
+html[data-theme="dark"] .m-c7-system-inline {
+  color: rgb(250 246 240 / 64%);
+}
+html[data-theme="dark"] .m-c7-sys-status {
+  color: var(--c7-ochre);
+}
+html[data-theme="dark"] .m-c7-rehangar {
+  background: rgb(250 246 240 / 8%);
+  border-color: rgb(250 246 240 / 24%);
+  color: #f6f4ee;
+}
+html[data-theme="dark"] .m-c7-rehangar:hover {
+  background: var(--c7-red);
+  border-color: var(--c7-red);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   5. Snappy Slash-In Entrance Synced with C6 Hangar Handoff
+   ========================================================================== */
+html[data-c6-intro="cold"] .m-c7-hud,
+html[data-c6-intro="cold"] .m-c7-cmd,
+html[data-c6-intro="cold"] .m-c7-slash-back,
+html[data-c6-intro="cold"] .m-c7-slash-edge,
+html[data-c6-intro="cold"] .m-c7-stage-bar {
+  opacity: 0;
+}
+
+html[data-c6-intro="opening"] .m-c7-hud {
+  animation: c7-slash-in-left 420ms cubic-bezier(.18, 1.15, .32, 1) 200ms both;
+}
+html[data-c6-intro="opening"] .m-c7-cmd {
+  animation: c7-slash-in-left 460ms cubic-bezier(.18, 1.18, .32, 1) calc(320ms + var(--step, 0) * 48ms) both;
+}
+html[data-c6-intro="opening"] .m-c7-slash-back {
+  animation: c7-slash-in-right 520ms cubic-bezier(.22, 1, .36, 1) 520ms both;
+}
+html[data-c6-intro="opening"] .m-c7-slash-edge {
+  animation: c7-slash-in-right 460ms cubic-bezier(.22, 1, .36, 1) 580ms both;
+}
+html[data-c6-intro="opening"] .m-c7-stage-bar {
+  animation: c6-dock-up 460ms cubic-bezier(.22, 1, .36, 1) 420ms both;
+}
+
+html[data-c6-intro="warm"] .m-c7-hud {
+  animation: c7-slash-in-left 340ms cubic-bezier(.18, 1.15, .32, 1) 20ms both;
+}
+html[data-c6-intro="warm"] .m-c7-cmd {
+  animation: c7-slash-in-left 380ms cubic-bezier(.18, 1.18, .32, 1) calc(120ms + var(--step, 0) * 42ms) both;
+}
+html[data-c6-intro="warm"] .m-c7-stage-bar {
+  animation: c6-dock-up 380ms cubic-bezier(.22, 1, .36, 1) 180ms both;
+}
+
+@keyframes c7-slash-in-left {
+  from {
+    opacity: 0;
+    translate: -34px 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes c7-slash-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints & Reduced Motion
+   ========================================================================== */
+@media (max-width: 1240px) and (min-width: 681px) {
+  .m-c7-sys-tag,
+  .m-c7-sys-status {
+    display: none;
+  }
+  .m-c7-cmd {
+    min-width: clamp(250px, 32vw, 330px);
+    margin-left: calc(var(--step, 0) * 9px);
+  }
+}
+
+@media (max-width: 980px) and (min-width: 681px) {
+  .m-c7-hero .m-c7-copy {
+    width: calc(53% - var(--c4-gutter) - 8px);
+  }
+  .m-home > .m-hero.m-c7-hero h1 {
+    font-size: clamp(26px, 3.6vw, 38px);
+  }
+  .m-c7-cmd {
+    min-width: 224px;
+    padding: 8px 14px;
+    gap: 10px;
+    margin-left: calc(var(--step, 0) * 6px);
+  }
+  .m-c7-cmd-en {
+    font-size: 21px;
+  }
+  .m-c7-cmd-zh {
+    font-size: 12.5px;
+  }
+  .m-c7-stage-bar {
+    padding-left: 20px;
+  }
+  .m-c7-rehangar {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .m-c7-hud {
+    position: relative;
+    left: auto;
+    top: auto;
+    justify-self: start;
+    align-self: flex-start;
+    width: fit-content;
+    margin-bottom: 16px;
+    transform: skewX(-10deg);
+  }
+
+  .m-c7-hero .m-c7-copy {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    transform: none;
+  }
+  .m-home > .m-hero.m-c7-hero h1 {
+    font-size: clamp(27px, 7.4vw, 38px);
+    line-height: 1.32;
+  }
+  .m-c7-hero .m-c7-lead {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .m-c7-menu {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    translate: none;
+  }
+  .m-c7-cmd {
+    margin-left: 0;
+    min-width: 0;
+    width: 100%;
+    min-height: 56px;
+    padding: 9px 12px 9px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+  }
+  .m-c7-cmd-blade {
+    opacity: 1;
+    transform: skewX(-8deg) scaleX(1);
+    background: var(--c7-panel-soft);
+    border: 1px solid rgb(41 40 37 / 13%);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] .m-c7-cmd-blade {
+    background: #23201d;
+    border-color: rgb(246 244 238 / 12%);
+    box-shadow: none;
+  }
+  .m-c7-cmd-blade::before {
+    width: 4.5px;
+    background: var(--c7-red);
+    opacity: .42;
+  }
+  .m-c7-cmd.is-active .m-c7-cmd-blade {
+    background: var(--c7-red);
+    border-color: var(--c7-red);
+    box-shadow: 4px 4px 0 var(--c7-ochre);
+  }
+  .m-c7-cmd.is-active .m-c7-cmd-blade::before {
+    background: var(--c7-ochre);
+    opacity: 1;
+  }
+  .m-c7-cmd-cursor,
+  .m-c7-cmd-arrow {
+    display: none;
+  }
+  .m-c7-cmd-en {
+    font-size: 20px;
+  }
+  .m-c7-cmd-zh {
+    font-size: 12px;
+  }
+  .m-c7-cmd.is-active,
+  .m-c7-cmd:hover {
+    transform: none;
+  }
+
+  .m-c7-slash-back,
+  .m-c7-slash-edge {
+    display: none;
+  }
+  .m-c7-hero .m-c7-logo {
+    transform: translate(-50%, -52%) rotate(-4deg);
+    transition: none;
+  }
+  .m-c7-stage-bar {
+    width: 100%;
+    height: 48px;
+    clip-path: none;
+    padding: 0 16px;
+    transform: none;
+    opacity: 1;
+  }
+  .m-c7-channel-text {
+    font-size: 11.5px;
+  }
+  .m-c7-sys-tag,
+  .m-c7-sys-status {
+    display: none;
+  }
+  .m-c7-rehangar {
+    display: inline-flex;
+    padding: 3px 8px;
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-c7-cmd,
+  .m-c7-cmd-blade,
+  .m-c7-cmd-cursor,
+  .m-c7-cmd-arrow,
+  .m-c7-hero .m-c7-logo,
+  .m-c7-slash-back {
+    transition: none !important;
+  }
+  .m-c7-cmd-flash,
+  .m-c7-channel-flash {
+    display: none !important;
+  }
+}

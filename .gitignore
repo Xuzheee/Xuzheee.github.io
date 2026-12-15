@@ -28,3 +28,6 @@ output/playwright/
 # Local design exports and temporary files
 /output/
 /tmp/
+
+# Private case files must live outside the checkout.
+.moriwebsite-private/

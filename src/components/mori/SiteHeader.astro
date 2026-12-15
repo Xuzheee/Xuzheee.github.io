@@ -1,14 +1,95 @@
 ---
 import Arrow from './Arrow.astro';
-const { active = '' } = Astro.props;
-const navigation = [{id:'home',href:'/',name:'Home'},{id:'about',href:'/about/',name:'About'},{id:'projects',href:'/projects/',name:'Work'},{id:'interests',href:'/interests/',name:'Interests'}];
-const activeIndex = navigation.findIndex(item => item.id === active);
+import { writingTitle } from '../../lib/writing';
+
+const { active = '', notFound = false } = Astro.props;
+const navigation = [
+  { id: 'home', href: '/', name: 'Home' },
+  { id: 'about', href: '/about/', name: 'About' },
+  { id: 'projects', href: '/projects/', name: 'Work' },
+  { id: 'interests', href: '/interests/', name: 'Interests' },
+];
+const activeIndex = navigation.findIndex((item) => item.id === active);
+
+const pathname = Astro.url.pathname;
+const isHomeLike = !notFound && (pathname === '/' || pathname.startsWith('/preview/hero-'));
+
+let initialLabel = '首屏导览';
+if (notFound) initialLabel = '迷路了';
+else if (pathname.startsWith('/about')) initialLabel = '个人档案';
+else if (pathname === '/projects/' || pathname === '/projects') initialLabel = '作品总览';
+else if (pathname.startsWith('/projects/')) initialLabel = '案例深读';
+else if (pathname.startsWith('/interests')) initialLabel = '兴趣志';
+else if (pathname.startsWith('/cv')) initialLabel = '在线履历';
+else if (pathname.startsWith('/blog')) initialLabel = writingTitle;
 ---
-    <header class="m-header" id="top">
-      <a class="m-logo" href="/" aria-label="Mori 首页" lang="en"><img class="m-logo-mark" src="/mori/mori-mark-b.webp" alt="" width="40" height="40" />Mori</a>
-      <nav aria-label="Main navigation" lang="en" data-mori-nav style={`--nav-index:${Math.max(0,activeIndex)}`} data-nav-empty={activeIndex < 0 ? "true" : undefined}>
-        <span class="m-nav-pill" aria-hidden="true"></span>
-        {navigation.map(item => <a href={item.href} aria-current={active === item.id ? 'page' : undefined} data-highlighted={active === item.id ? 'true' : undefined}>{item.name}</a>)}
-      </nav>
-      <a class="m-header-contact" href="#contact" lang="en">Let’s talk <Arrow direction="diagonal" /></a>
-    </header>
+<header class="m-header" data-site-header>
+  <span class="m-header-rail" aria-hidden="true">
+    <span class="m-header-progress" data-header-progress></span>
+    <span class="m-header-needle"></span>
+  </span>
+
+  <div class="m-header-brand">
+    <a class="m-logo" href="/" aria-label="Mori 首页" lang="en">
+      <img class="m-logo-mark" src="/mori/mori-mark-b.webp" alt="" width="40" height="40" />
+      <span class="m-logo-script" aria-hidden="true"></span>
+      <span class="m-logo-sr">Mori</span>
+    </a>
+
+    <button
+      class="m-header-locus"
+      type="button"
+      data-header-locus
+      data-locus-visible={isHomeLike ? 'false' : 'true'}
+      data-default-label={initialLabel}
+      aria-label="返回本页顶部"
+      title="返回顶部"
+    >
+      <span class="m-locus-sep" aria-hidden="true"></span>
+      <span class="m-locus-label" data-locus-label>{initialLabel}</span>
+    </button>
+  </div>
+
+  <nav
+    aria-label="Main navigation"
+    lang="en"
+    data-mori-nav
+    style={`--nav-index:${Math.max(0, activeIndex)}`}
+    data-nav-empty={activeIndex < 0 ? 'true' : undefined}
+  >
+    <span class="m-nav-track" aria-hidden="true"></span>
+    <span class="m-nav-pill" aria-hidden="true">
+      <span class="m-nav-pill-body" data-nav-pill-body></span>
+    </span>
+    {navigation.map((item) => (
+      <a
+        href={item.href}
+        aria-current={active === item.id ? 'page' : undefined}
+        data-highlighted={active === item.id ? 'true' : undefined}
+      >
+        {item.name}
+      </a>
+    ))}
+  </nav>
+
+  <div class="m-header-actions">
+    <button
+      class="m-theme-toggle"
+      type="button"
+      data-theme-toggle
+      aria-pressed="false"
+      aria-label="切换至暗房夜览模式"
+      title="切换至暗房夜览模式"
+    >
+      <svg class="m-theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
+      <svg class="m-theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" /></svg>
+    </button>
+    <a class="m-header-contact" href="#contact" lang="en">
+      <span>Let’s talk</span>
+      <span class="m-contact-arrow" aria-hidden="true">
+        <Arrow direction="diagonal" class="is-primary" />
+        <Arrow direction="diagonal" class="is-clone" />
+      </span>
+    </a>
+  </div>
+</header>

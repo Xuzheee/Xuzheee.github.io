@@ -1,0 +1,7 @@
+---
+// Keep published #sec-N links valid before client scripts run.
+import { chapters } from '../../data/case-chapters';
+const chapter = chapters.find(item => item.label === Astro.props.id);
+if (!chapter) throw new Error(`Unknown case heading: ${Astro.props.id}`);
+---
+<h2 id={chapter.id}><slot /></h2>

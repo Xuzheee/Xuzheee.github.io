@@ -1,12 +1,17 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import MoriLayout from "../layouts/MoriLayout.astro";
+import "../styles/mori-editorial.css";
 ---
-
-<BaseLayout title = "404: Not Found" includeSidebar={false}>
-  <div class="text-center">
-    <h1 class="text-9xl font-bold mb-4">Mori</h1>
-    <h1 class="text-9xl font-bold mb-2">404</h1>
-    <h3 class="text-2xl">这个页面暂时找不到了。</h3>
-    <a class="btn btn-accent mt-9" href="/">返回首页</a>
-  </div>
-</BaseLayout>
+<MoriLayout title="404 · 页面未找到 | Mori" active="" pageClass="m-editorial-page" notFound>
+  <section class="m-notfound" aria-labelledby="notfound-title">
+    <span class="m-notfound-tag">● MORI-404 // ROUTE NOT FOUND</span>
+    <p class="m-notfound-code" aria-hidden="true">404</p>
+    <h1 id="notfound-title">这个页面暂时找不到了</h1>
+    <p>可能链接已经迁移，或者输入了尚未开启的坐标。不如先回到主站继续逛逛。</p>
+    <div class="m-notfound-actions">
+      <a class="m-cv-btn is-primary" href="/">返回首页</a>
+      <a class="m-cv-btn" href="/projects/">看看作品</a>
+      <a class="m-cv-btn" href="/interests/">逛逛兴趣空间</a>
+    </div>
+  </section>
+</MoriLayout>

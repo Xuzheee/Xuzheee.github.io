@@ -1,0 +1,202 @@
+/* Shared print stock, display lettering, and cut-metal controls. */
+.mori-chassis {
+  --ch-paper: #f6f4ee;
+  --ch-panel: #eae6dc;
+  --ch-stock: #fcfbf6;
+  --ch-ink: #292825;
+  --ch-muted: #625b53;
+  --ch-red: #ce3828;
+  --ch-signal: #aa2d20;
+  --ch-rule: #29282535;
+  --ch-on-red: #fff7ed;
+  --ch-action: #b83224;
+  --ch-face: Anton, Switzer, 'Mori Sans', sans-serif;
+  --ch-cut: polygon(0 0, calc(100% - var(--ch-notch, 16px)) 0, 100% var(--ch-notch, 16px), 100% 100%, var(--ch-notch, 16px) 100%, 0 calc(100% - var(--ch-notch, 16px)));
+  --ch-selection-cut: polygon(5px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  --ch-selection-stock: #241b18;
+  --ch-selection-ease: cubic-bezier(.16, 1, .32, 1);
+  --paper: var(--ch-paper);
+  --panel: var(--ch-panel);
+  --ink: var(--ch-ink);
+  --muted: var(--ch-muted);
+  --red: var(--ch-red);
+  background-color: var(--ch-paper);
+  color: var(--ch-ink);
+  accent-color: var(--ch-red);
+  scrollbar-color: var(--ch-muted) var(--ch-paper);
+}
+
+html[data-theme="dark"] .mori-chassis {
+  --ch-paper: #161513;
+  --ch-panel: #27231f;
+  --ch-stock: #211e1a;
+  --ch-ink: #f3eee4;
+  --ch-muted: #bcb0a0;
+  --ch-red: #f4654e;
+  --ch-signal: #ff9b86;
+  --ch-rule: #f3eee443;
+  --ch-action: #ac3427;
+  --ch-selection-stock: #0c0a09;
+}
+
+@keyframes m-chassis-selection-enter {
+  from { transform: translate(-4px, 2px); }
+  to { transform: none; }
+}
+
+.mori-chassis ::selection { background: var(--ch-action); color: var(--ch-on-red); }
+.mori-chassis :where(p, li) a { text-underline-offset: .22em; }
+
+.mori-chassis .m-chassis-heading {
+  font-family: Switzer, 'Mori Sans', sans-serif;
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.mori-chassis .m-chassis-heading::after {
+  content: '';
+  display: block;
+  width: min(1.35em, 72px);
+  height: 5px;
+  margin-top: .16em;
+  background: var(--ch-red);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+.mori-chassis .m-chassis-panel {
+  border: 1px solid var(--ch-rule);
+  background: var(--ch-panel);
+  clip-path: var(--ch-cut);
+}
+
+/* The site navigation retains its moving active indicator on a printed rail. */
+.mori-chassis.mori-site > .m-header,
+.mori-chassis.mori-site > .m-header.is-scrolled {
+  border-color: var(--ch-rule);
+  border-radius: 8px 2px 8px 2px;
+  background: var(--ch-stock);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 9px 24px -18px #0009;
+}
+.mori-chassis .m-header-rail { inset: 0 8px; border-radius: 0; }
+.mori-chassis .m-header-progress { background: var(--ch-red); }
+.mori-chassis .m-header-needle::after { background: var(--ch-red); box-shadow: none; }
+.mori-chassis .m-header .m-nav-track {
+  border-radius: 2px 7px 2px 7px;
+  border-color: var(--ch-rule);
+  background: var(--ch-panel);
+  box-shadow: none;
+}
+.mori-chassis .m-header .m-nav-pill-body {
+  --ch-notch: 7px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ch-action);
+  box-shadow: none;
+  clip-path: var(--ch-cut);
+}
+.mori-chassis .m-header nav a {
+  font-family: var(--ch-face);
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 400;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.mori-chassis .m-header nav a[data-highlighted="true"] { color: var(--ch-on-red); }
+.mori-chassis .m-header nav a[aria-current="page"]::before {
+  width: 10px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--ch-signal);
+  box-shadow: none;
+}
+.mori-chassis .m-header nav a:focus-visible::after { border-radius: 2px; }
+.mori-chassis .m-header .m-theme-toggle {
+  border-color: var(--ch-rule);
+  border-radius: 4px;
+  background: var(--ch-panel);
+  color: var(--ch-ink);
+  box-shadow: none;
+}
+.mori-chassis .m-header .m-theme-toggle:hover {
+  border-color: var(--ch-signal);
+  color: var(--ch-signal);
+}
+.mori-chassis .m-header .m-header-contact {
+  border: 1px solid var(--ch-rule);
+  border-radius: 3px 9px 3px 9px;
+  background: var(--ch-ink);
+  color: var(--ch-paper);
+  box-shadow: 0 3px 0 -1px var(--ch-signal);
+}
+.mori-chassis .m-header .m-header-contact .is-clone { color: currentColor; }
+.mori-chassis .m-header .m-header-contact:hover {
+  border-color: var(--ch-action);
+  background: var(--ch-action);
+  color: var(--ch-on-red);
+  box-shadow: none;
+}
+
+/* One registration edge per larger media bay. Interior surfaces stay adaptable. */
+.mori-chassis .m-studio-frame {
+  --ch-notch: clamp(8px, 1.5vw, 18px);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ch-rule);
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: var(--ch-cut);
+}
+.mori-chassis .m-studio-frame:hover {
+  border-color: var(--ch-rule);
+  box-shadow: none;
+}
+.mori-chassis .m-studio-frame::after {
+  inset: 8px 11px;
+  --tick: var(--ch-signal);
+  opacity: .62;
+  background:
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 16px 2px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 2px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 100% / 16px 2px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 100% / 2px 10px no-repeat;
+}
+
+/* A closing panel with space for the contact information and signature. */
+.mori-chassis.mori-site > .m-site-closing {
+  --paper: var(--ch-paper);
+  --panel: var(--ch-panel);
+  --ink: var(--ch-ink);
+  --red: var(--ch-red);
+  --muted: var(--ch-muted);
+  --ch-notch: 18px;
+  border: 1px solid var(--ch-rule);
+  border-radius: 0;
+  background: linear-gradient(127deg, var(--ch-stock) 0 43%, var(--ch-panel) 43.1% 100%);
+  box-shadow: none;
+  clip-path: var(--ch-cut);
+}
+.mori-chassis .m-site-closing .m-closing-intro h2 { color: var(--ch-signal); }
+.mori-chassis .m-closing-intro h2 span:last-child { color: var(--ch-ink); }
+.mori-chassis .m-closing-email,
+.mori-chassis .m-closing-bottom,
+.mori-chassis .m-closing-resume small { border-color: var(--ch-rule); }
+.mori-chassis .m-site-closing .m-closing-email-arrow {
+  --ch-notch: 8px;
+  border-radius: 0;
+  background: var(--ch-action);
+  color: var(--ch-on-red);
+  clip-path: var(--ch-cut);
+}
+.mori-chassis .m-site-closing .m-closing-email:hover .m-closing-email-arrow { background: var(--ch-ink); color: var(--ch-paper); }
+.mori-chassis .m-closing-signature { border-top: 1px solid var(--ch-rule); padding-top: 14px; }
+
+@media (max-width: 600px) {
+  .mori-chassis.mori-site > .m-header,
+  .mori-chassis.mori-site > .m-header.is-scrolled { border-radius: 9px 3px 9px 3px; }
+  .mori-chassis .m-header nav a { font-size: 13px; }
+  .mori-chassis.mori-site > .m-site-closing {
+    background: linear-gradient(156deg, var(--ch-stock) 0 35%, var(--ch-panel) 35.1% 100%);
+  }
+}

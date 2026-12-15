@@ -1,28 +1,21 @@
 // Shared facts for home, projects, case studies and CV. See docs/content-maintenance.md.
 export const profile = {
-  name: "杨黄旭哲",
+  name: "Mori",
   education: "计算社会科学硕士研究生",
   focus: "AI 策略 / Agent 工作流 / 数据评估",
   description: "社会学与统计学背景，关注 AI 策略、Agent 工作流与数据评估，实践从问题定义、方案落地到效果评估与迭代的完整流程。",
-  introduction: "我有社会学与统计学背景，关注 AI 策略、Agent 工作流与数据评估。近期在网易客服策略、Inky 桌面工作助手和多模态研究工具中，实践从问题定义、方案落地到效果评估与迭代的完整流程。",
+  introduction: "我有社会学与统计学背景，关注 AI 策略、Agent 工作流与数据评估。近期在 Inky 桌面工作助手和多模态研究工具中，实践从问题定义、方案落地到效果评估与迭代的完整流程。",
   background: "本科社会学背景让我关注社会行为、组织治理和人群互动，硕士阶段的统计学与计算社会科学训练让我能够用数据、模型和工具化流程分析这些问题。",
   email: "huangxuzhe12@163.com",
-  phone: "13430811082",
   website: "xuzheee.github.io",
   github: "https://github.com/Xuzheee",
   resume: "/resume.pdf",
-  resumeSyncedAt: "2026-10-23",
+  resumeSyncedAt: "2026-12-13",
 };
 
 export const facts = {
   netease: {
     period: "2026.06 - 2026.08",
-    replyRate: "7.2% → 20.8%",
-    replyDelta: "+13.6 个百分点",
-    conversionRate: "3.4% → 7.3%",
-    conversionDelta: "+3.9 个百分点",
-    coverage: "4 个重点品类，覆盖 5,000+ 高价值用户",
-    comparison: "整体上线前后对比；同期随机分组对照结果与整体趋势一致。",
   },
   urai: { period: "2025.10 - 2026.05", samples: "30万+" },
   xiamen: { period: "2024.07 - 2024.08", records: "10,000+", themes: "6" },
@@ -69,18 +62,11 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "netease-ai-workflow", title: "网易：客服主动任务 AI 工作流", category: "ai-agent",
-    img: "/project-netease.svg", badge: "AI 策略运营", role: "工作流与策略设计 / 效果评估",
+    id: "netease-ai-workflow", title: "网易互娱：AI 策略运营", category: "ai-agent",
+    badge: "AI 策略运营", role: "AI 策略运营", stack: "",
     period: facts.netease.period, hasCase: true, status: "实习项目",
-    description: "围绕用户理解、策略生成、客服执行与效果反馈，设计字段、Prompt、结构化 Schema 和策略配置，并依托内部平台落地，通过回复与转化数据持续迭代。",
-    stack: "Prompt, Schema, 用户分层, 策略评估",
-    result: "策略生成、客服执行、效果回收的完整流程",
-    results: [
-      { label: "48 小时回复率", value: facts.netease.replyRate, note: facts.netease.replyDelta },
-      { label: "7 天转化率", value: facts.netease.conversionRate, note: facts.netease.conversionDelta },
-      { label: "落地范围", value: facts.netease.coverage },
-    ],
-    resultNote: `${facts.netease.comparison}以上为简历记载的整体结果，不将前后差值等同于随机对照实验的处理效应。`,
+    description: "实习案例详情需申请访问。",
+    result: "详情需申请访问",
   },
   {
     id: "inky-paper", title: "Inky Paper：桌面专注与工作助手", category: "ai-agent",
@@ -110,7 +96,7 @@ export const projects: Project[] = [
   },
   {
     id: "seven-angry-man", title: "Seven Angry Man：多智能体辩论模拟", category: "ai-agent",
-    img: "/project1.png", badge: "LLM Simulation", role: "系统设计与原型开发",
+    img: "/mori/work-posters/evidence-dialogue.svg", badge: "LLM Simulation", role: "系统设计与原型开发",
     description: "以经典电影情境为原型，为不同 Agent 设置立场、性格和背景，构建群体讨论原型，探索说服、冲突、立场变化与极化过程。",
     stack: "LangChain, Streamlit, Prompt Engineering", result: "交互式社会模拟 Web 原型",
     links: [{ label: "查看演示", url: "https://seven-angry-agent-f6vjdwtdxgluau6qkvfmxv.streamlit.app/" }],
@@ -144,7 +130,7 @@ export const projects: Project[] = [
   },
   {
     id: "urai-lab", title: "URAI Lab：多模态数据与模型评测", category: "research",
-    img: "/project3.png", badge: "Research Tool", role: "研究助理 / Web 开发",
+    img: "/project3.webp", badge: "Research Tool", role: "研究助理 / Web 开发",
     period: facts.urai.period, hasCase: true, status: "研究项目",
     description: "面向灾害图像识别、事件要素抽取与策略建议的研究目标，设计多源数据、结构化输出与模型评测流程，并开发部署 LabelTool，让标注和复核在线协作。",
     stack: "Scrapy, Selenium, GPT / Qwen / GLM, WebApp",
@@ -210,7 +196,7 @@ export const skills = [
 ];
 
 export const highlights = [
-  { value: "AI Agent", label: "业务工作流", icon: "bot", desc: "在网易参与客服主动任务工作流设计，将用户理解、策略生成、客服执行与效果反馈连接起来，让业务经验成为可配置、可评估的流程。" },
+  { value: "AI Agent", label: "业务工作流", icon: "bot", desc: "关注 AI 如何融入实际工作，以及如何在需要时把决定权交还给人。" },
   { value: "HCI", label: "Human-AI Interaction", icon: "users", desc: "通过 Inky Paper 探索计划与执行中的人机协作：AI 按需提供建议，用户决定采用和开始，执行记录支持后续复盘。" },
   { value: facts.urai.samples, label: "多模态数据样本", icon: "database", desc: "在 URAI Lab 参与灾害多模态数据体系建设，设计结构化字段、模型评测与人工复核流程，并将标注工具部署到云端。" },
   { value: facts.xiamen.records, label: "政务文本分析", icon: "fileSearch", desc: `清洗分析厦门 12345 平台用户反馈，基于 TF-IDF 与 K-means 归纳 ${facts.xiamen.themes} 类核心诉求，为工单分类和分派规则优化提供支持。` },

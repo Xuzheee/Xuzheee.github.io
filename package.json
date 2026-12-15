@@ -1,6 +1,6 @@
 {
   "name": "xuzheee.github.io",
-  "description": "杨黄旭哲的个人主页，包含简历、项目展示和博客。",
+  "description": "Mori 的个人主页，包含简历、项目展示和博客。",
   "type": "module",
   "version": "3.0.0",
   "scripts": {
@@ -8,7 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "check:content": "node scripts/check-content.mjs",
-    "preview": "astro preview",
+    "preview": "node server/preview.mjs",
     "astro": "astro"
   },
   "dependencies": {

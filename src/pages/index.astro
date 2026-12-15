@@ -1,16 +1,21 @@
 ---
 import MoriLayout from '../layouts/MoriLayout.astro';
 import HomeSections from '../components/mori/HomeSections.astro';
-import C4Hero from '../components/mori/C4Hero.astro';
+// 版本回退说明：将 C8Hero 改为 C7Hero、C6Hero、C5Hero 或 C4Hero 即可回退（也可访问 /preview/hero-c7/、/preview/hero-c6/、/preview/hero-c5/ 或 /preview/hero-c4/ 对比）
+import C8Hero from '../components/mori/C8Hero.astro';
 import '../styles/mori-home.css';
 import '../styles/mori-bookends.css';
-import '../styles/mori-work-posters.css';
 import '../styles/mori-home-composition.css';
+import '../styles/mori-home-sections.css';
+import '../styles/mori-stage.css';
+import '../styles/mori-town-entry.css';
 ---
 <MoriLayout pageClass="m-home">
-  <C4Hero />
+  <C8Hero />
   <HomeSections />
 </MoriLayout>
 <script>
   import '../scripts/home-paging';
+  import '../scripts/mori-stage';
+  import '../scripts/town-entry';
 </script>

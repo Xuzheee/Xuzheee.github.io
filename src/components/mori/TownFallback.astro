@@ -1,0 +1,71 @@
+---
+import Arrow from './Arrow.astro';
+import { LINKS, ORDER } from '../../data/town';
+---
+<div class="m-town-fallback">
+  <div class="m-town-fallback-art" role="img" aria-label="机关坊市沙盘俯瞰图"></div>
+  <nav class="m-town-fallback-links" aria-label="机关坊市沙盘入口">
+    {ORDER.map((key) => {
+      const { cn, seal, url } = LINKS[key];
+      return <a href={url}><span>{seal}</span><strong>{cn}<Arrow direction="diagonal" /></strong></a>;
+    })}
+  </nav>
+</div>
+
+<style>
+  .m-town-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 6px;
+    padding: 14px 20px clamp(16px, 3vw, 34px);
+    color: #292825;
+    --town-fallback-panel: #f6f4ee;
+    --town-fallback-accent: #a83022;
+    --town-fallback-line: #d2c6b6;
+  }
+  .m-town-fallback-art {
+    width: 100%;
+    background: url('/mori/town-day.webp') no-repeat center 85% / contain;
+  }
+  .m-town-fallback-links {
+    width: min(100%, 660px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .m-town-fallback-links a {
+    display: grid;
+    flex: 1 1 104px;
+    max-width: 130px;
+    min-height: 52px;
+    align-content: center;
+    gap: 2px;
+    padding: 6px 10px;
+    border: 1px solid var(--town-fallback-line);
+    border-radius: 9px;
+    background: var(--town-fallback-panel);
+    color: inherit;
+    text-decoration: none;
+  }
+  .m-town-fallback-links a:hover { border-color: var(--town-fallback-accent); }
+  .m-town-fallback-links a:focus-visible { outline: 2px solid var(--town-fallback-accent); outline-offset: 3px; }
+  .m-town-fallback-links span { color: var(--town-fallback-accent); font-size: 11px; }
+  .m-town-fallback-links strong { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 14px; }
+  .m-town-fallback-links :global(.m-arrow) { flex: 0 0 12px; height: 12px; }
+  :global(html[data-theme="dark"]) .m-town-fallback {
+    color: #f3efe7;
+    --town-fallback-panel: #222124;
+    --town-fallback-accent: #7aeaff;
+    --town-fallback-line: #455055;
+  }
+  :global(html[data-theme="dark"]) .m-town-fallback-art { background-image: url('/mori/town-night.webp'); }
+  @media (max-width: 600px) {
+    .m-town-fallback { padding-inline: 12px; }
+    .m-town-fallback-art { background-size: min(146%, 530px) auto; background-position: center; }
+    .m-town-fallback-links a { flex-basis: 30%; min-width: 0; }
+  }
+</style>

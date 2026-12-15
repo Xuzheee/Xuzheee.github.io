@@ -3,36 +3,270 @@ import Arrow from './Arrow.astro';
 import ProjectArtwork from './ProjectArtwork.astro';
 import HomeSkills from './HomeSkills.astro';
 import Town from './Town.astro';
-import { albums, games } from '../../data/mori';
+import { getEntry } from 'astro:content';
+import { albums, favoriteFilms, games, photos, recordTracks } from '../../data/mori';
+import createSlug from '../../lib/createSlug';
+import { formatPostDate } from '../../lib/writing';
+
+const essay = await getEntry('blog', 'vibe-coding');
 ---
-<section class="m-hub m-scene" id="explore" aria-labelledby="hub-title">
-  <header class="m-hub-heading"><h2 class="m-display" id="hub-title">从这里出发</h2><p class="m-subtitle">点一栋建筑，去下一站。</p></header>
+<nav class="m-chapter-rail is-on-hero" aria-label="首页章节导览" data-chapter-rail>
+  <a href="#top" class="is-active" data-chapter-link="top" aria-label="首屏"><span>01</span><em>开场</em></a>
+  <a href="#explore" data-chapter-link="explore" aria-label="从这里出发"><span>02</span><em>出发</em></a>
+  <a href="#selected-work" data-chapter-link="selected-work" aria-label="作品与探索"><span>03</span><em>作品</em></a>
+  <a href="#skills" data-chapter-link="skills" aria-label="我掌握的技能"><span>04</span><em>技能</em></a>
+  <a href="#favorites" data-chapter-link="favorites" aria-label="最近喜欢"><span>05</span><em>喜好</em></a>
+  <a href="#offscreen" data-chapter-link="offscreen" aria-label="屏幕之外"><span>06</span><em>生活</em></a>
+  <a href="#contact" data-chapter-link="contact" aria-label="联系我"><span>07</span><em>联系</em></a>
+</nav>
+
+<section class="m-hub m-scene" id="explore" aria-labelledby="hub-title" data-reveal>
+  <header class="m-hub-heading">
+    <h2 class="m-display" id="hub-title">从这里出发</h2>
+  </header>
   <Town />
 </section>
-<section class="m-home-work m-scene" id="selected-work" aria-labelledby="home-work-title">
-  <header class="m-home-work-heading">
-    <h2 class="m-display" id="home-work-title">作品与探索</h2>
-    <p class="m-subtitle">实际运营、独立开发和个人实验。</p>
+
+<section class="m-home-work m-scene" id="selected-work" aria-labelledby="home-work-title" data-reveal>
+  <header class="m-home-work-heading" style="grid-column: 1 / -1">
+    <h2 class="m-display" id="home-work-title">作品<span>与</span>探索</h2>
   </header>
+
   <div class="m-home-work-main" data-project-id="inky-paper">
-    <a class="m-desk" href="/projects/inky-paper/" aria-label="查看 Inky Paper 案例"><ProjectArtwork projectId="inky-paper" /><span class="m-view-bubble">查看</span></a>
-    <div class="m-project-caption"><div><h3>Inky Paper</h3><p>把任务规划、专注执行和复盘放进同一套工作流程。</p></div><div class="m-project-caption-link"><p>独立设计与开发</p><a class="m-link" href="/projects/inky-paper/">查看案例 <Arrow /></a></div></div>
+    <div class="m-desk-wrap">
+      <div class="m-surface-switch" role="group" aria-label="切换 Inky Paper 视图" data-surface-switch>
+        <button type="button" class="is-active" data-surface-set="model" aria-pressed="true">模型</button>
+        <button type="button" data-surface-set="ui" aria-pressed="false">界面</button>
+      </div>
+      <a class="m-desk" href="/projects/inky-paper/" aria-label="查看 Inky Paper 案例">
+        <ProjectArtwork projectId="inky-paper" transitionName="case-artwork-inky-paper" dualSurface />
+      </a>
+    </div>
+    <div class="m-project-caption">
+      <div>
+        <h3 style="view-transition-name:case-title-inky-paper">Inky Paper</h3>
+        <p>把 AI 辅助步骤拆解、手动专注计时和共同状态回流放进同一套桌面工作流。</p>
+      </div>
+      <div class="m-project-caption-link">
+        <a class="m-link" href="/projects/inky-paper/">查看案例 <Arrow /></a>
+      </div>
+    </div>
   </div>
+
   <div class="m-home-work-side">
-    <article data-project-id="netease-ai-workflow"><a href="/projects/netease-ai-workflow/" aria-label="查看网易项目"><ProjectArtwork projectId="netease-ai-workflow" /></a><h3>网易</h3><h4>游戏用户分层与 AI 辅助触达</h4><p>连接用户理解、策略生成、客服执行与效果反馈。</p></article>
-    <article data-project-id="seven-angry-man"><a href="/projects/#seven-angry-man" aria-label="探索多智能体陪审团"><ProjectArtwork projectId="seven-angry-man" /></a><h3>多智能体陪审团</h3><h4>一次关于讨论的实验</h4><p>观察 AI 如何回应证据、讨论与改变立场。</p><a class="m-link m-jury-link" href="https://seven-angry-agent-f6vjdwtdxgluau6qkvfmxv.streamlit.app/" target="_blank" rel="noopener noreferrer">探索原型 <Arrow /></a></article>
+    <article data-project-id="netease-ai-workflow">
+      <a href="/projects/netease-ai-workflow/" aria-label="凭密码查看网易实习案例">
+        <ProjectArtwork projectId="netease-ai-workflow" transitionName="case-artwork-netease-ai-workflow" />
+      </a>
+      <h3 style="view-transition-name:case-title-netease-ai-workflow">网易互娱</h3>
+      <p>AI 策略运营实习 · 凭密码查看</p>
+    </article>
+
+    <article data-project-id="seven-angry-man">
+      <a href="/projects/#seven-angry-man" aria-label="探索多智能体陪审团">
+        <ProjectArtwork projectId="seven-angry-man" />
+      </a>
+      <h3>多智能体陪审团</h3>
+      <p>7 个不同性格与立场的智能体围绕共同证据质询、辩论与松动。</p>
+      <a class="m-link m-jury-link" href="https://seven-angry-agent-f6vjdwtdxgluau6qkvfmxv.streamlit.app/" target="_blank" rel="noopener noreferrer">探索原型 <Arrow /></a>
+    </article>
   </div>
-  <a class="m-link m-all-work" href="/projects/">查看全部作品 <Arrow /></a>
+
+  <div class="m-home-work-foot">
+    {essay && <aside class="m-home-note-card" aria-label="随笔">
+      <span class="m-home-note-tag">随笔</span>
+      <a class="m-home-note-main" href={`/blog/${createSlug(essay.data.title, essay.slug)}/`}>
+        <strong>{essay.data.title}</strong>
+        <Arrow direction="diagonal" />
+      </a>
+      <time datetime={essay.data.pubDate.toISOString().slice(0, 10)}>{formatPostDate(essay.data.pubDate)}</time>
+    </aside>}
+    <a class="m-link m-all-work" href="/projects/">全部作品 <Arrow /></a>
+  </div>
 </section>
+
 <HomeSkills />
-<section class="m-favorites m-scene" aria-labelledby="favorites-title">
-  <div class="m-section-top"><h2 class="m-display" id="favorites-title">最近喜欢</h2><span>游戏与音乐</span></div>
-  <div class="m-favorites-grid"><div class="m-favorite-music"><h3>最近在听</h3><div class="m-sleeves" data-sleeves>
-    {albums.map((album,i)=><a class:list={['m-sleeve',{'is-selected':i===0}]} href={`/interests/?album=${album.id}#music`} data-sleeve={i} aria-label={`在兴趣页查看 ${album.title}`}><img class="m-sleeve-vinyl" src="/mori/vinyl.png" alt="" loading="lazy" /><img class="m-sleeve-cover" src={album.image} alt={`${album.title} 专辑封面`} loading="lazy" /><strong>{album.title}</strong><span class="m-sleeve-artist">{album.artist}</span></a>)}
-  </div></div><div class="m-favorite-games"><h3>喜欢的游戏</h3>{games.map(game=><a href={`/interests/?game=${game.id}#games`}><img src={game.image} alt="" width="104" height="72" loading="lazy" /><span><strong>{game.title}</strong><small>{game.genre}</small></span><Arrow direction="diagonal" /></a>)}</div></div>
-  <div class="m-favorites-bottom"><span>R&amp;B / Jazz / Hip-Hop</span><a href="/interests/">去兴趣页逛逛 <span class="m-circle"><Arrow /></span></a></div>
+
+<section class="m-favorites m-scene" id="favorites" aria-labelledby="favorites-title" data-reveal>
+  <div class="m-section-top">
+    <h2 class="m-display" id="favorites-title">最近<span>喜欢</span></h2>
+  </div>
+
+  <div class="m-favorites-grid">
+    <div class="m-favorite-music">
+      <div class="m-sleeves" data-sleeves>
+        {albums.map((album, i) => (
+          <a class:list={['m-sleeve', { 'is-selected': i === 0 }]} href={`/interests/?album=${album.id}#music`} data-sleeve={i} aria-label={`在兴趣页查看 ${album.title}`}>
+            <img class="m-sleeve-vinyl" src="/mori/vinyl.webp" alt="" loading="lazy" />
+            <img class="m-sleeve-cover" src={album.image} alt={`${album.title} 专辑封面`} loading="lazy" />
+            <strong>{album.title}</strong>
+            <span class="m-sleeve-artist">{album.artist}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="m-home-audio" data-home-audio>
+        <div class="m-home-audio-head">
+          <button type="button" class="m-audio-play-btn" data-audio-toggle aria-pressed="false" aria-label="播放片段">
+            <svg class="m-icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2 12.8 8l-8.3 4.8V3.2Z" /></svg>
+            <svg class="m-icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.8" y="3.2" width="3" height="9.6" rx="1" /><rect x="9.2" y="3.2" width="3" height="9.6" rx="1" /></svg>
+          </button>
+          <span class="m-eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div class="m-home-audio-tracks" role="group" aria-label="切换曲目">
+            {recordTracks.map((track, idx) => (
+              <button type="button" class:list={[{ 'is-active': idx === 0 }]} data-audio-track={idx} aria-pressed={idx === 0 ? 'true' : 'false'}>
+                {track.title}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="m-home-audio-bar"><span data-audio-progress></span></div>
+        <p class="m-home-audio-status" data-audio-status role="status"></p>
+      </div>
+    </div>
+
+    <div class="m-favorite-games">
+      <div class="m-game-cards">
+        {games.map((game, idx) => (
+          <a class="m-game-row-card" href={`/interests/?game=${game.id}#games`}>
+            <em class="m-game-idx">0{idx + 1}</em>
+            <img src={game.image} alt="" width="104" height="72" loading="lazy" />
+            <span>
+              <strong>{game.title}</strong>
+              <small>{game.genre}</small>
+            </span>
+            <Arrow direction="diagonal" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="m-cinema-strip" aria-label="喜欢的电影">
+    <div class="m-cinema-sprockets" aria-hidden="true"></div>
+    <div class="m-cinema-frames">
+      {favoriteFilms.map((film) => (
+        <a class="m-cinema-frame" href={`/interests/?film=${film.id}#cinema`} aria-label={`观看《${film.title}》`}>
+          <div class="m-cinema-thumb">
+            {film.id === 'reze' && (
+              <svg viewBox="0 0 160 88" aria-hidden="true">
+                <rect width="160" height="88" fill="#171923" />
+                <ellipse cx="44" cy="74" rx="28" ry="6" fill="#f4b556" opacity="0.35" />
+                <rect x="26" y="20" width="28" height="48" rx="1.5" fill="#f4b659" stroke="#262a38" stroke-width="1.5" />
+                <line x1="40" y1="20" x2="40" y2="68" stroke="#262a38" stroke-width="1.2" />
+                <circle cx="35" cy="40" r="3.5" fill="#1b1818" /><path d="M31 68 Q35 50 39 68 Z" fill="#1b1818" />
+                <circle cx="45" cy="42" r="3.2" fill="#1b1818" /><path d="M41 68 Q45 52 49 68 Z" fill="#1b1818" />
+                <circle cx="40" cy="51" r="1.8" fill="#fffaf0" />
+                <g stroke="#ee523d" stroke-width="1.4" stroke-linecap="round">
+                  <line x1="114" y1="14" x2="114" y2="42" /><line x1="100" y1="28" x2="128" y2="28" />
+                  <line x1="104" y1="18" x2="124" y2="38" /><line x1="124" y1="18" x2="104" y2="38" />
+                </g>
+                <circle cx="114" cy="28" r="3" fill="#fff6e6" />
+                <circle cx="136" cy="40" r="8" fill="none" stroke="#f5b857" stroke-width="1.1" stroke-dasharray="2 3" />
+                <line x1="74" y1="10" x2="68" y2="26" stroke="#cad8ef" stroke-width="0.8" opacity="0.4" />
+                <line x1="94" y1="42" x2="88" y2="58" stroke="#cad8ef" stroke-width="0.8" opacity="0.4" />
+              </svg>
+            )}
+            {film.id === 'yiyi' && (
+              <svg viewBox="0 0 160 88" aria-hidden="true">
+                <rect width="160" height="88" fill="#1a2421" />
+                <rect x="14" y="14" width="36" height="58" fill="#131b18" />
+                <rect x="18" y="20" width="10" height="7" fill="#ebaa4b" opacity="0.55" /><rect x="32" y="20" width="10" height="7" fill="#79a89a" opacity="0.45" />
+                <rect x="18" y="32" width="10" height="7" fill="#ebaa4b" opacity="0.35" /><rect x="32" y="44" width="10" height="7" fill="#ebaa4b" opacity="0.6" />
+                <circle cx="118" cy="58" r="8" fill="#ee523d" opacity="0.32" /><circle cx="132" cy="52" r="6" fill="#f5c26b" opacity="0.35" />
+                <path d="M60 88 C62 66, 98 66, 100 88 Z" fill="#101312" />
+                <circle cx="80" cy="48" r="13" fill="#101312" />
+                <path d="M40 18 H30 V28 M120 18 H130 V28 M40 70 H30 V60 M120 70 H130 V60" fill="none" stroke="#faf4e8" stroke-width="1.2" opacity="0.82" />
+                <circle cx="80" cy="46" r="7" fill="none" stroke="#faf4e8" stroke-width="0.9" stroke-dasharray="2 2" />
+              </svg>
+            )}
+            {film.id === 'godfather' && (
+              <svg viewBox="0 0 160 88" aria-hidden="true">
+                <rect width="160" height="88" fill="#120e0c" />
+                <polygon points="0,14 96,26 96,32 0,20" fill="#d98e38" opacity="0.26" />
+                <polygon points="0,30 96,42 96,48 0,36" fill="#d98e38" opacity="0.22" />
+                <polygon points="0,46 96,58 96,64 0,52" fill="#d98e38" opacity="0.18" />
+                <g transform="translate(48 20) rotate(-6)">
+                  <line x1="-22" y1="0" x2="22" y2="0" stroke="#f0e6d6" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="-16" y1="1" x2="-12" y2="44" stroke="#f0e6d6" stroke-width="0.7" opacity="0.65" />
+                  <line x1="0" y1="1" x2="4" y2="48" stroke="#f0e6d6" stroke-width="0.7" opacity="0.65" />
+                  <line x1="16" y1="1" x2="20" y2="44" stroke="#f0e6d6" stroke-width="0.7" opacity="0.65" />
+                </g>
+                <path d="M78 88 C82 62, 134 62, 138 88 Z" fill="#090706" stroke="#332720" stroke-width="1" />
+                <polygon points="100,62 116,62 108,84" fill="#f3ece0" />
+                <circle cx="108" cy="40" r="11" fill="#1a1411" /><path d="M100 33 Q108 28 116 33 Z" fill="#c9853b" opacity="0.6" />
+                <circle cx="93" cy="72" r="3.8" fill="#ee523d" />
+              </svg>
+            )}
+            {film.id === 'laconfidential' && (
+              <svg viewBox="0 0 160 88" aria-hidden="true">
+                <rect width="160" height="60" fill="#1c1d28" />
+                <rect y="52" width="160" height="8" fill="#d88a3c" opacity="0.45" />
+                <polygon points="44,60 22,0 48,0" fill="#f6cb72" opacity="0.24" />
+                <polygon points="112,60 96,0 124,0" fill="#faf2de" opacity="0.2" />
+                <path d="M0 60 Q45 48 90 56 T160 52 L160 88 L0 88 Z" fill="#11131a" />
+                <line x1="24" y1="60" x2="26" y2="30" stroke="#0b0c10" stroke-width="2.2" />
+                <circle cx="26" cy="30" r="7" fill="none" stroke="#0b0c10" stroke-width="2" stroke-dasharray="4 2" />
+                <rect x="44" y="64" width="52" height="18" rx="1.5" fill="#dfc496" />
+                <rect x="49" y="68" width="22" height="4" fill="#ce3c2b" />
+                <ellipse cx="86" cy="73" rx="4.2" ry="5.5" fill="#f0c155" />
+              </svg>
+            )}
+          </div>
+          <div class="m-cinema-caption">
+            <strong>《{film.title}》</strong>
+            <span>{film.year}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="m-cinema-sprockets" aria-hidden="true"></div>
+  </div>
+
+  <div class="m-favorites-bottom">
+    <a href="/interests/">去兴趣页逛逛 <span class="m-circle"><Arrow /></span></a>
+  </div>
 </section>
-<section class="m-offscreen m-scene" aria-labelledby="offscreen-title">
-  <div class="m-offscreen-left"><h2 class="m-display" id="offscreen-title">屏幕<br />之外</h2><p class="m-subtitle">屏幕之外，我喜欢打篮球、去徒步。</p><div class="m-offscreen-pair"><a href="/interests/#life"><figure><img src="/hobbies/sport1.jpg" alt="夜晚球场上的篮球队员" loading="lazy" /><figcaption>篮球</figcaption></figure></a><a href="/interests/#life"><figure><img src="/hobbies/hike4.jpg" alt="云雾笼罩的山林与湖水" loading="lazy" /><figcaption>山间</figcaption></figure></a></div><a class="m-link" href="/interests/#life">更多屏幕之外的记录 <Arrow /></a></div>
-  <a class="m-offscreen-coast" href="/interests/#life"><figure><img src="/hobbies/hike3.jpg" alt="海边的金色岩壁" loading="lazy" /><figcaption>徒步</figcaption></figure></a>
+
+<section class="m-offscreen m-scene" id="offscreen" aria-labelledby="offscreen-title" data-reveal>
+  <div class="m-offscreen-left">
+    <h2 class="m-display" id="offscreen-title">屏幕<br /><span>之外</span></h2>
+    <div class="m-offscreen-pair">
+      <button type="button" class="m-print-card" data-photo="0" aria-label="查看夜场篮球照片">
+        <figure>
+          <img src="/hobbies/sport1.jpg" alt="夜晚球场上的篮球队员" loading="lazy" />
+          <figcaption><strong>夜场篮球</strong></figcaption>
+        </figure>
+      </button>
+      <button type="button" class="m-print-card is-tilted" data-photo="1" aria-label="查看云雾山间照片">
+        <figure>
+          <img src="/hobbies/hike4.jpg" alt="云雾笼罩的山林与湖水" loading="lazy" />
+          <figcaption><strong>云雾山间</strong></figcaption>
+        </figure>
+      </button>
+    </div>
+    <a class="m-link" href="/interests/#life">更多记录 <Arrow /></a>
+  </div>
+
+  <button type="button" class="m-offscreen-coast m-print-card is-large" data-photo="2" aria-label="查看海岸徒步照片">
+    <figure>
+      <img src="/hobbies/hike3.jpg" alt="海边的金色岩壁" loading="lazy" />
+      <figcaption><strong>海岸徒步</strong></figcaption>
+    </figure>
+  </button>
 </section>
+
+<dialog class="m-lightbox" aria-label="生活照片查看器">
+  <div class="m-lightbox-head">
+    <span data-photo-caption>{photos[0].title}</span>
+    <button type="button" data-photo-close aria-label="关闭照片">关闭 <span aria-hidden="true">Esc</span></button>
+  </div>
+  <img data-photo-full src={photos[0].src} alt={photos[0].alt} />
+  <div class="m-lightbox-controls">
+    <button type="button" data-photo-prev aria-label="上一张照片"><Arrow direction="left" /></button>
+    <span data-photo-counter>1 / {photos.length}</span>
+    <button type="button" data-photo-next aria-label="下一张照片"><Arrow /></button>
+  </div>
+</dialog>
+
+<script>import '../../scripts/home-interactions';</script>
