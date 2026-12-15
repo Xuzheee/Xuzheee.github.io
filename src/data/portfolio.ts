@@ -65,8 +65,7 @@ export const projects: Project[] = [
     id: "netease-ai-workflow", title: "网易互娱：AI 策略运营", category: "ai-agent",
     badge: "AI 策略运营", role: "AI 策略运营", stack: "",
     period: facts.netease.period, hasCase: true, status: "实习项目",
-    description: "实习案例详情需申请访问。",
-    result: "详情需申请访问",
+    description: "在网易互娱担任 AI 策略运营实习生，参与探索 AI 在游戏运营场景中的应用。",
   },
   {
     id: "inky-paper", title: "Inky Paper：桌面专注与工作助手", category: "ai-agent",

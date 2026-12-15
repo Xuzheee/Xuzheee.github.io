@@ -72,6 +72,6 @@ export const footprintStops: FootprintStop[] = [
     photoAlt: '夜晚球场上篮球队员合影',
     pos: [-36, 34, 23.5],
     href: '/projects/netease-ai-workflow/',
-    linkLabel: '凭密码查看网易案例',
+    linkLabel: '查看网易案例简介',
   },
 ];

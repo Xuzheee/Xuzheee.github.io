@@ -38,6 +38,10 @@ for (const html of [home, about, overview, interests]) {
   assert(!html.includes('href="#"'), 'No placeholder links');
 }
 
+for (const html of [home, overview, about, cv]) {
+  assert(!/凭密码|输入访问密码|需申请访问|解锁案例/.test(html), 'Access instructions belong on the case page');
+}
+
 const originalProjects = ['hv-deep-research', 'seven-angry-man', 'inky-app', 'cookie-cats', 'steam-analytics', 'xiamen-12345', 'urai-lab', 'rural-governance', 'irrigation-research', 'anti-emo'];
 const overviewIds = ids(overview);
 for (const id of originalProjects) assert(overviewIds.includes(id), `Original project missing: ${id}`);
@@ -62,6 +66,7 @@ for (const id of featured) {
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
   const actual = [...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => plain(match[1]));
   if (id === 'netease-ai-workflow') {
+    assert(plain(main).includes('参与探索 AI 在游戏运营场景中的应用'), 'Public case summary must be visible before access');
     if (process.env.MORI_STATIC_PAGES === '1') {
       assert(html.includes('data-case-contact') && !html.includes('type="password"'), 'Public case must show the contact option');
     } else {

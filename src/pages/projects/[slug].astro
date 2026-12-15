@@ -55,7 +55,7 @@ const [name, subject] = project.title.split('：');
     <header class="m-case-header">
       <div data-case-heading>
         <h1 class="m-case-title" style={`view-transition-name:case-title-${project.id}`}>{name}{subject && <><span class="m-case-colon">：</span><span class="m-case-subject">{subject}</span></>}</h1>
-        {!locked && <p class="m-case-lead">{lead}</p>}
+        <p class="m-case-lead">{lead}</p>
       </div>
 
       <div class="m-case-overview-grid">

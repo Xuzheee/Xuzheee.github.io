@@ -5,6 +5,7 @@ import HomeSkills from './HomeSkills.astro';
 import Town from './Town.astro';
 import { getEntry } from 'astro:content';
 import { albums, favoriteFilms, games, photos, recordTracks } from '../../data/mori';
+import { getProject } from '../../data/portfolio';
 import createSlug from '../../lib/createSlug';
 import { formatPostDate } from '../../lib/writing';
 
@@ -55,11 +56,11 @@ const essay = await getEntry('blog', 'vibe-coding');
 
   <div class="m-home-work-side">
     <article data-project-id="netease-ai-workflow">
-      <a href="/projects/netease-ai-workflow/" aria-label="凭密码查看网易实习案例">
+      <a href="/projects/netease-ai-workflow/" aria-label="查看网易实习案例简介">
         <ProjectArtwork projectId="netease-ai-workflow" transitionName="case-artwork-netease-ai-workflow" />
       </a>
       <h3 style="view-transition-name:case-title-netease-ai-workflow">网易互娱</h3>
-      <p>AI 策略运营实习 · 凭密码查看</p>
+      <p>{getProject('netease-ai-workflow').description}</p>
     </article>
 
     <article data-project-id="seven-angry-man">

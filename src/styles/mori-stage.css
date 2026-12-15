@@ -23,7 +23,7 @@ html[data-reveal="mask"][data-c6-intro] {
 
   & .m-c8-hero :is(.m-c8-seam-reticle, .m-c8-reticle, .m-c8-ghost,
     .m-c8-stage-top, .m-c8-stage-foot, .m-c8-stage-ornaments, .m-c8-lead,
-    .m-c8-motto, .m-c8-seam-svg, .m-c8-stage-grain, .m-c8-channel-flash) {
+    .m-c8-seam-svg, .m-c8-stage-grain, .m-c8-channel-flash) {
     display: none !important;
   }
 

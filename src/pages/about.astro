@@ -3,7 +3,7 @@ import MoriLayout from '../layouts/MoriLayout.astro';
 import Arrow from '../components/mori/Arrow.astro';
 import Lanyard from '../components/mori/Lanyard.astro';
 import FootprintsAtlas from '../components/mori/FootprintsAtlas.astro';
-import { facts } from '../data/portfolio';
+import { facts, getProject } from '../data/portfolio';
 import '../styles/mori-about.css';
 ---
 <MoriLayout title="关于我 · Mori" active="about" pageClass="m-about-page">
@@ -34,7 +34,8 @@ import '../styles/mori-about.css';
       <div class="m-practice-meta"><p>实习经历</p><span>{facts.netease.period}</span></div>
       <div class="m-practice-copy">
         <h3 id="netease-title">网易互娱</h3><h4>AI 策略运营</h4>
-        <a class="m-button" href="/projects/netease-ai-workflow/">凭密码查看实习案例 <Arrow /></a>
+        <p>{getProject('netease-ai-workflow').description}</p>
+        <a class="m-button" href="/projects/netease-ai-workflow/">查看案例简介 <Arrow /></a>
       </div>
     </article>
     <article class="m-practice-entry" aria-labelledby="urai-title">

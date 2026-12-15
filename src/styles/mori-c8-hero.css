@@ -446,11 +446,17 @@ html[data-c6-intro="ready"] .m-c8-menu {
 /* ==========================================================================
    2. Bottom-Left Harmonized Archival Date Tab + Motto (Zero Header Collision!)
    ========================================================================== */
-.m-c8-hero .m-c8-bottom-left {
+.m-c8-intro-details {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+html[data-c6-intro="cold"] .m-c8-intro-details {
+  visibility: hidden;
+}
+.m-c8-hero .m-c8-bottom-left {
   bottom: 20px;
 }
 
@@ -501,12 +507,12 @@ html[data-theme="dark"] .m-c8-date-phase {
 }
 
 .m-c8-hero .m-c8-motto {
+  margin: 0;
   font-family: Switzer, sans-serif;
-  color: var(--c8-muted);
-}
-@media (min-width: 681px) {
-  .m-c8-hero .m-c8-bottom-left { max-width: 45vw; }
-  .m-c8-hero .m-c8-motto { flex-shrink: 0; }
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--c8-ink);
 }
 
 /* Tactile Archival Replay Hangar Button (Harmonized with Date Tag) */
@@ -514,14 +520,14 @@ html[data-theme="dark"] .m-c8-date-phase {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 26px;
-  padding: 0 10px;
+  min-height: 34px;
+  padding: 0 12px;
   border-radius: 6px;
   background: var(--c8-panel);
   border: 1px solid rgb(41 40 37 / 16%);
   color: var(--c8-ink);
   font-family: Switzer, var(--c4-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .1em;
   cursor: pointer;
@@ -1579,7 +1585,6 @@ html[data-c6-intro="warm"] .m-c8-cmd {
 
   .m-c8-hero .m-c8-bottom-left {
     margin: 18px 0 20px;
-    gap: 8px 14px;
   }
 
   .m-c8-seam-svg,
