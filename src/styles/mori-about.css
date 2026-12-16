@@ -223,27 +223,14 @@
 .m-about-page .m-biography p+p { margin-top: .85em; }
 .m-about-page .m-about-education { border-top: 2px solid var(--ch-ink); }
 .m-about-page .m-about-education h2 { color: var(--ch-signal); }
-.m-about-page :is(.m-about-footprints,.m-about-practice) > h2 {
+.m-about-page .m-about-practice > h2 {
   font-size: clamp(35px,4.3vw,62px);
   width: fit-content;
   color: var(--ch-ink);
   letter-spacing: -.035em;
   transform: skewX(-6deg) rotate(-1.5deg);
 }
-.m-about-page :is(.m-about-footprints,.m-about-practice) > h2 span { color: var(--ch-red); }
-.m-about-page .m-atlas-tab {
-  border: none;
-  border-radius: 0;
-  padding: 11px clamp(14px,1.75vw,24px);
-  background: var(--ch-stock);
-  clip-path: polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
-}
-.m-about-page .m-atlas-tab:is(:focus-visible,:hover) { background: var(--ch-ink); }
-.m-about-page .m-atlas-tab:is(:focus-visible,:hover) :is(strong,small) { color: var(--ch-paper); }
-.m-about-page .m-atlas-tab.is-active { background: var(--ch-action); transform: rotate(-1.5deg); }
-.m-about-page .m-atlas-tab.is-active :is(strong,small) { color: var(--ch-on-red); }
-.m-about-page .m-atlas-card { border-radius: 0; clip-path: var(--ch-cut); box-shadow: none; }
-.m-about-page .m-atlas-photo { border-radius: 0; }
+.m-about-page .m-about-practice > h2 span { color: var(--ch-red); }
 .m-about-page .m-practice-meta p { color: var(--ch-signal); }
 .m-about-page .m-practice-workflow { border-radius: 0; clip-path: var(--ch-cut); }
 .m-about-page .m-practice-steps .is-accent {
@@ -275,5 +262,4 @@
 @media(max-width:600px) {
   .m-about-page .m-about-greeting { font-size: min(10.6vw,46px); }
   .m-about-page .m-biography br { display: none; }
-  .m-about-page .m-atlas-tab { padding-inline:13px; font-size: 13px; gap: 3px; }
 }

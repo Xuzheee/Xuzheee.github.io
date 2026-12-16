@@ -1,61 +1,91 @@
 ---
-import Arrow from './Arrow.astro';
 import { footprintStops } from '../../data/footprints';
 import '../../styles/mori-footprints.css';
-
-const initial = footprintStops[0]; // Start at Origin: Xiamen
 ---
-<div class="m-atlas m-studio-frame" data-footprints-atlas tabindex="0" role="region" aria-label="城市与山海足迹沙盘，可使用左右方向键或点击地标切换">
-  <div class="m-atlas-tabs" role="tablist" aria-label="足迹站点">
-    {footprintStops.map((stop, idx) => (
-      <button
-        type="button"
-        role="tab"
-        class:list={['m-atlas-tab', { 'is-active': idx === 0, 'is-origin': stop.id === 'xiamen' }]}
-        data-stop-idx={idx}
-        aria-selected={idx === 0 ? 'true' : 'false'}
-      >
-        <small>{stop.tag}</small>
-        <strong>{stop.city}</strong>
-      </button>
-    ))}
-  </div>
-
-  <div class="m-atlas-body">
-    <div class="m-atlas-stage-wrap" data-atlas-tilt-zone>
-      <div class="m-atlas-svg" data-atlas-svg></div>
+<section class="m-about-footprints" id="footprints" aria-labelledby="footprints-title">
+  <div class="m-fp-head">
+    <h2 class="m-fp-title" id="footprints-title" lang="en">Journey</h2>
+    <div class="m-fp-sub" lang="en">
+      <span>scroll to trace</span>
+      <button type="button" class="m-jr-notes" aria-pressed="false" aria-controls="jrList">All notes</button>
     </div>
-
-    <article class="m-atlas-card" data-atlas-card aria-live="polite">
-      <figure class="m-atlas-photo">
-        <img data-atlas-img src={initial.photo} alt={initial.photoAlt} loading="lazy" />
-        <span class="m-atlas-coords" data-atlas-coords>{initial.coords}</span>
-      </figure>
-
-      <div class="m-atlas-info">
-        <div class="m-atlas-meta">
-          <span class="m-atlas-city" data-atlas-city>{initial.city}</span>
-          <time data-atlas-period>{initial.period}</time>
-        </div>
-
-        <h3 data-atlas-title>{initial.title}</h3>
-        <p data-atlas-summary>{initial.summary}</p>
-
-        <div class="m-atlas-foot">
-          <span class="m-atlas-distance" data-atlas-distance>{initial.distanceNote}</span>
-
-          <a
-            class="m-link m-atlas-link"
-            data-atlas-link
-            href={initial.href ?? '#experience'}
-            hidden={!initial.href}
-          >
-            <span data-atlas-link-label>{initial.linkLabel ?? '查看详情'}</span>
-            <Arrow direction="diagonal" />
-          </a>
-        </div>
-      </div>
-    </article>
   </div>
-</div>
+
+  <div class="m-jr-frame">
+    <span class="m-corner-tl" aria-hidden="true"></span>
+    <span class="m-corner-br" aria-hidden="true"></span>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+      <defs>
+        <filter id="mori-pen-rough" x="-20%" y="-4%" width="140%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.042 0.022" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="mori-pen-fine" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="11" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <nav class="m-jr-tabs" aria-label="跳转到城市">
+      {footprintStops.map((stop, i) => (
+        <button type="button" class:list={['m-jr-tab', { 'is-origin': i === 0 }]}
+          aria-controls={`stop-${stop.id}`}>
+          <small>{stop.tag}</small>
+          <strong>{stop.place}</strong>
+        </button>
+      ))}
+    </nav>
+
+    <div class="m-jr" lang="en">
+      <div class="m-jr-line-guide" aria-hidden="true">
+        <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
+          <path d="M20 0 C 34 60, 6 120, 20 180 S 34 300, 20 360 S 6 480, 20 540 S 34 660, 20 720 S 6 840, 20 900 S 26 970, 20 1000" vector-effect="non-scaling-stroke" />
+        </svg>
+      </div>
+      <div class="m-jr-line-drawn" aria-hidden="true">
+        <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
+          <path class="pen-main" d="M20 0 C 34 60, 6 120, 20 180 S 34 300, 20 360 S 6 480, 20 540 S 34 660, 20 720 S 6 840, 20 900 S 26 970, 20 1000" vector-effect="non-scaling-stroke" />
+          <path class="pen-bleed" d="M21.2 0 C 35.5 62, 5.2 118, 19.2 180 S 35.2 302, 20.8 360 S 5.2 478, 19.2 540 S 35.4 662, 20.6 720 S 5.5 842, 19.4 900 S 26.8 970, 20.4 1000" vector-effect="non-scaling-stroke" />
+        </svg>
+      </div>
+
+      <ol class="m-jr-list" id="jrList" role="list">
+        {footprintStops.map((stop, i) => (
+          <li class:list={['m-jr-item', { 'm-jr-item--r': i % 2 === 1 }]}>
+            {stop.whyLabel && (
+              <div class="m-jr-move">
+                <button type="button" class="m-jr-why" aria-expanded="false"
+                  aria-controls={`why-${stop.id}`}>{stop.whyLabel}</button>
+                <p class="m-jr-bubble" id={`why-${stop.id}`} role="note">{stop.whyText}</p>
+              </div>
+            )}
+            <div class="m-jr-stop" id={`stop-${stop.id}`} tabindex="-1" style={{ '--city-aura': stop.aura }}>
+              <span class="m-jr-dot" aria-hidden="true"></span>
+              <figure class="m-jr-art-wrap">
+                <img class="m-jr-art" src={`/mori/journey/${stop.id}.webp`}
+                  width={stop.width} height={stop.height} alt={stop.alt} loading="lazy" />
+              </figure>
+              <div class="m-jr-text">
+                <span class="m-jr-n">{stop.roman}</span>
+                <h3 class="m-jr-place">{stop.place}<span lang="zh-CN" class="m-jr-cn">{stop.cn}</span></h3>
+                <p class="m-jr-what">{stop.what}</p>
+                {stop.href && <a class="m-jr-link" href={stop.href}>{stop.linkLabel} ↗</a>}
+              </div>
+            </div>
+          </li>
+        ))}
+        <li class="m-jr-end">
+          <svg class="m-jr-curl" viewBox="0 0 160 150" aria-hidden="true">
+            <path pathLength="1" d="M80 0 C 80 26, 66 40, 70 60 C 74 84, 112 86, 112 62 C 112 42, 86 40, 84 58 C 82 76, 96 96, 80 112 C 72 120, 76 128, 80 132" />
+            <circle class="m-jr-curl-dot" cx="80" cy="134" r="9" />
+          </svg>
+          <p class="m-jr-end-text">
+            <span class="m-jr-end-now">still being drawn</span>
+          </p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
 <script>import '../../scripts/footprints-atlas';</script>

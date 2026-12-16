@@ -40,7 +40,7 @@ html.m-theme-anim .m-case-toc,
 html.m-theme-anim .m-projector-card,
 html.m-theme-anim .m-reel-pill,
 html.m-theme-anim .m-gacha-slip,
-html.m-theme-anim .m-atlas-card {
+html.m-theme-anim .m-jr-frame {
   transition:
     background-color 360ms cubic-bezier(.22, 1, .36, 1),
     background 360ms cubic-bezier(.22, 1, .36, 1),

@@ -150,7 +150,7 @@ if (header) {
     } else if (document.querySelector('.m-about-page')) {
       add('.m-about', '个人档案');
       add('.m-about-education', '教育经历');
-      add('#footprints', '足迹与山海');
+      add('#footprints', 'Journey');
       add('#experience', '实习与实践');
     } else if (document.querySelector('#featured')) {
       add('#featured', '重点案例');

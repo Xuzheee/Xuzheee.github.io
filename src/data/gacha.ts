@@ -114,7 +114,7 @@ export const gachaItems: GachaItem[] = [
     body: '在厦门海边长大的人习惯拿海平线当参照系。后来无论北上求学做田野，还是回到南方搭模型，卡壳时出门吹吹海风、走段山路，缠绕的问题往往就松开了。',
     source: '厦门 · 北京 · 深圳山海笔记',
     href: '/about/#footprints',
-    linkLabel: '去山海沙盘看看',
+    linkLabel: '查看 Journey',
   },
   {
     id: 'first-step',
