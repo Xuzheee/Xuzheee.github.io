@@ -68,9 +68,16 @@ const commands = [
       const chapter = !forceIntro && location.hash && location.hash !== '#top';
       root.dataset.c6Intro = reduced ? 'skip' : chapter ? 'ready' : seen ? 'warm' : 'cold';
       if (root.dataset.c6Intro === 'cold') {
-        window.setTimeout(() => {
+        // The startup fallback must never dismiss a later HANGAR replay.
+        const fallback = window.setTimeout(() => {
           if (root.dataset.c6Intro === 'cold') root.dataset.c6Intro = 'ready';
         }, 7200);
+        const startup = new MutationObserver(() => {
+          if (root.dataset.c6Intro === 'cold') return;
+          window.clearTimeout(fallback);
+          startup.disconnect();
+        });
+        startup.observe(root, { attributeFilter: ['data-c6-intro'] });
       }
     } catch {
       document.documentElement.dataset.c6Intro = 'ready';
