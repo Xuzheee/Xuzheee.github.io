@@ -14,7 +14,10 @@ const staticPages = process.env.MORI_STATIC_PAGES === '1';
     <span>{period}</span>
   </div>
   {staticPages ? (
-    <p data-case-contact>如需了解案例详情，请<a href="#contact">联系 Mori</a>。</p>
+    <div data-case-contact>
+      <p>想了解更多项目细节？</p>
+      <a class="m-case-ext-btn is-primary" href="#contact">联系 Mori <Arrow /></a>
+    </div>
   ) : (
     <form data-case-access method="post" action="/api/case-access" autocomplete="off">
       <label for="case-password">输入访问密码</label>
@@ -30,9 +33,9 @@ const staticPages = process.env.MORI_STATIC_PAGES === '1';
 <style>
   .m-case-gate { width: 100%; padding: clamp(4px,1.1vw,20px); margin: auto; }
   .m-case-gate .m-case-badge { display: inline-flex; align-items: center; gap: 6px; }
-  .m-case-gate [data-case-contact] { margin-top: 24px; }
-  .m-case-gate [data-case-contact] a { text-decoration: underline; }
-  .m-case-gate label { display: block; margin: 26px 0 14px; font-size: clamp(23px,2vw,30px); font-weight: 800; line-height: 1.25; }
+  .m-case-gate label, .m-case-gate [data-case-contact] p {
+    display: block; margin: 26px 0 14px; font-size: clamp(23px,2vw,30px); font-weight: 800; line-height: 1.25;
+  }
   .m-case-gate input {
     box-sizing: border-box; border-radius: 0; border: 1px solid var(--ch-rule);
     font-size: 22px; letter-spacing: .32em; background: var(--ch-stock);
@@ -40,7 +43,7 @@ const staticPages = process.env.MORI_STATIC_PAGES === '1';
   }
   .m-case-gate input::placeholder { font-size: 16px; letter-spacing: .04em; color: var(--ch-muted); }
   .m-case-gate input:focus { outline: 2px solid var(--ch-signal); outline-offset: 2px; }
-  .m-case-gate button { width: 100%; justify-content: center; margin-top: 14px; min-height: 50px; font-size: 17px; cursor: pointer; }
+  .m-case-gate .m-case-ext-btn { width: 100%; justify-content: center; margin-top: 14px; min-height: 50px; font-size: 17px; cursor: pointer; }
   .m-case-gate button:disabled { opacity: .6; cursor: wait; }
   .m-case-gate #case-status { color: var(--ch-signal); font-size: 14px; min-height: 1.5em; margin-top: 8px; }
 </style>

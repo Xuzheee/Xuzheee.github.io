@@ -298,14 +298,6 @@ const commands = [
         <p class="m-c4-lead m-c8-lead">喜欢游戏、电影和音乐，也爱动手做点东西。</p>
       </div>
 
-      <div class="m-c8-intro-details">
-        <p class="m-c8-motto" lang="en">A little logic. A little chaos.</p>
-        <button class="m-c8-rehangar" type="button" data-c6-rehangar aria-label="HANGAR，重播机甲组装开场动画">
-          <i aria-hidden="true"></i>
-          <span>HANGAR</span>
-        </button>
-      </div>
-
       <nav class="m-c8-menu" aria-label="探索目录" data-c8-menu>
         {commands.map((cmd, idx) => (
           <a
@@ -362,13 +354,18 @@ const commands = [
       </nav>
     </div>
 
-    <!-- Bottom-left date tab -->
-    <div class="m-c4-bottom-left m-c8-bottom-left">
+    <!-- Keep the replay control and motto with the date, below the menu. -->
+    <div class="m-c4-bottom-left m-c8-bottom-left m-c8-intro-details">
       <div class="m-c8-date-tag" aria-hidden="true" lang="en">
         <strong data-c8-date>--/--</strong>
         <em data-c8-day>---</em>
         <span class="m-c8-date-phase" data-c8-phase>DAYTIME</span>
       </div>
+      <button class="m-c8-rehangar" type="button" data-c6-rehangar aria-label="HANGAR，重播机甲组装开场动画">
+        <i aria-hidden="true"></i>
+        <span>HANGAR</span>
+      </button>
+      <p class="m-c8-motto" lang="en">A little logic. A little chaos.</p>
     </div>
 
     <!-- Right Paper-Cut Vermilion Stage + Precision SVG Ruler Seam & Floating Archival Dock -->
