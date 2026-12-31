@@ -213,7 +213,7 @@ export function buildGardenAndStreet(
   const water = new THREE.Mesh(
     waterGeo,
     new THREE.MeshPhongMaterial({
-      color: 0x2c6078,
+      color: 0x29bfca,
       specular: 0x9fe0f2,
       shininess: 82,
       transparent: true,
@@ -222,11 +222,32 @@ export function buildGardenAndStreet(
   );
   water.receiveShadow = true;
   scene.add(water);
+
+  // Short highlights on the two reaches of the canal, below the lily pads.
+  const shimmer = rnd(912);
+  const glints: number[] = [];
+  for (let i = 0; i < 41; i++) {
+    const x = (i % 2 ? -5.72 : .32) + 3.15 * shimmer();
+    const z = 5.51 + shimmer() * 2.07;
+    const w = .07 + .29 * shimmer();
+    glints.push(x,.438,z, x+w,.438,z-.025);
+    if (i%4 === 0) glints.push(x+.06,.438,z+.08, x+w*.8,.438,z+.075);
+  }
+  const glintGeo = new THREE.BufferGeometry();
+  glintGeo.setAttribute('position', new THREE.Float32BufferAttribute(glints, 3));
+  const glintMat = new THREE.LineBasicMaterial({ color: 0xfff5c8, transparent: true, depthWrite: false });
+  const gleam = new THREE.LineSegments(glintGeo, glintMat);
+  gleam.renderOrder = 1;
+  scene.add(gleam);
+  anims.push((t, _dt, night) => {
+    glintMat.opacity = (.74 + .17 * Math.sin(t*1.6)) * (1 - .68 * night);
+    gleam.position.x = .058 * Math.sin(t * .8);
+  });
   const wBase = Float32Array.from(waterGeo.attributes.position.array as ArrayLike<number>);
 
   // Preserved Lotus Pads + Bioluminescent Lotus Flowers (荷叶 + 夜光荷花)
   const padMat = new THREE.MeshStandardMaterial({
-    color: 0x6f9450,
+    color: 0xb8d454,
     roughness: 0.76,
     side: THREE.DoubleSide,
   });
@@ -392,6 +413,12 @@ export function buildGardenAndStreet(
   // =========================================================================
   // 3. Classical Chinese Garden Flora: Maples, Flowers, Bamboo & Taihu Rocks
   // =========================================================================
+
+  // Reuse one tuft mesh for all the small breaks in each treetop silhouette.
+  const sprig = rnd(357);
+  const leaves = new THREE.IcosahedronGeometry(1, 0);
+  const leafMat = new THREE.MeshStandardMaterial({ roughness: .9, flatShading: true });
+  const twig = new THREE.Object3D();
   const maples: THREE.Vector3[] = [];
   const tree = (x: number, y: number, z: number, s = 1, kind: 'leaf' | 'maple' = 'leaf') => {
     const g = new THREE.Group();
@@ -404,13 +431,31 @@ export function buildGardenAndStreet(
     g.add(tr);
     const mats = M[kind];
     const n = kind === 'maple' ? 7 : 5;
+
+    const tufts = new THREE.InstancedMesh(leaves, leafMat, n * 24);
+    g.add(tufts);
     for (let i = 0; i < n; i++) {
       const r = (kind === 'maple' ? 0.42 : 0.4) + R() * 0.22;
-      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mats[i % mats.length]);
+      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mats[i % mats.length]);
       const a = R() * Math.PI * 2;
       const d = i === 0 ? 0 : 0.25 + R() * 0.3;
       b.position.set(Math.cos(a) * d, 1.15 + R() * 0.55 + (i === 0 ? 0.25 : 0), Math.sin(a) * d);
       b.rotation.set(R() * 3, R() * 3, R() * 3);
+      b.scale.setScalar(.84);
+      for (let j = 0; j < 24; j++) {
+        const u = sprig() * 1.94 - .94;
+        const v = j * 2.39996;
+        const span = Math.sqrt(1 - u*u);
+        twig.position.set(span*Math.cos(v), u, span*Math.sin(v))
+          .multiplyScalar(r * (.77 + sprig() * .21)).add(b.position);
+        const size = (.135 + sprig() * .24) * r;
+        twig.scale.set(size, size*.88, size*.97);
+        twig.rotation.set(sprig()*2, v, u);
+        twig.updateMatrix();
+        const tint = mats[(i + (sprig() > .7 ? 1 : 0)) % mats.length].color.clone();
+        tufts.setColorAt(i*24+j, tint.multiplyScalar(1.07 + u*.27));
+        tufts.setMatrixAt(i*24+j, twig.matrix);
+      }
       b.castShadow = true;
       g.add(b);
     }
@@ -1121,7 +1166,7 @@ export function buildGardenAndStreet(
 
   // Front Silkpunk Cyber Avenue & Chinese Fretwork Charger Bay (坊市前街与快充车位，供大黄蜂停靠兜风)
   const roadTex = canvasTex(1024, 160, (g, w, h) => {
-    g.fillStyle = '#2d3037';
+    g.fillStyle = '#766574';
     g.fillRect(0, 0, w, h);
     const r = rnd(31);
     for (let i = 0; i < 2600; i++) {

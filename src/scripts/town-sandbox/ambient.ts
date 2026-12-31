@@ -12,7 +12,7 @@ export function addAmbientLife(
   const tower = buildings.about;
   const bell = new THREE.Group();
   bell.position.set(tower.x1 - 0.16, tower.y + tower.h, tower.z1 + 0.18);
-  scene.add(bell);
+  tower.root.add(bell);
 
   const hanger = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.19, 6), M.bronzeDark);
   hanger.position.y = -0.095;
@@ -65,9 +65,6 @@ export function addAmbientLife(
     return { mesh, material, x };
   });
 
-  // Reuse the front window texture materials owned by each building.
-  const windows = [buildings.home.windowMat, buildings.about.windowMat, buildings.blog.windowMat];
-
   anims.push((t, _dt, nightK) => {
     const breeze = Math.sin(t * 0.21) ** 6;
     bell.rotation.x = Math.sin(t * 2.3) * (0.02 + 0.11 * breeze);
@@ -82,12 +79,6 @@ export function addAmbientLife(
       material.opacity = (0.25 + 0.18 * nightK) * strength;
       mesh.position.x = x + phase * 0.3;
       mesh.scale.x = 0.85 + 0.55 * strength;
-    });
-
-    windows.forEach((material, index) => {
-      const wave = (1 + Math.cos(t * 0.18 + index * 2.09)) * 0.5;
-      const brightness = 1 + wave ** 5 * (0.035 + nightK * 0.12);
-      material.color.setRGB(brightness, 1 + (brightness - 1) * 0.56, 1);
     });
   });
 }

@@ -42,7 +42,7 @@ export function createTownMaterials() {
       }
       // Subtle staggered courtyard stone coursing
       g.strokeStyle = seam;
-      g.lineWidth = 2.4;
+      g.lineWidth = 3.8;
       g.strokeRect(1, 1, w - 2, h - 2);
       g.beginPath();
       g.moveTo(0, h / 2);
@@ -52,15 +52,15 @@ export function createTownMaterials() {
       g.stroke();
     });
 
-  const tileTex = makeStoneCanvas('#d6cfc3', 'rgba(72,66,58,.15)', '65,60,54', 3);
+  const tileTex = makeStoneCanvas('#ffeacc', 'rgba(137,81,68,.52)', '65,60,54', 3);
   tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping;
 
-  const paveTex = makeStoneCanvas('#aba59c', 'rgba(42,40,38,.26)', '36,38,42', 19);
+  const paveTex = makeStoneCanvas('#ebc09a', 'rgba(42,40,38,.26)', '36,38,42', 19);
   paveTex.wrapS = paveTex.wrapT = THREE.RepeatWrapping;
 
   // 2. Huizhou Plaster × Mecha Ceramic Armor Panel Seam Texture
   const wallTex = canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#efe9df';
+    g.fillStyle = '#ffefd5';
     g.fillRect(0, 0, w, h);
     const r = rnd(11);
     for (let i = 0; i < 1400; i++) {
@@ -112,18 +112,18 @@ export function createTownMaterials() {
   });
   hazardTex.wrapS = hazardTex.wrapT = THREE.RepeatWrapping;
 
-  // 3. Dark Clay Chinese Roof Tile (Daiwa 黛瓦筒瓦垄纹)
+  // 3. Glazed Roof Tile (Daiwa 黛瓦筒瓦垄纹)
   const roofTileTex = canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#32363e';
+    g.fillStyle = '#4cc3c6';
     g.fillRect(0, 0, w, h);
-    const cols = 16;
+    const cols = 9;
     const cw = w / cols;
     for (let i = 0; i < cols; i++) {
       const x = i * cw;
       const grad = g.createLinearGradient(x, 0, x + cw, 0);
-      grad.addColorStop(0, 'rgba(18,20,25,.55)');
-      grad.addColorStop(0.42, 'rgba(92,102,116,.28)');
-      grad.addColorStop(1, 'rgba(16,18,22,.6)');
+      grad.addColorStop(0, 'rgba(32,24,46,.50)');
+      grad.addColorStop(0.42, 'rgba(237,255,225,.35)');
+      grad.addColorStop(1, 'rgba(47,26,45,.55)');
       g.fillStyle = grad;
       g.fillRect(x, 0, cw, h);
     }
@@ -143,7 +143,7 @@ export function createTownMaterials() {
     g.fillStyle = '#9c5e35';
     g.fillRect(0, 0, w, h);
     for (let i = 0; i < 4; i++) {
-      g.fillStyle = i % 2 ? '#8c522c' : '#a7683d';
+      g.fillStyle = i % 2 ? '#ba7550' : '#df9662';
       g.fillRect(0, i * 16, w, 15);
       g.fillStyle = 'rgba(48,24,10,.36)';
       g.fillRect(0, i * 16 + 15, w, 1.5);
@@ -162,7 +162,7 @@ export function createTownMaterials() {
 
   // 5. Lush Garden Lawn Texture
   const grassTex = canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#829965';
+    g.fillStyle = '#bdc775';
     g.fillRect(0, 0, w, h);
     const r = rnd(21);
     for (let i = 0; i < 2400; i++) {
@@ -174,7 +174,7 @@ export function createTownMaterials() {
 
   // 6. Silkpunk Solar Glaze Tile Texture
   const solarTex = canvasTex(128, 128, (g, w, h) => {
-    g.fillStyle = '#1b2d3e';
+    g.fillStyle = '#2d5f78';
     g.fillRect(0, 0, w, h);
     g.strokeStyle = '#4f889e';
     g.lineWidth = 2.5;
@@ -219,16 +219,16 @@ export function createTownMaterials() {
 
   const M = {
     wall: new THREE.MeshStandardMaterial({ color: 0xffffff, map: wallTex, roughness: 0.9 }),
-    side: new THREE.MeshStandardMaterial({ color: 0x9c968d, roughness: 0.92 }),
-    stoneDark: new THREE.MeshStandardMaterial({ color: 0x56585d, roughness: 0.85, metalness: 0.1 }),
-    base: new THREE.MeshStandardMaterial({ color: 0x24262b, roughness: 0.72, metalness: 0.32 }),
-    bronze: new THREE.MeshStandardMaterial({ color: 0x8d6b43, roughness: 0.38, metalness: 0.72 }),
-    bronzeDark: new THREE.MeshStandardMaterial({ color: 0x45382b, roughness: 0.48, metalness: 0.58 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x2c2e33, roughness: 0.58, metalness: 0.24 }),
-    roof: new THREE.MeshStandardMaterial({ color: 0xffffff, map: roofTileTex, roughness: 0.72, metalness: 0.12 }),
-    roofDark: new THREE.MeshStandardMaterial({ color: 0x2d3138, roughness: 0.62, metalness: 0.22 }),
-    red: new THREE.MeshStandardMaterial({ color: 0xc83223, roughness: 0.5, metalness: 0.08 }),
-    lacquerRed: new THREE.MeshStandardMaterial({ color: 0xa82419, roughness: 0.38, metalness: 0.15 }),
+    side: new THREE.MeshStandardMaterial({ color: 0xf0d1bc, roughness: 0.92 }),
+    stoneDark: new THREE.MeshStandardMaterial({ color: 0xbf958c, roughness: 0.85, metalness: 0.025 }),
+    base: new THREE.MeshStandardMaterial({ color: 0x3b9995, roughness: 0.72, metalness: 0.025 }),
+    bronze: new THREE.MeshStandardMaterial({ color: 0xf5b86b, roughness: 0.38, metalness: 0.025 }),
+    bronzeDark: new THREE.MeshStandardMaterial({ color: 0x98514c, roughness: 0.48, metalness: 0.025 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x554052, roughness: 0.58, metalness: 0.025 }),
+    roof: new THREE.MeshStandardMaterial({ color: 0xffffff, map: roofTileTex, roughness: 0.72, metalness: 0.025 }),
+    roofDark: new THREE.MeshStandardMaterial({ color: 0x347579, roughness: 0.62, metalness: 0.025 }),
+    red: new THREE.MeshStandardMaterial({ color: 0xff6143, roughness: 0.5, metalness: 0.025 }),
+    lacquerRed: new THREE.MeshStandardMaterial({ color: 0xed4b31, roughness: 0.38, metalness: 0.025 }),
     wood: new THREE.MeshStandardMaterial({ color: 0xffffff, map: woodTex, roughness: 0.74 }),
     white: new THREE.MeshStandardMaterial({ color: 0xf3eee5, roughness: 0.78 }),
     silk: new THREE.MeshStandardMaterial({
@@ -241,37 +241,37 @@ export function createTownMaterials() {
     glass: new THREE.MeshStandardMaterial({
       color: 0xbfe6ec,
       roughness: 0.12,
-      metalness: 0.15,
+      metalness: 0.025,
       transparent: true,
       opacity: 0.34,
     }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x4b5058, roughness: 0.44, metalness: 0.52 }),
-    mechaRed: new THREE.MeshStandardMaterial({ color: 0xd93524, roughness: 0.34, metalness: 0.28 }),
-    mechaIvory: new THREE.MeshStandardMaterial({ color: 0xf5efe4, roughness: 0.42, metalness: 0.16 }),
-    mechaFrame: new THREE.MeshStandardMaterial({ color: 0x22252c, roughness: 0.46, metalness: 0.58 }),
-    hazard: new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.5, metalness: 0.22 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0x776779, roughness: 0.44, metalness: 0.025 }),
+    mechaRed: new THREE.MeshStandardMaterial({ color: 0xd93524, roughness: 0.34, metalness: 0.025 }),
+    mechaIvory: new THREE.MeshStandardMaterial({ color: 0xf5efe4, roughness: 0.42, metalness: 0.025 }),
+    mechaFrame: new THREE.MeshStandardMaterial({ color: 0x434354, roughness: 0.46, metalness: 0.025 }),
+    hazard: new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.5, metalness: 0.025 }),
     amberCore: new THREE.MeshBasicMaterial({ color: 0xffbe55, toneMapped: false }),
-    panel: new THREE.MeshStandardMaterial({ color: 0x1d3347, roughness: 0.26, metalness: 0.62 }),
-    solar: new THREE.MeshStandardMaterial({ map: solarTex, roughness: 0.25, metalness: 0.55 }),
-    leaf: [0x678a46, 0x537738, 0x7da052].map(
+    panel: new THREE.MeshStandardMaterial({ color: 0x325976, roughness: 0.26, metalness: 0.025 }),
+    solar: new THREE.MeshStandardMaterial({ map: solarTex, roughness: 0.25, metalness: 0.025 }),
+    leaf: [0x9bbc5e, 0x85a357, 0xc9d770].map(
       (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.84, flatShading: true })
     ),
     bamboo: [0x4c7c48, 0x5f8f54, 0x3f6b3d].map(
       (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, flatShading: true })
     ),
-    maple: [0xc93528, 0xe04f33, 0xb12820].map(
+    maple: [0xff7541, 0xff9755, 0xec543b].map(
       (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, flatShading: true })
     ),
-    pine: [0x42613b, 0x517145, 0x395533].map(
+    pine: [0x557e62, 0x7aab5e, 0x91ab54].map(
       (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true })
     ),
     flower: [0xf2a7b5, 0xf6d36b, 0xffffff, 0xe86448, 0xc9a3e6].map(
       (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.68 })
     ),
-    rock: new THREE.MeshStandardMaterial({ color: 0x6b6e72, roughness: 0.86, flatShading: true }),
+    rock: new THREE.MeshStandardMaterial({ color: 0xa4949e, roughness: 0.86, flatShading: true }),
     trunk: new THREE.MeshStandardMaterial({ color: 0x563f31, roughness: 0.9 }),
     soil: new THREE.MeshStandardMaterial({ color: 0x534133, roughness: 1 }),
-    pool: new THREE.MeshStandardMaterial({ color: 0x182b33, roughness: 0.95 }),
+    pool: new THREE.MeshStandardMaterial({ color: 0x188e99, roughness: 0.95 }),
     glow: new THREE.MeshBasicMaterial({ color: 0xffe0a3, toneMapped: false }),
     warm: new THREE.MeshBasicMaterial({ color: 0xffcb80, toneMapped: false }),
     vermilionGlow: new THREE.MeshBasicMaterial({ color: 0xff543d, toneMapped: false }),
@@ -314,7 +314,7 @@ export function createTownMaterials() {
     const t = roofTileTex.clone();
     t.needsUpdate = true;
     t.repeat.set(Math.max(1, w / 1.6), Math.max(1, d / 1.8));
-    return new THREE.MeshStandardMaterial({ color: 0xffffff, map: t, roughness: 0.7, metalness: 0.14 });
+    return new THREE.MeshStandardMaterial({ color: 0xffffff, map: t, roughness: 0.7, metalness: 0.025 });
   };
 
   const grassMat = (w: number, d: number) => {

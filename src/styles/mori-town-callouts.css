@@ -61,21 +61,28 @@ html[data-town-ready="true"] #town-static:not(:focus-within) {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(75% 62% at 52% 50%, #fffdf8 0%, #f3f0e7 64%, #f6f4ee 100%);
+  background: #fff5e5 url('/mori/town-paper.webp') center / 100% 100% no-repeat;
 }
 #skyN {
   position: absolute;
   inset: 0;
   opacity: 0;
-  background:
-    radial-gradient(56% 48% at 50% 50%, rgb(38 68 82 / 32%) 0%, transparent 72%),
-    radial-gradient(88% 76% at 50% 44%, #2b2930 0%, #1f1d1f 58%, #161513 100%);
+  background: radial-gradient(ellipse 65% 58% at 40% 65%,#394e7c 0%,#1f3658 65%,#121e3b 100%);
+}
+#skyN::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url('/mori/town-paper.webp') center / 100% 100% no-repeat;
+  mix-blend-mode: luminosity;
+  opacity:.38;
+  filter: invert(1);
 }
 #skyS {
   position: absolute;
   inset: 0;
   opacity: 0;
-  background: radial-gradient(92% 70% at 32% 68%, rgb(238 82 61 / 26%) 0%, rgb(244 168 72 / 15%) 46%, transparent 80%);
+  background:linear-gradient(174deg, #ae89b443, #ff866d59 47%, #ffab547a);
 }
 #stars {
   position: absolute;
@@ -136,8 +143,8 @@ canvas {
   transition:opacity .16s ease,transform .2s ease;
 }
 .town-callout-head, #nav strong { display:inline-flex; align-items:center; justify-content:center; }
-#nav strong { gap:6px; font-size:clamp(16px,1.45vw,22px); font-weight:740; letter-spacing:-.04em; }
-#nav strong::before { content:''; width:4px; height:12px; background:#d83521; transform:skewX(-14deg); }
+#nav strong { font-family:'Mori Sans','PingFang SC','Noto Sans CJK SC',sans-serif; gap:6px; font-size:clamp(16px,1.45vw,22px); font-weight:740; letter-spacing:-.04em; }
+#nav strong::before { content:''; width:4px; height:12px; background:#d33d23; transform:skewX(-14deg); }
 #nav strong svg { width:12px; height:12px; opacity:.72; }
 .town-seal-tag, #nav small {
   pointer-events:none;
@@ -191,15 +198,20 @@ body.night .town-guide-oct { fill:#201720bf; }
 body.night .town-spotlight {
   background:radial-gradient(ellipse 33% 42% at var(--cx,50%) var(--cy,50%),transparent 32%,#100f194a 100%);
 }
+/* A few pen strokes in the margin of the daytime print. */
 #sky::after {
   content:"";
   position:absolute;
   inset:0;
-  background:radial-gradient(#a9302021 1px,transparent 1.25px) 0 0/6px 6px;
-  mask-image:radial-gradient(ellipse 37% 46% at 13% 79%,black,transparent 87%),radial-gradient(ellipse 34% 37% at 93% 14%,black,transparent 84%);
+  --flight: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 54'%3E%3Cg stroke='%2353323e' stroke-linejoin='round' stroke-width='1.7' fill='%23fffaf0'%3E%3Cpath d='M29 30Q39 21 50 23Q55 9 73 4Q59 12 55 25L60 28L53 28Q48 25 29 30Z'/%3E%3Cpath d='M2 51Q9 43 16 44Q21 36 30 34Q21 40 19 47L15 46Z'/%3E%3C/g%3E%3C/svg%3E");
+  background: var(--flight) 24% 8% / clamp(50px,7vw,108px) auto no-repeat,
+              var(--flight) 96% 20% / clamp(32px,4vw,65px) auto no-repeat,
+              var(--flight) 90% 89% / clamp(41px,6vw,90px) auto no-repeat;
+  opacity:calc(.84 * (1 - var(--night,0)));
 }
-body.night #sky::after { background-image:radial-gradient(#fff4d919 1px,transparent 1.25px); }
-
+@media (max-width:619px) {
+  #sky::after { background-position:25% 11%,98% 79%,75% 93%; }
+}
 #mode,#inspect {
   position:absolute;
   z-index:4;
@@ -220,8 +232,8 @@ body.night #sky::after { background-image:radial-gradient(#fff4d919 1px,transpar
   position:absolute;
   inset:5px;
   transform:skewX(-8deg);
-  border:1px solid #332c273b;
-  background:#fff9eb85;
+  border:1px solid #674344;
+  background:#fff9ebca;
   z-index:-1;
 }
 #mode svg,#inspect svg { width:18px; height:18px; }

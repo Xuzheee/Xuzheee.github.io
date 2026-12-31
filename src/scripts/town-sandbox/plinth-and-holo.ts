@@ -13,7 +13,7 @@ function createBezelRulerTex(horizontal: boolean): THREE.CanvasTexture {
   const w = horizontal ? 1024 : 128;
   const h = horizontal ? 128 : 1024;
   return canvasTex(w, h, (g, cw, ch) => {
-    g.fillStyle = '#202227';
+    g.fillStyle = '#ffe1ad';
     g.fillRect(0, 0, cw, ch);
 
     // Subtle brushed bronze/slate metallic sheen
@@ -91,12 +91,12 @@ export function buildSandboxPlinthAndHolo(
   const hRulerMat = new THREE.MeshStandardMaterial({
     map: createBezelRulerTex(true),
     roughness: 0.48,
-    metalness: 0.52,
+    metalness: 0.05,
   });
   const vRulerMat = new THREE.MeshStandardMaterial({
     map: createBezelRulerTex(false),
     roughness: 0.48,
-    metalness: 0.52,
+    metalness: 0.05,
   });
 
   // Lower recessed dark shadow pedestal (gives floating museum-table silhouette)
@@ -104,25 +104,42 @@ export function buildSandboxPlinthAndHolo(
 
   // A soft contact shadow turns with the island and stays attached during zoom.
   const foot = canvasTex(512, 384, ctx => {
-    ctx.fillStyle = '#432a23';
+    ctx.fillStyle = '#4c3766';
     ctx.shadowColor = '#432a23';
     ctx.shadowBlur = 22;
     ctx.fillRect(34, 38, 444, 306);
   });
   const contact = new THREE.Mesh(
     new THREE.PlaneGeometry(33.8, 25),
-    new THREE.MeshBasicMaterial({ map: foot, transparent: true, opacity: .2, depthWrite: false, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ map: foot, transparent: true, opacity: .28, depthWrite: false, toneMapped: false }),
   );
   contact.position.set(-.25, -1.87, .92);
   contact.rotation.x = -Math.PI / 2;
   plinthGroup.add(contact);
-  const trim = new THREE.MeshBasicMaterial({ color: 0xe8472f, toneMapped: false });
+  const trim = new THREE.MeshBasicMaterial({ color: 0xffc26c, toneMapped: false });
   bx(OX0+.03, OX1-.03, -1.18, -1.106, OZ0+.03, OZ1-.03, trim, plinthGroup, false);
   for (const side of [-1,1]) {
     for (let i=0; i<3; i++) {
       const x = side * (13.06 - .21 * i);
       const stripe = bx(x-.052, x+.052, -.84, -.48, OZ1, OZ1+.04, i === 0 ? M.white : trim, plinthGroup, false);
       stripe.rotation.z = -.38;
+    }
+  }
+
+
+  // Gold keyline inlaid around the four faces of the plinth.
+  for (const edge of [-1, 1]) {
+    const z = edge > 0 ? OZ1 + .014 : OZ0 - .014;
+    const x = edge > 0 ? OX1 + .014 : OX0 - .014;
+    for (const y of [-.985, .16]) {
+      bx(-13.35, 13.35, y, y+.046, z-.009, z+.009, trim, plinthGroup, false);
+      bx(x-.009, x+.009, y, y+.046, OZ0+1.16, OZ1-1.16, trim, plinthGroup, false);
+    }
+    for (const side of [-1, 1]) {
+      const u = 13.35 * side;
+      const v = side < 0 ? OZ0+1.16 : OZ1-1.16;
+      bx(u-.023, u+.023, -.985, .201, z-.009, z+.009, trim, plinthGroup, false);
+      bx(x-.009, x+.009, -.985, .201, v-.023, v+.023, trim, plinthGroup, false);
     }
   }
 
@@ -161,13 +178,13 @@ export function buildSandboxPlinthAndHolo(
     const xB = Math.max(cx - dx * 0.1, cx + dx * 1.32);
     const zA = Math.min(cz - dz * 0.1, cz + dz * 0.34);
     const zB = Math.max(cz - dz * 0.1, cz + dz * 0.34);
-    bx(xA, xB, -1.18, 0.62, zA, zB, M.mechaFrame, plinthGroup, false);
+    bx(xA, xB, -1.18, 0.62, zA, zB, M.base, plinthGroup, false);
 
     const xC = Math.min(cx - dx * 0.1, cx + dx * 0.34);
     const xD = Math.max(cx - dx * 0.1, cx + dx * 0.34);
     const zC = Math.min(cz - dz * 0.1, cz + dz * 1.32);
     const zD = Math.max(cz - dz * 0.1, cz + dz * 1.32);
-    bx(xC, xD, -1.18, 0.62, zC, zD, M.mechaFrame, plinthGroup, false);
+    bx(xC, xD, -1.18, 0.62, zC, zD, M.base, plinthGroup, false);
 
     // Top bronze clamp yoke + diagonal hazard stripe warning plate
     const hx0 = Math.min(cx + dx * 0.04, cx + dx * 1.05);
@@ -248,7 +265,7 @@ export function buildSandboxPlinthAndHolo(
     new THREE.MeshStandardMaterial({
       map: plateTex,
       roughness: 0.4,
-      metalness: 0.45,
+      metalness: 0.05,
       emissive: 0xffffff,
       emissiveMap: plateTex,
       emissiveIntensity: 0.22,

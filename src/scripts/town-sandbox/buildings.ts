@@ -19,6 +19,8 @@ import {
 
 export interface BuildingRecord {
   key: BuildingKey;
+  root: THREE.Group;
+  roof: THREE.Group;
   x0: number;
   x1: number;
   z0: number;
@@ -304,10 +306,14 @@ export function buildAllBuildings(
       }
     }
 
+    // The shared garden helpers append their planters and shrubs to the scene.
+    // Keep those additions with this building, including the ones on its roof.
+    const firstProp = scene.children.length;
     if (flat && !o.noPlanter) {
       planter(x0 + 0.25, x0 + Math.min(1.6, W * 0.45), z0 + 0.25, z0 + 0.95, y + h + 0.12, 0.3);
     }
     if (o.extra) o.extra(g, o);
+    const props = scene.children.slice(firstProp);
 
     // Octagonal Holographic Doorway Reticle
     const { group: reticle, innerMat, outerMat } = createOctagonReticle();
@@ -324,8 +330,18 @@ export function buildAllBuildings(
       if ((m as THREE.Mesh).isMesh) pickables.push(m);
     });
 
+    // All five shells are authored in common town coordinates. Keep the
+    // original mesh references for picking and the animated local transforms.
+    if (props.length) g.add(...props);
+    const roof = new THREE.Group();
+    for (const part of [...g.children]) {
+      if (part.position.y >= y + h - 0.025) roof.add(part);
+    }
+    g.add(roof);
     buildings[key] = {
       key,
+      root: g,
+      roof,
       x0,
       x1,
       z0,
@@ -451,6 +467,7 @@ export function buildAllBuildings(
   // Home Kite-Drone periodic takeoff & landing loop
   {
     const d = makeKiteDrone();
+    buildings.home.roof.add(d);
     anims.push((t) => {
       const c = (t % 14) / 14;
       const up = c < 0.15 ? c / 0.15 : c < 0.85 ? 1 : (1 - c) / 0.15;
@@ -699,7 +716,7 @@ export function buildAllBuildings(
   {
     const g = new THREE.Group();
     g.position.set(13.1, 2.0, -6.2);
-    scene.add(g);
+    buildings.works.root.add(g);
     const dais = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.18, 8), M.stoneDark);
     dais.position.y = 0.09;
     g.add(dais);
@@ -761,8 +778,8 @@ export function buildAllBuildings(
     dish.position.set(9.75, 2.75, -7.25);
     dish.rotation.set(-0.9, 0.6, 0);
     dish.castShadow = true;
-    scene.add(dish);
-    bx(9.7, 9.8, 2.0, 2.6, -7.3, -7.2, M.dark, scene);
+    buildings.works.root.add(dish);
+    bx(9.7, 9.8, 2.0, 2.6, -7.3, -7.2, M.dark, buildings.works.root);
   }
 
   // Floating Bamboo-Scroll Holographic Telemetry Console beside BAY-01 MORI-01!
@@ -1108,7 +1125,7 @@ export function buildAllBuildings(
     });
     for (let i = 0; i < 6; i++) {
       const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 1), pm.clone());
-      scene.add(p);
+      buildings.blog.roof.add(p);
       puffs.push(p);
     }
 
@@ -1125,7 +1142,7 @@ export function buildAllBuildings(
         })
       );
       sr.rotation.x = Math.PI / 2;
-      scene.add(sr);
+      buildings.blog.roof.add(sr);
       sigRings.push(sr);
     }
 

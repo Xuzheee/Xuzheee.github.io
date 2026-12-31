@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makePrint } from './ink';
+import { createEntrance, sequence } from './entrance';
 import { buildBumblebee, buildHeroAndCat } from './actors';
 import { type BuildingRecord, buildAllBuildings } from './buildings';
 import { buildGardenAndStreet } from './garden-and-street';
@@ -38,17 +39,16 @@ async function bootSilkpunkTown() {
   // 1. Renderer, Scene, Studio Environment & Dual-Mode Lighting
   // =========================================================================
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('webgl2', { antialias: true, alpha: true });
+  const context = canvas.getContext('webgl2', { antialias: false, alpha: true });
   if (!context) {
     useStaticTown();
     return;
   }
   const renderer = new THREE.WebGLRenderer({ canvas, context });
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.96;
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.setClearColor(0x000000, 0);
   wrap.appendChild(renderer.domElement);
   await yieldToPage();
@@ -56,21 +56,11 @@ async function bootSilkpunkTown() {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 200);
 
-  // Subtle metallic bounce environment so bronze, silk & dark clay tiles read crisply
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const room = new RoomEnvironment();
-  // A diffuse room bounce on miniature surfaces needs no high-res reflection map.
-  const envRT = pmrem.fromScene(room, 0.08, 0.1, 100, { size: 64 });
-  room.dispose();
-  pmrem.dispose();
-  scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.26;
-  await yieldToPage();
-
-  const hemi = new THREE.HemisphereLight(0xfff3e2, 0x8e8276, 1.45);
+  const print = makePrint(renderer, camera);
+  const hemi = new THREE.HemisphereLight(0xfff4ec, 0xd0b7e4, 1.45);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xffe4c2, 2.75);
+  const sun = new THREE.DirectionalLight(0xffefdd, 2.75);
   sun.position.set(-9, 18, 11);
   sun.castShadow = true;
   const shadowSize = wrap.clientWidth < 620 ? 1024 : 2048;
@@ -113,6 +103,7 @@ async function bootSilkpunkTown() {
   await yieldToPage();
   const buildings = buildAllBuildings(scene, tb, gs, anims, pickables);
   addAmbientLife(scene, tb, buildings, anims);
+  const entrance = createEntrance(scene, buildings);
   await yieldToPage();
   const moriBay = buildMoriMechaBay(scene, camera, wrap, bubble, tb, holo, pickables);
   const { hero, cat } = buildHeroAndCat(scene);
@@ -210,8 +201,8 @@ async function bootSilkpunkTown() {
   // =========================================================================
   const target = new THREE.Vector3(0, 1.6, 0.8);
   const framing = createFraming(camera, wrap, target, buildings);
-  const BASE_YAW = 0.38;
-  const BASE_EL = 0.62;
+  const BASE_YAW = 0.43;
+  const BASE_EL = 0.584;
   let yaw = BASE_YAW;
   let yawGoal = BASE_YAW;
   let parallaxYaw = 0;
@@ -242,9 +233,10 @@ async function bootSilkpunkTown() {
     const h = wrap.clientHeight;
     if (w < 1 || h < 1) return;
     // Bound GPU work on high-DPI displays, keeping small text in the DOM at native resolution.
-    const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2_100_000 / (w * h)));
+    const ratio = Math.min(Math.max(window.devicePixelRatio || 1, w < 620 ? 1.55 : 1.25), 2, Math.sqrt(2_100_000 / (w * h)));
     if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
+    print.resize();
     renderer.domElement.style.width = `${w}px`;
     renderer.domElement.style.height = `${h}px`;
 
@@ -721,7 +713,7 @@ async function bootSilkpunkTown() {
   let previousFrame = 0;
   let interactionUntil = 0;
   const initialNight = Number(document.documentElement.dataset.theme === 'dark');
-  const nightChangeDuration = 760;
+  const nightChangeDuration = 1950;
   let t = 0;
   let nightGoal = initialNight;
   let nightFrom = initialNight;
@@ -826,10 +818,10 @@ async function bootSilkpunkTown() {
   );
 
   const smooth = (x: number) => x * x * (3 - 2 * x);
-  const dayHemiCol = new THREE.Color(0xfff3e2);
-  const nightHemiCol = new THREE.Color(0x7898d4);
+  const dayHemiCol = new THREE.Color(0xfff7ef);
+  const nightHemiCol = new THREE.Color(0x8899e7);
   const duskHemiCol = new THREE.Color(0xffa474);
-  const daySunCol = new THREE.Color(0xffe4c2);
+  const daySunCol = new THREE.Color(0xffe9d2);
   const nightSunCol = new THREE.Color(0x90b4ff);
   const duskSunCol = new THREE.Color(0xff7d47);
 
@@ -846,7 +838,10 @@ async function bootSilkpunkTown() {
     const parallax = reduce ? 1 : 1 - Math.exp(-dt * 6);
     parallaxYaw += (parallaxYawGoal - parallaxYaw) * parallax;
     parallaxEl += (parallaxElGoal - parallaxEl) * parallax;
-    placeCam();
+    const assembled = entrance.update(now, townVisible,
+      reduce || Boolean(walking || dragging || hovered || framing.isInspecting()));
+    const orbit = 1 - smooth(assembled);
+    placeCam(yaw + parallaxYaw + orbit*.42, BASE_EL + parallaxEl + orbit*.085);
 
     // Wall time keeps the transition in sync when rendering pauses offscreen.
     const nk = sampleNight(performance.now());
@@ -858,6 +853,7 @@ async function bootSilkpunkTown() {
       document.body.classList.toggle('night', darkHud);
       nav.style.setProperty('--town-callout-backing', Math.max(0, backing * 0.96).toFixed(3));
       skyN.style.opacity = nk.toFixed(3);
+      wrap.style.setProperty('--night', nk.toFixed(3));
       skyS.style.opacity = (dusk * 0.92).toFixed(3);
     }
 
@@ -952,16 +948,14 @@ async function bootSilkpunkTown() {
     bee.update(t, dt, hovered);
 
     // Dual-Theme Lighting Balance (Daylight Archival Blueprint <-> Darkroom Cyber Lantern Market)
-    scene.environmentIntensity = 0.26 - 0.08 * nk;
-    hemi.intensity = 1.45 - 0.88 * nk;
+    hemi.intensity = 1.86 - 1.17 * nk;
     hemi.color.copy(dayHemiCol).lerp(nightHemiCol, nk).lerp(duskHemiCol, dusk * 0.42);
-    sun.intensity = 2.75 - 2.02 * nk;
+    sun.intensity = 2.19 - 1.48 * nk;
     sun.color.copy(daySunCol).lerp(nightSunCol, nk).lerp(duskSunCol, dusk * 0.65);
-    fill.intensity = 0.48 - 0.24 * nk;
+    fill.intensity = 0.38 - 0.18 * nk;
     nightCanalLight.intensity = 2.8 * nk;
     nightStreetLight.intensity = 2.4 * nk;
 
-    renderer.toneMappingExposure = 0.96 + 0.14 * nk;
     gs.glowDiscMat.opacity = 0.08 + 0.3 * nk;
     tb.M.neonPath.opacity =
       (0.38 + 0.18 * Math.sin(t * 2.2)) * (1 - nk) + (0.76 + 0.22 * Math.sin(t * 2.2)) * nk;
@@ -969,7 +963,11 @@ async function bootSilkpunkTown() {
     // Building Plaque Emissive, Octagonal Ground Reticles & Lantern Pins
     for (const k of ORDER) {
       const o: BuildingRecord = buildings[k];
-      o.signMat.emissiveIntensity = (selected === k ? .64 : selected ? .09 : .2) + .55 * nk;
+      const step = sequence.indexOf(k);
+      const light = THREE.MathUtils.smoothstep(nk, .25 + step*.115, .5 + step*.115);
+      o.signMat.emissiveIntensity = (selected === k ? .64 : selected ? .09 : .2) + .68 * light;
+      const windowLight = 1 + light * (.28 + .032 * Math.sin(t * 1.4 + step)) - (nk - light) * .82;
+      o.windowMat.color.setRGB(windowLight, 1.04*windowLight, .99*windowLight);
 
       const on = selected === k;
       o.pin.position.y += (o.pinY + Math.sin(t * 3) * 0.12 - o.pin.position.y) * 0.3;
@@ -991,7 +989,7 @@ async function bootSilkpunkTown() {
     }
 
     updateTownCallouts();
-    renderer.render(scene, camera);
+    print.render(scene, nk);
     if (townVisible && (!reduce || now < interactionUntil)) townFrame = requestAnimationFrame(loop);
   }
 
