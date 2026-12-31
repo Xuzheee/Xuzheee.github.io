@@ -7,7 +7,7 @@ import TownFallback from '../../components/mori/TownFallback.astro';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Mori 机关坊市全息沙盘</title>
+    <title>Mori · 云海浮岛</title>
     <script is:inline>
       if (window !== parent) document.documentElement.dataset.townEmbedded = 'true';
       try {
@@ -23,32 +23,43 @@ import TownFallback from '../../components/mori/TownFallback.astro';
       <div id="sky" aria-hidden="true">
         <div id="skyN"></div>
         <div id="skyS"></div>
-        <div id="stars"></div>
       </div>
 
-      <div id="tip" aria-hidden="true"></div>
-      <div id="bubble" aria-hidden="true"></div>
-
-      <button id="inspect" type="button" aria-label="放大小镇，可拖动查看细节" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="10" cy="10" r="6.8" />
-          <path d="m15 15 6 6M7 10h6" />
-          <path class="plus" d="M10 7v6" />
+      <svg id="town-guides" aria-hidden="true"></svg>
+      <button id="compass" type="button" aria-label="恢复初始视角" title="恢复初始视角">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true">
+          <g fill="currentColor" font-size="10.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700">
+            <text y="-40">N</text><text y="47">S</text><text x="-42" y="4">W</text><text x="43" y="4">E</text>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width=".85">
+            <circle r="17"/><circle r="20" stroke-dasharray=".8 2.34"/>
+            <path d="M-19 -19 19 19M-19 19 19 -19"/>
+            <g id="needle" fill="currentColor">
+              <path d="M0 0V-35L-6 -6 -35 0ZM0 0V35L6 6 35 0Z"/>
+              <path fill="var(--paper)" d="M0 0V-35L6 -6 35 0ZM0 0V35L-6 6 -35 0Z"/>
+              <circle r="2.6" fill="var(--accent)"/>
+            </g>
+          </g>
         </svg>
       </button>
-      <button id="mode" type="button" aria-label="切换暗房赛博夜肆" aria-pressed="false" data-night="false">
-        <svg class="mode-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button id="inspect" type="button" aria-label="放大浮岛，拖动查看细节" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.1" />
+          <path d="M7 12h10" />
+          <path class="plus" d="M12 7v10" />
+        </svg>
+      </button>
+      <button id="mode" type="button" aria-label="切换到夜晚" aria-pressed="false" data-night="false">
+        <svg class="mode-icon-moon" style="fill:currentColor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>
         <svg class="mode-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
         </svg>
-        <span data-mode-label>赛博夜肆</span>
       </button>
 
-      <div id="toast" role="status" aria-live="polite"></div>
-      <nav id="nav" aria-label="机关坊市沙盘入口"></nav>
+      <nav id="nav" aria-label="云海浮岛导航"></nav>
     </div>
 
     <script>

@@ -1,365 +1,283 @@
-/* ==========================================================================
-   Silkpunk × Neo-Chinese Garden Sandbox HUD, Octagonal Callouts & Controls
-   ========================================================================== */
-@font-face { font-family: 'Mori Sans'; src: url('/fonts/mori-chinese.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: Switzer; src: url('/fonts/switzer-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Switzer; src: url('/fonts/switzer-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: Switzer; src: url('/fonts/switzer-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-
-* { box-sizing: border-box; }
-
-html {
-  color-scheme: light;
+/* The five place names and their leaders sit in the margins of a single plate. */
+* {
+  box-sizing: border-box;
 }
-html[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-html, body {
+html,
+body {
   margin: 0;
+  width: 100%;
   height: 100%;
   overflow: hidden;
   background: transparent;
-  color: #292825;
-  font-family: Switzer, 'Mori Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
-
-::selection {
-  background: #ce3c2b;
-  color: #faf6f0;
+html {
+  --paper: #fff5de;
+  --accent: #b83112;
+  --ink: #2d1c18;
+  --leader: #82372e;
+  color: var(--ink);
 }
-
-#stage {
-  position: fixed;
+body.night {
+  --paper: #213055;
+  --accent: #ffcb83;
+  --ink: #fff7de;
+  --leader: #fff0c7;
+  color: var(--ink);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#stage,
+#town-static,
+#sky,
+#skyN,
+#skyS,
+#town-guides,
+#nav {
+  position: absolute;
   inset: 0;
-  visibility: hidden;
-  background: transparent;
+  width: 100%;
+  height: 100%;
 }
-html[data-town-ready="true"] #stage {
+#stage {
+  visibility: hidden;
+  isolation: isolate;
+}
+html[data-town-ready] #stage {
   visibility: visible;
 }
-
 #town-static {
-  position: fixed;
-  inset: 0;
-  z-index: 6;
-  background: radial-gradient(85% 75% at 50% 48%, #f3efe6 0%, #eae5d9 72%, #e3ded1 100%);
-}
-html[data-theme="dark"] #town-static {
-  background: radial-gradient(88% 76% at 50% 44%, #262429 0%, #1c1a1c 58%, #161513 100%);
+  z-index: 8;
+  font-family: system-ui, sans-serif;
 }
 html[data-town-embedded] #town-static,
-html[data-town-ready="true"] #town-static:not(:focus-within) {
+html[data-town-ready] #town-static:not(:focus-within) {
   display: none;
 }
-
-/* The sky and dusk layers share the same blend as the scene lighting. */
 #sky {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+  background: #fdf8eb url('/mori/atlas-sky.webp') center 7% / cover no-repeat;
   pointer-events: none;
-  overflow: hidden;
-  background: radial-gradient(75% 62% at 52% 50%, #fffdf8 0%, #f3f0e7 64%, #f6f4ee 100%);
 }
 #skyN {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background:
-    radial-gradient(56% 48% at 50% 50%, rgb(38 68 82 / 32%) 0%, transparent 72%),
-    radial-gradient(88% 76% at 50% 44%, #2b2930 0%, #1f1d1f 58%, #161513 100%);
+  background: #213055 url('/mori/atlas-dusk.webp') center 7% / cover no-repeat;
+  opacity: var(--night, 0);
 }
 #skyS {
+  background: linear-gradient(#e56da258, #f89a70c2 62%, #ffb76048);
+  opacity: var(--sunset, 0);
+}
+#stage canvas {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  background: radial-gradient(92% 70% at 32% 68%, rgb(238 82 61 / 26%) 0%, rgb(244 168 72 / 15%) 46%, transparent 80%);
-}
-#stars {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-.st {
-  position: absolute;
-  width: 2.5px;
-  height: 2.5px;
-  border-radius: 50%;
-  background: #dff8ff;
-  box-shadow: 0 0 6px rgb(59 227 255 / 55%);
-}
-.st.big {
-  width: 3.5px;
-  height: 3.5px;
-  background: #fff2cf;
-  box-shadow: 0 0 8px rgb(255 207 128 / 65%);
-}
-
-canvas {
-  position: relative;
-  z-index: 1;
   display: block;
   cursor: grab;
+  width: 100%;
+  height: 100%;
   touch-action: pan-y;
 }
-
-/* Keep hit boxes steady even when the selected name expands. */
-#nav, #town-guides, .town-spotlight { position:absolute; inset:0; pointer-events:none; }
-#nav { z-index:3; }
+#town-guides,
+#nav {
+  pointer-events: none;
+  color: inherit;
+  user-select: none;
+}
 #nav button {
-  position:absolute;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:0;
-  height:58px;
-  color:inherit;
-  font:inherit;
-  isolation:isolate;
-  background:none;
-  border:0;
-  cursor:pointer;
-  pointer-events:auto;
-  transition:color .15s ease, opacity .18s ease;
-}
-#nav button::before {
-  position:absolute;
-  inset:2px 0;
-  content:'';
-  z-index:-1;
-  clip-path:polygon(0 0,100% 0,93% 100%,2% 100%);
-  background:#faf6eb;
-  opacity:var(--town-callout-backing,0);
-  transition:opacity .16s ease,transform .2s ease;
-}
-.town-callout-head, #nav strong { display:inline-flex; align-items:center; justify-content:center; }
-#nav strong { gap:6px; font-size:clamp(16px,1.45vw,22px); font-weight:740; letter-spacing:-.04em; }
-#nav strong::before { content:''; width:4px; height:12px; background:#d83521; transform:skewX(-14deg); }
-#nav strong svg { width:12px; height:12px; opacity:.72; }
-.town-seal-tag, #nav small {
-  pointer-events:none;
-  display:block;
-  white-space:nowrap;
-  font-style:normal;
-  opacity:0;
-  overflow:hidden;
-  transition:max-width .2s ease, max-height .2s ease, opacity .16s ease;
-}
-.town-seal-tag { max-width:0; font-size:12px; font-weight:600; }
-#nav small { max-height:0; font-size:12px; line-height:1.45; }
-body.night #nav button { color:#fff6e5; }
-body.night #nav button::before { background:#231e22; }
-body.night #nav strong::before { background:#ff634b; }
-#nav[data-focused] button:not(.on) { opacity:.62; }
-#nav[data-focused] button:not(.on) strong {
-  background:#f8f4e9ed;
-  padding:3px 8px;
-  clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
-}
-body.night #nav[data-focused] button:not(.on) strong { background:#251e22eb; }
-#nav button.on { color:#fff9eb; filter:drop-shadow(3px 3px 0 #291b1a); }
-#nav button.on::before {
-  opacity:1;
-  background:linear-gradient(112deg,#271f1d 7%, transparent 7%),radial-gradient(#45140c36 1px,transparent 1.5px) 0 0/5px 5px,#bf2c19;
-  transform:rotate(-2.5deg);
-}
-#nav button.on .town-callout-head { gap:6px; }
-#nav button.on strong { font-size:18px; }
-#nav button.on strong::before, #nav button.on strong svg { display:none; }
-#nav button.on .town-seal-tag { max-width:70px; opacity:1; color:#4a1b0f; background:#fff2d8; padding:1px 5px; }
-#nav button.on small { max-height:22px; opacity:1; }
-#nav button:focus-visible, #mode:focus-visible, #inspect:focus-visible { outline:2px solid #ea432b; outline-offset:3px; }
-#nav button[data-walking] { cursor:pointer; }
-#town-guides { width:100%; height:100%; z-index:2; overflow:hidden; }
-.town-guide { color:#bf2917; opacity:0; transition:opacity .16s ease; }
-.town-guide.is-active { opacity:1; }
-.town-guide path { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; }
-.town-guide-oct { fill:#fff4e0c2; stroke:currentColor; stroke-width:1.5; }
-.town-guide circle { fill:currentColor; }
-body.night .town-guide { color:#ff8663; }
-body.night .town-guide-oct { fill:#201720bf; }
-
-.town-spotlight {
-  z-index:2;
-  opacity:0;
-  background:radial-gradient(ellipse 33% 42% at var(--cx,50%) var(--cy,50%),transparent 30%,#231b1a1e 88%,#281b1828);
-  mask-image:linear-gradient(transparent,black 23%,black 86%,transparent);
-}
-body.night .town-spotlight {
-  background:radial-gradient(ellipse 33% 42% at var(--cx,50%) var(--cy,50%),transparent 32%,#100f194a 100%);
-}
-#sky::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(#a9302021 1px,transparent 1.25px) 0 0/6px 6px;
-  mask-image:radial-gradient(ellipse 37% 46% at 13% 79%,black,transparent 87%),radial-gradient(ellipse 34% 37% at 93% 14%,black,transparent 84%);
-}
-body.night #sky::after { background-image:radial-gradient(#fff4d919 1px,transparent 1.25px); }
-
-#mode,#inspect {
-  position:absolute;
-  z-index:4;
-  top:16px;
-  right:28px;
-  display:grid;
-  place-items:center;
-  height:44px;
-  width:44px;
-  border:0;
-  color:inherit;
-  background:transparent;
-  cursor:pointer;
-}
-#inspect { right:76px; }
-#mode::before,#inspect::before {
-  content:"";
-  position:absolute;
-  inset:5px;
-  transform:skewX(-8deg);
-  border:1px solid #332c273b;
-  background:#fff9eb85;
-  z-index:-1;
-}
-#mode svg,#inspect svg { width:18px; height:18px; }
-#mode [data-mode-label],#mode .mode-icon-sun,#mode[data-night=true] .mode-icon-moon,
-#inspect[aria-pressed=true] .plus { display:none; }
-#mode[data-night=true] .mode-icon-sun { display:block; }
-body.night { color:#fff6e8; }
-body.night :is(#mode,#inspect)::before { background:#241f21a1; border-color:#f6e9d647; }
-#inspect[aria-pressed=true] { color:#fff8eb; }
-#inspect[aria-pressed=true]::before { background:#c5301d; box-shadow:3px 3px #271d1a; }
-@media (hover:hover) {
-  :is(#inspect,#mode):hover { color:#fff8eb; }
-  :is(#inspect,#mode):hover::before { background:#c5301d; box-shadow:3px 3px #271d1a; }
-}
-#stage[data-inspecting] canvas { touch-action:none !important; }
-#stage[data-inspecting] #nav button:not(.on):not(:focus-visible) { opacity:0; pointer-events:none; }
-/* The parent header already switches both palettes. The armillary still toggles night. */
-html[data-town-embedded] #mode { display:none; }
-html[data-town-embedded] #inspect { right:clamp(12px, 4vw, 64px); }
-
-/* The live island stays behind the same seam for both scroll directions. */
-html[data-rising] #stage canvas {
-  transform:translate3d(0,var(--rise),0) scale(var(--zoom));
-  transform-origin:50% 66%;
-  will-change:transform;
-}
-html[data-rising] :is(#nav,#town-guides,#mode,#inspect) { opacity:var(--label); transition:none; }
-html[data-rising] #stage::before {
-  content:"";
-  position:absolute;
-  left:50%;
-  top:90%;
-  z-index:1;
-  height:8%;
-  width:min(53%,74vh);
-  pointer-events:none;
-  transform:translate(-50%,-50%) scale(var(--spread));
-  opacity:var(--energy);
-  border-radius:50%;
-  border:1px solid #dc5033;
-  background:radial-gradient(ellipse,#fff5d9 7%,#f69a696b 45%,#ed553334 59%,transparent 72%);
-  box-shadow:inset 0 0 0 3px #fff9eaa6,0 0 0 3px #fce5ca,0 0 0 4px #c453368c;
-}
-
-/* ---------- Hover Tooltip, Bumblebee Speech Bubble & Arrival Toast ---------- */
-#tip {
   position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: rgb(32 31 29 / 94%);
-  color: #faf6f0;
-  border: 1px solid rgb(255 255 255 / 14%);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: .01em;
-  padding: 5px 10px;
-  border-radius: 7px;
-  opacity: 0;
-  transition: opacity 120ms ease;
+  display: flex;
+  opacity: var(--appear, 1);
+  gap: 0.54em;
+  align-items: baseline;
+  justify-content: center;
   white-space: nowrap;
+  pointer-events: auto;
+  line-height: 1.25;
+  min-height: 44px;
+  padding: 5px 4px 9px;
+  transform: translate(-50%, -50%);
+  font-size: clamp(17px, min(1.64vw, 2.85vh), 30px);
+  transition:
+    color 0.25s,
+    opacity 0.25s;
 }
-body.night #tip {
-  background: rgb(20 26 32 / 94%);
-  border-color: rgb(59 227 255 / 36%);
-  color: #eefaff;
-}
-
-#bubble {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: #fcfbf7;
-  color: #292825;
-  font-size: 12.5px;
+#nav strong {
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+  letter-spacing: 0.09em;
   font-weight: 700;
-  padding: 6px 11px;
-  border-radius: 10px;
-  border: 1px solid rgb(41 40 37 / 16%);
-  box-shadow: 0 6px 16px -4px rgb(41 40 37 / 16%);
-  opacity: 0;
-  transition: opacity 180ms ease;
-  white-space: nowrap;
-  margin-top: -10px;
 }
-#bubble.show { opacity: 1; }
-body.night #bubble {
-  background: #23262d;
-  border-color: rgb(59 227 255 / 34%);
-  color: #f3efe7;
-  box-shadow: 0 8px 20px -4px rgb(0 0 0 / 60%);
+#nav i {
+  color: var(--accent);
+  letter-spacing: 0.015em;
+  font:
+    600 0.835em/1 Georgia,
+    'Times New Roman',
+    serif;
 }
-
-#toast {
+#nav button.on,
+#nav button:hover {
+  color: var(--accent);
+}
+#nav button.on strong {
+  transform: translateY(-2px);
+}
+#nav button[data-walking] strong {
+  transform: translateY(-2px);
+}
+#nav small {
   position: absolute;
-  left: 50%;
-  top: 16px;
-  z-index: 5;
-  transform: translate(-50%, -8px);
+  top: calc(100% - 3px);
+  right: 0;
+  font:
+    600 12px/1.6 'Noto Serif CJK SC',
+    'Songti SC',
+    serif;
+  padding: 1px 6px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  visibility: hidden;
+}
+#nav button.on small {
+  visibility: visible;
+}
+#nav [data-k='works'] small,
+#nav [data-k='blog'] small {
+  right: auto;
+  left: 0;
+}
+#town-guides path {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 1.1;
+}
+#town-guides circle {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 1.2;
+}
+#town-guides .on path {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+#town-guides .on circle {
+  r: 5px;
+}
+#mode,
+#inspect,
+#compass {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+}
+#mode,
+#inspect {
+  width: clamp(44px, 3.8vw, 60px);
+  height: clamp(44px, 3.8vw, 60px);
+  top: clamp(5px, 1.05vh, 18px);
+  right: clamp(5px, 1vw, 22px);
+}
+#mode svg,
+#inspect svg {
+  width: clamp(24px, 2.1vw, 33px);
+  height: auto;
+}
+#inspect {
+  right: calc(clamp(5px, 1vw, 22px) + clamp(44px, 3.8vw, 60px));
+}
+#mode .mode-icon-sun,
+#mode[aria-pressed='true'] .mode-icon-moon,
+#inspect[aria-pressed='true'] .plus {
+  display: none;
+}
+#mode[aria-pressed='true'] .mode-icon-sun {
+  display: block;
+}
+#compass {
+  bottom: clamp(12px, 3.1vh, 60px);
+  left: clamp(12px, 1.55vw, 39px);
+  width: clamp(54px, 5.7vw, 96px);
+  aspect-ratio: 1;
+}
+#compass svg {
+  width: 100%;
+  height: 100%;
+}
+#needle {
+  transform-origin: 0 0;
+}
+#inspect:hover,
+#mode:hover,
+#compass:hover {
+  color: var(--accent);
+}
+html[data-town-embedded] #mode {
+  display: none;
+}
+html[data-town-embedded] #inspect {
+  right: 3.85vw;
+}
+#stage[data-inspecting] canvas {
+  touch-action: none;
+}
+#stage[data-inspecting] :is(#nav button:not(:focus-visible), #town-guides),
+#stage[data-spinning] :is(#nav button:not(:focus-visible), #town-guides) {
   opacity: 0;
   pointer-events: none;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 13.5px;
-  font-weight: 600;
-  border: 1px solid rgb(41 40 37 / 15%);
-  background: rgb(246 244 238 / 95%);
-  color: #292825;
-  box-shadow: 0 8px 20px -8px rgb(41 40 37 / 20%);
-  transition: opacity 220ms ease, transform 220ms ease;
-  white-space: nowrap;
 }
-#toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
+#stage[data-inspecting] #nav button:focus-visible {
+  background: var(--paper);
 }
-body.night #toast {
-  background: rgb(28 32 38 / 95%);
-  border-color: rgb(59 227 255 / 42%);
-  color: #f3efe7;
+#stage[data-inspecting] :is(#mode, #inspect) {
+  background: color-mix(in srgb, var(--paper) 83%, transparent);
+  border-radius: 50%;
 }
-
-@media (max-width: 619px) {
-  #mode, #inspect { right:12px; top:8px; }
-  #inspect { right:55px; }
-  #nav button { height:50px; }
-  #nav button strong, #nav button.on strong { font-size:15px; gap:4px; }
-  #nav .town-seal-tag, #nav small { font-size:10px; }
-  #nav button.on .town-callout-head { gap:4px; }
-  #nav button.on .town-seal-tag { padding:1px 3px; }
-  .town-guide path { stroke-width:1.2; }
-  html[data-rising] #stage::before { top:calc(50% + 24vw); height:5%; width:65%; }
-  #toast { top:auto; bottom:16px; }
-  #nav[data-focused] button:not(.on):not(:focus-visible) { opacity:0; pointer-events:none; }
+html[data-rising] #stage canvas {
+  transform: translateY(var(--rise)) scale(var(--zoom));
+  transform-origin: 50% 66%;
+}
+html[data-rising] :is(#nav, #town-guides, #mode, #inspect, #compass) {
+  opacity: var(--label);
+}
+@media (max-width: 680px), (max-aspect-ratio: 1/1) {
+  #nav button {
+    font-size: clamp(15px, 3.96vw, 21px);
+    gap: 0.37em;
+    padding: 10px 4px;
+    align-items: center;
+  }
+  #nav small {
+    display: none;
+  }
+  #nav strong {
+    letter-spacing: 0.047em;
+  }
+  #town-guides path {
+    stroke-width: 0.9;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  #stage *, #stage *::before { transition:none !important; }
+  * {
+    transition: none !important;
+  }
+}
+
+#stage[data-angled] #nav button {
+  text-shadow:
+    0 0 5px var(--paper),
+    0 0 3px var(--paper);
+}
+body.night #stage[data-angled] #nav button {
+  text-shadow:
+    0 0 5px #171a32,
+    0 0 3px #171a32;
 }

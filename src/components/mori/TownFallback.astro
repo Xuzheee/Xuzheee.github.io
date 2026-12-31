@@ -3,8 +3,8 @@ import Arrow from './Arrow.astro';
 import { LINKS, ORDER } from '../../data/town';
 ---
 <div class="m-town-fallback">
-  <div class="m-town-fallback-art" role="img" aria-label="机关坊市沙盘俯瞰图"></div>
-  <nav class="m-town-fallback-links" aria-label="机关坊市沙盘入口">
+  <div class="m-town-fallback-art" role="img" aria-label="云海浮岛俯瞰图"></div>
+  <nav class="m-town-fallback-links" aria-label="云海浮岛入口">
     {ORDER.map((key) => {
       const { cn, seal, url } = LINKS[key];
       return <a href={url}><span>{seal}</span><strong>{cn}<Arrow direction="diagonal" /></strong></a>;
@@ -21,6 +21,7 @@ import { LINKS, ORDER } from '../../data/town';
     justify-items: center;
     gap: 6px;
     padding: 14px 20px clamp(16px, 3vw, 34px);
+    background: #fff5e5 url('/mori/atlas-sky.webp') center 7% / cover no-repeat;
     color: #292825;
     --town-fallback-panel: #f6f4ee;
     --town-fallback-accent: #a83022;
@@ -57,6 +58,7 @@ import { LINKS, ORDER } from '../../data/town';
   .m-town-fallback-links strong { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 14px; }
   .m-town-fallback-links :global(.m-arrow) { flex: 0 0 12px; height: 12px; }
   :global(html[data-theme="dark"]) .m-town-fallback {
+    background: #26325a url('/mori/atlas-dusk.webp') center 7% / cover no-repeat;
     color: #f3efe7;
     --town-fallback-panel: #222124;
     --town-fallback-accent: #7aeaff;
@@ -65,7 +67,7 @@ import { LINKS, ORDER } from '../../data/town';
   :global(html[data-theme="dark"]) .m-town-fallback-art { background-image: url('/mori/town-night.webp'); }
   @media (max-width: 600px) {
     .m-town-fallback { padding-inline: 12px; }
-    .m-town-fallback-art { background-size: min(146%, 530px) auto; background-position: center; }
+    .m-town-fallback-art { background-size: min(114%, 530px) auto; background-position: center; }
     .m-town-fallback-links a { flex-basis: 30%; min-width: 0; }
   }
 </style>

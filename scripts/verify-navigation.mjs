@@ -51,7 +51,7 @@ async function click(page, selector) {
 }
 async function townContext(page) {
   await waitFor(page, `document.querySelector('[data-town]').dataset.ready==='true'`);
-  const isTownUrl = (u = '') => u === 'about:srcdoc' || u.endsWith('/embeds/town.html');
+  const isTownUrl = (u = '') => u === 'about:srcdoc' || u.endsWith('/embeds/town/') || u.endsWith('/embeds/town.html');
   const { frameTree } = await page.send('Page.getFrameTree');
   const child = frameTree.childFrames?.find(frame => isTownUrl(frame.frame.url));
   let send = page.send.bind(page);

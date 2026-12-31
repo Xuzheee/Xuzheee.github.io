@@ -23,7 +23,8 @@
 .m-home-site:has([data-chapter-link="explore"].is-active) .m-locus-label { font-size:0; }
 .m-home-site:has([data-chapter-link="explore"].is-active) .m-locus-label::after { content:'↑'; font-size:16px; }
 
-/* Echo the selected menu command on the paper, without a second set of instructions. */
+/* Let the five island labels carry this chapter's navigation. The section
+   heading stays available to readers using heading navigation. */
 html .m-home:has(> .m-c8-hero) > #explore {
   border:0 !important;
   box-shadow:none;
@@ -31,47 +32,14 @@ html .m-home:has(> .m-c8-hero) > #explore {
 }
 html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading {
   position:absolute;
-  z-index:8;
-  left: max(4vw, calc((100% - 1760px) / 2 + 50px));
-  top:112px;
-  border:0;
-  padding:0;
-  margin:0;
-  display:flex;
-  gap:10px;
-  align-items:center;
-  background:none !important;
-  box-shadow:none;
-  backdrop-filter:none;
-  pointer-events:none;
-  rotate:-4deg;
-}
-html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading .m-display {
-  position:absolute;
-  overflow:hidden;
   width:1px;
   height:1px;
-  clip-path:inset(50%);
-}
-html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::before {
-  display:block;
-  content:"";
-  width:24px; height:29px;
-  background:#e13b23;
-  clip-path:polygon(50% 0,62% 38%,100% 50%,61% 60%,50% 100%,40% 60%,0 50%,39% 40%);
-  border-radius:0;
   padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  pointer-events:none;
 }
-html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::after {
-  display:block;
-  content:"EXPLORE";
-  color:#2c2624;
-  font:400 clamp(32px,3.3vw,58px)/1 Anton,Impact,sans-serif;
-  letter-spacing:-.02em;
-  transform:skewX(-6deg);
-}
-html[data-theme="dark"] .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::after,
-html .m-home:has(> .m-c8-hero) > #explore[data-town-night=true] > .m-hub-heading::after { color:#fff3de; }
 .m-home:has(> #explore[data-town-night=true]) > #explore { background:#201f21; }
 @media(max-width:680px) {
   html .m-home-site:has([data-chapter-link="explore"].is-active) > .m-header.is-hidden {
@@ -83,11 +51,6 @@ html .m-home:has(> .m-c8-hero) > #explore[data-town-night=true] > .m-hub-heading
     width:100%;
     max-width:none;
   }
-  html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading {
-    top:18px; left:5%; gap:4px;
-  }
-  html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::after {font-size:28px;}
-  html .m-home:has(> .m-c8-hero) > #explore > .m-hub-heading::before {width:16px;height:19px;}
   html .m-home > #explore > .m-town {
     width:100% !important;
     border:0;
